@@ -1,0 +1,83 @@
+// Small secret places, and one compulsory training course.
+map nooks "Off the Map" music=wire
+  row nook_a nook_b nook_c nook_d nook_e training
+
+layout nook
+  SSSSSSSSSSSSSSSS
+  SSSSSSSSSSSSSSSS
+  SSSSSSSSSSSSSSSS
+  SSSSggggggggSSSS
+  SSSSggggggggSSSS
+  SSSSggggggggSSSS
+  SSSSggggggggSSSS
+  SSSSggggggggSSSS
+  SSSSggggggggSSSS
+  SSSSggggggggSSSS
+  SSSSSSSmmSSSSSSS
+  SSSSSSSSSSSSSSSS
+
+room nook_a like=nook
+  treasure 7 5 heartbeat id=hearta
+  sign 5 4 "THE WEBMASTER'S BASEMENT. You found my secret page! It has a different background!"
+  warp 7 10 wide -> geosquare 13 3 down
+
+room nook_b like=nook
+  chest 7 5 killnine id=ninechest
+  sign 10 4 "If you can read this, you can count back three. Good. I left a better tool here for whoever came next. - A contractor."
+  warp 7 10 wide -> mirepath 8 3 down
+
+room nook_c like=nook
+  chest 6 5 coin 50 id=cobchest
+  chest 9 5 honeypot 2 id=cobchest2
+  npc 7 3 "Lost Packet" sprites=daemon palette=ghostly
+    say "I was a holiday photo, once. I set off in 2004. Do you know if I'm nearly there?"
+  warp 7 10 wide -> cobwebs 13 3 down
+
+room nook_d like=nook
+  chest 7 5 strongwall id=wallchest
+  sign 5 4 "SPARE PARTS. Approved, delivered, and never unpacked."
+  warp 7 10 wide -> rampart 8 10 down
+
+room nook_e like=nook
+  treasure 7 5 heartbeat id=hearte
+  sign 5 4 "A single tape: STAFF PARTY, 2011. You decide not to restore it."
+  warp 7 10 wide -> snowfield 8 1 down
+
+terminal course "SECURITY TRAINING"
+  "MODULE 1 of 1"
+  ""
+  "Your boss writes. She's in a meeting. She wants gift cards."
+  ""
+  "Do you:"
+  ""
+  "A  Buy the gift cards" id=qa
+  "B  Buy MORE gift cards" id=qb
+  "C  Check the address" id=qc
+  "D  Become a gift card" id=qd
+
+room training like=nook
+  put 4 3 8 1 "B"
+  put 5 6 2 1 "c"
+  put 9 6 2 1 "c"
+  put 9 6 "@"
+  npc 7 4 "Trainer" sprites=vendor palette=porter
+    if trained
+      say "You have a certificate now. Nobody can take that away. They can, actually. It expires."
+    else
+      say "Welcome to MANDATORY TRAINING. There's one question. The average time is four hours."
+      say "It's on the screen, on the right-hand desk."
+  sign 9 6 sprite=computer palette=tool id=coursepc
+    if trained
+      narrate "SCORE: 100 PERCENT. YOU ARE NOW SLIGHTLY SAFER."
+      stop
+    terminal course
+      pick qc
+        set trained
+        sound fanfare
+        narrate "Correct! You've beaten the course record, held by Gary, who took it nine times for fun."
+        give heartbeat
+      wrong
+        narrate "A bold answer. Try again."
+      leave
+        narrate "You can't leave. Well, you can. The door isn't locked. That's module 2."
+  warp 7 10 wide -> backbone 7 4 down

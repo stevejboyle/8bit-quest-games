@@ -1,0 +1,15 @@
+[
+  {
+    "folder": "dwell-time",
+    "blurb": "It's Friday night at Mercy Point Hospital, and every screen in the building has just gone red. You're the only security engineer on duty. Follow the clues, crack the codes and find out who did it.",
+    "facts": ["About 45 minutes", "Puzzles and combat", "Saves by itself"],
+    "color": "#1f4f5c"
+  },
+  {
+    "folder": "lantern-hollow",
+    "engine": "game",
+    "blurb": "The village lantern has gone out, and the wilds are creeping closer. A tiny first adventure, with a sword, a cave and a boss.",
+    "facts": ["A few minutes", "Sample game", "Save from the pause screen"],
+    "color": "#7a4a12"
+  }
+]

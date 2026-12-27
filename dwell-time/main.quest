@@ -1,0 +1,40 @@
+// Dwell Time: one security engineer, one long weekend, 211 days of somebody else in the network.
+// The story runs city, wire, post, wire, home, wire, count, wire, core, ending.
+include "art.quest"
+include "audio.quest"
+include "things.quest"
+include "arsenal.quest"
+include "looks.quest"
+include "tunes.quest"
+include "kit.quest"
+include "case.quest"
+include "phone.quest"
+include "city.quest"
+include "wire.quest"
+include "nooks.quest"
+include "post.quest"
+include "home.quest"
+include "count.quest"
+include "core.quest"
+include "ending.quest"
+include "jumps.quest"
+
+game "Dwell Time"
+  engine 0.2
+  subtitle "One long weekend"
+  music rain
+  autosave
+  clock minutes=60 starts=23
+  start flat 7 7 up
+  hero sprites=jar palette=nightjar weapon=killcmd weaponpalette=tool wakes=all
+  fallen "Session expired."
+  begin
+    time stop
+    give vessel 2 quietly
+    set chapter = 1
+    narrate "FRIDAY, 11 PM. Mercy Point Hospital, night security. Staff on duty: you."
+    narrate "Your handle is NIGHTJAR. It's a bird that works nights and looks like a pile of leaves."
+    sound siren
+    shake 30
+    narrate "Every screen in the building turns red at once."
+    quest ransom

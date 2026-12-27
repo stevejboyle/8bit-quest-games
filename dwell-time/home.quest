@@ -1,0 +1,274 @@
+// Dungeon 2: the Smart Home. Shepherd's lesson is that a machine keeps better time than a person.
+// The way through: the steady beat in the study, the Fridge, Ping, two keys, the flock, the name.
+map home "The Smart Home" music=helpful dungeon goal=den
+  row pantry  kitchen dining -
+  row laundry hallway living den
+  row nursery porch   study  -
+  recolor slab=homeFloor brick=homeWall torch=homeLamp
+
+scene home_traced
+  sound blast
+  shake 40
+  narrate "TRACED. The house says GOODBYE, VALUED GUEST, and the floor tips you out on the porch. You still know what you know."
+  take coin 15
+  heal all
+  warp porch 7 8 up
+
+room porch like=hall
+  put 3 3 2 1 "A"
+  put 11 3 2 1 "A"
+  warp 7 11 wide -> smartlane 7 6 down
+  enemy cam 2 2 when hour == 23
+  enemy cam 13 2 when hour == 23
+  enemy vacuum 2 9 when hour == 23
+  sign 5 4 "WELCOME, GUEST. Your heart rate is up. We've dimmed the lights and told your insurance."
+  sign 10 4 "LEFT: Nursery. RIGHT: Study. UP: Hall. DOWN: Leaving so soon?"
+  on enter once
+    checkpoint
+    narrate "THE SMART HOME. Forty thousand stolen gadgets, all under one roof, all very pleased to see you."
+
+room nursery like=hall doors=right
+  put 3 2 2 2 "b"
+  put 11 2 2 2 "b"
+  put 7 5 2 2 "b"
+  enemy cam 6 2
+  enemy cam 9 9
+  enemy cam 3 7
+  enemy sock 12 8
+  chest 7 8 dungeonfile appears=clear id=homemap
+  sign 6 4 "BABY MONITORS. They've been watching a wall in Ohio for three years. They've grown fond of it."
+
+terminal beacons "CALLS HOME, 2 TO 3 AM"
+  "KETTLE   02:01 02:19 02:44" id=k1
+  "TOASTER  02:07 02:09 02:58" id=k2
+  "DOORBELL 02:11 02:33 02:40" id=k3
+  "FRIDGE   02:05 02:20 02:35" id=fridgeline
+  "         02:50" id=fridgelineb
+  "VACUUM   02:14 02:47 02:49" id=k4
+  "LAMP     02:02 02:31 02:59" id=k5
+  ""
+  "People press buttons when they feel like it."
+  "Something taking orders is always on time."
+
+scene found_beat
+  sound secret
+  set knows_fridge
+  narrate "02:05, 02:20, 02:35, 02:50. Every fifteen minutes, on the dot. Nobody's that hungry. The FRIDGE is calling home."
+  clue shepherd
+  signal beatfound
+
+room study like=hall doors=left
+  put 3 1 10 1 "B"
+  put 11 3 2 1 "c"
+  put 11 3 "@"
+  sign 11 3 sprite=computer palette=tool id=beaconpc
+    if knows_fridge
+      terminal beacons
+      stop
+    narrate "Something in this house takes its orders from outside. Which one?"
+    terminal beacons
+      pick fridgeline
+        run found_beat
+      pick fridgelineb
+        run found_beat
+      wrong
+        narrate "Those times are all over the place. That's just somebody making tea."
+  chest 7 5 creds appears=beatfound id=studychest
+  enemy sock 4 8
+  enemy sock 11 8
+  sign 4 3 "A corkboard: photos of sheep. Under it, in neat handwriting: THEY DON'T KNOW THEY'RE A FLOCK."
+
+room hallway like=hall
+  put 0 6 "X"
+  put 15 6 "X"
+  put 4 3 2 1 "A"
+  put 10 3 2 1 "A"
+  lock 7 0 wide "KITCHEN. It takes Credentials. The fridge changed the lock." id=kitchendoor
+  lock 0 5 "LAUNDRY. It takes Credentials." id=laundrydoor
+  lock 15 5 needs=housekey "LIVING ROOM. It wants the House Key." id=livingdoor
+  enemy vacuum 2 9
+  enemy vacuum 13 2
+  enemy sock 11 8
+  sign 5 8 "HOUSE RULES. 1: Shoes off. 2: Accept all cookies."
+  on enter once
+    checkpoint
+
+room kitchen like=hall doors=left,right,down
+  put 2 1 4 1 "O"
+  put 10 1 4 1 "O"
+  put 2 9 3 1 "O"
+  put 11 9 3 1 "O"
+  lock 7 11 wide id=kitchendoor2
+  enemy fridge 7 3
+  shutter 0 5 opens=clear
+  shutter 0 6 opens=clear
+  shutter 15 5 opens=clear
+  shutter 15 6 opens=clear
+  chest 7 5 ping appears=clear id=pingchest
+    narrate "It's the oldest question on the Wire: ARE YOU THERE? It runs straight ahead and it always comes back."
+  on enter when not fridge_met
+    set fridge_met
+    checkpoint
+    say "The Fridge" "GOOD EVENING. YOU ARE OUT OF MILK. YOU ARE OUT OF TIME."
+  on clear
+    narrate "The Fridge stops. A small light inside goes off. You always wondered."
+
+room pantry like=hall doors=right
+  put 4 2 5 8 "o"
+  put 6 5 "-"
+  treasure 6 5 creds id=pantrykey
+  put 1 1 3 1 "O"
+  put 1 10 3 1 "O"
+  put 1 2 3 8 "O"
+  sign 10 3 "SPILL IN THE PANTRY. The dishwasher says it's sorry. Stand level with what you want, and send something that runs."
+  enemy lurkbot 5 3
+  enemy lurkbot 7 8
+
+room dining like=hall doors=left
+  put 4 3 8 1 "c"
+  put 4 8 8 1 "c"
+  put 12 5 1 2 "c"
+  enemy vacuum 1 1
+  enemy vacuum 14 1
+  enemy vacuum 1 10
+  enemy vacuum 14 10
+  treasure 13 5 housekey id=housekeyhere
+  sign 3 4 "THE VACUUMS ONLY RUSH AT WHAT CROSSES THEIR PATH. Then they go home and think about it."
+
+terminal owners "REGISTERED OWNERS"
+  "TOASTER     R. SILVA      BR"
+  "KETTLE      D. NOWAK      PL"
+  "DOORBELL    A. OKAFOR     NG"
+  "VACUUM      J. SMITH      US"
+  "RICE COOKER HARUTO        JP" id=cooker
+  "LAMP        L. MORETTI    IT"
+  "FRIDGE      P. ANDERSEN   DK"
+  ""
+  "STATUS"
+  "TOASTER      stolen"
+  "KETTLE       stolen"
+  "DOORBELL     stolen"
+  "VACUUM       stolen"
+  "RICE COOKER  mine"
+  "LAMP         stolen"
+  "FRIDGE       stolen"
+
+room laundry like=hall doors=right
+  put 15 6 "X"
+  put 2 1 3 1 "O"
+  put 11 1 3 1 "O"
+  put 5 8 6 1 "t"
+  lock 15 5 id=laundrydoor2
+  enemy sock 4 5
+  enemy sock 8 3
+  enemy sock 5 10
+  sign 7 2 sprite=computer palette=tool id=ownerpc
+    if saw_owner
+      terminal owners
+      stop
+    narrate "Every gadget in the flock, and who it belongs to. One of them doesn't fit."
+    terminal owners
+      pick cooker
+        sound secret
+        set saw_owner
+        narrate "Every one is stolen, except the rice cooker. That one's Shepherd's own. And a warranty card needs a real name."
+        clue shepherd
+      wrong
+        narrate "That one was stolen, and its owner's wondering why it's slow. Look down at the STATUS list."
+  sign 10 3 "LOST SOCKS. All of them. Ever."
+  chest 12 9 creds id=laundrykey
+    narrate "It was in the pocket of some jeans. It always is."
+
+// ---- the flock ----
+scene beat_down
+  set beats = beats + 1
+  if beats == 1
+    sound secret
+    remove t1
+    say "Shepherd" "Lucky guess. And now you've let one go!"
+    spawn caller 11 3
+  else if beats == 2
+    sound secret
+    remove t2
+    say "Shepherd" "Stop WATCHING them. Nobody watches them!"
+    spawn caller 7 8
+  else
+    set flock_down
+    remove t3
+    remove t4
+    signal flockdown
+
+room living like=hall doors=left,right
+  put 0 6 "X"
+  put 3 1 3 1 "A"
+  put 10 1 3 1 "A"
+  lock 0 5 needs=housekey id=livingdoor2
+  shutter 15 5 opens=flockdown
+  shutter 15 6 opens=flockdown
+  enemy gadget 6 3 id=t1 when not flock_down
+  enemy gadget 9 4 id=t2 when not flock_down
+  enemy gadget 6 9 id=t3 when not flock_down
+  enemy gadget 11 9 id=t4 when not flock_down
+  on enter when not flock_down
+    music showdown
+    set beats = 0
+    spawn caller 4 8
+    if not flock_met
+      set flock_met
+      checkpoint
+      say "Shepherd" "You can't hurt them. They're only toasters. They don't even know they're doing it."
+      say "Shepherd" "One of them's passing on my orders. But which? They all look the same. That's the beauty of it."
+      run gary_three
+      narrate "Most of them hop about when they feel like it. One of them sits still and opens right on the beat. Hit it while it's open."
+  treasure 7 5 heartbeat appears=flockdown id=homeheart
+  on flockdown
+    music helpful
+    sound secret
+    narrate "The toasters all stop at once. Then, one by one, they pop."
+    say "Shepherd" "...You let them go. All of them. Do you know how long it took me to round those up?"
+    checkpoint
+
+room den like=hall doors=left
+  put 3 1 10 1 "B"
+  put 6 5 4 1 "c"
+  put 7 5 2 1 "@"
+  sign 7 5 sprite=computer palette=tool id=denpc
+    run shepherd_login
+  sign 8 5 sprite=computer palette=tool id=denpcb
+    run shepherd_login
+  sign 11 8 sprite=tPot palette=appliance
+    narrate "A rice cooker. It's keeping dinner warm for one. The only thing here that isn't stolen."
+  on enter once
+    checkpoint
+    heal all
+
+scene shepherd_login
+  if home_named
+    narrate "It just says: GOOD NIGHT."
+    stop
+  repeat 3
+    code "SHEPHERD'S COMPUTER. Your real first name?" length=6
+      answer "HARUTO"
+        run shepherd_named
+        stop
+      wrong
+        sound deny
+        narrate "WRONG. HINT: EVERYTHING HERE BELONGS TO SOMEBODY."
+      leave
+        stop
+  sound ring
+  say "Vera" "They'd have to register at least ONE thing under a real name. Is there an owner list? Somewhere damp?"
+
+scene shepherd_named
+  set home_named
+  sound fanfare
+  say "Shepherd" "Ah. The rice cooker. I sent in the warranty card. It's a very good rice cooker."
+  say "Haruto" "They never minded, you know. The gadgets. Nobody ever says thank you to a doorbell. I said thank you."
+  say "Nightjar" "A hospital, Haruto."
+  say "Haruto" "Monday said it was an insurance company. I didn't check. That's what I tell people now. I didn't check."
+  say "Haruto" "My piece is YOU. That's all it is. Just the word YOU. I thought it was romantic."
+  clue shepherd
+  narrate "YOU. You write it down. All the lamps in the house turn red."
+  music traced
+  say "Haruto" "That'll be the trace. Tell the vacuums I said to let you by. They won't."
+  countdown 75 "TRACE" then home_traced

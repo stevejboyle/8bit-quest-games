@@ -1,0 +1,139 @@
+// What Nightjar carries, and what gets in the way.
+
+// ======== gear ========
+item killcmd "Kill Command" sprite=cursor palette=tool
+  found "You got the Kill Command! Press A to end a process. At full health it also reaches across the room."
+item killnine "kill -9" sprite=cursor palette=hot use=sword power=2
+  found "You got kill -9! It hits twice as hard, and it doesn't ask nicely."
+item strongwall "Next-Gen Firewall" sprite=shieldwall palette=hot use=shield power=2
+  found "You got the Next-Gen Firewall! It stops what the old one lets through. Renews annually."
+item hardening "Hardened Hoodie" sprite=tunic palette=nightjarHard use=armor power=2 wear=nightjarHard
+  found "You got the Hardened Hoodie! Everything hurts half as much. It's also very soft."
+item sniffer "Packet Sniffer" sprite=sniffer palette=cool use=lamp sound=sniff
+  found "You got the Packet Sniffer! It lights dark places with B, and it shows who a label is REALLY from."
+  on use
+    run sniff_joke
+item ping "Ping" sprite=ping1 palette=mint use=boomerang range=8 runs
+  found "You got Ping! Press B. It runs out, stuns what it hits, and brings things back from across a gap."
+item restore "Restore Drive" sprite=drive palette=cool use=flute sound=rollback
+  found "You got the Restore Drive! Press B to put a scrambled room back. Press again to undo."
+  on use
+    narrate "Nothing here to restore. Enjoy that feeling."
+item brute "Brute Force" sprite=bomb palette=hot use=bomb amount=6 max=12
+  found "You got # Brute Force! Press B to set one down, then back away. For walls that won't listen."
+item honeypot "Honeypot" sprite=honey palette=gold use=bait max=5
+  found "You got a Honeypot! Greedy things will leave you alone for it."
+item thermos "Thermos" sprite=thermos palette=mug max=3
+  found "You got a Thermos of coffee! Press B to drink it and fill every heart."
+  on use
+    if health >= max_health
+      narrate "You're awake enough already. Save it."
+    else
+      take thermos
+      sound heal
+      heal all
+item root "Root" sprite=masterKey palette=root use=masterkey
+  found "You got Root! It opens every ordinary lock and never runs out. Try to stay humble."
+item creds "Credentials" sprite=note palette=sticky use=key
+  found "You got Credentials! Somebody's password, on a sticky note. It opens one locked door."
+item postkey "Sorting Key" sprite=key palette=gold
+  found "You got the Sorting Key! It opens the big door in the sorting hall."
+item housekey "House Key" sprite=key palette=rose
+  found "You got the House Key! It was under the welcome mat's smart sensor."
+item bankkey "Counting Key" sprite=key palette=gold
+  found "Ping brought back the Counting Key! It's still a bit damp."
+item vaultkey "Vault Key" sprite=masterKey palette=gold
+  found "You got the Vault Key! It opens the big door in the counting hall."
+item patch "Patch" sprite=patch palette=mint
+  found "You got the Patch! It came out this morning. Zero-days are now just... days."
+item heartbeat "Heartbeat" sprite=vessel palette=mint use=heart
+  found "You got a Heartbeat! That's uptime. You can hold one more heart."
+item dungeonfile "Floor Plan" sprite=chart palette=paperwork use=map
+  found "You got the Floor Plan! Every room is on your map now."
+
+// ======== shots ========
+shot spamshot sprite=letter palette=paperwork speed=1.6
+shot stampshot sprite=pellet palette=stampy speed=1.5
+shot signalshot sprite=wave palette=cool speed=1.5
+shot coinshot sprite=coin palette=gold speed=1.7
+shot badgeshot sprite=idcard palette=badge speed=1.7
+shot hotshot sprite=pellet palette=hot speed=1.8 shield=2
+
+// ======== nuisances ========
+enemy phish sprites=phish1,phish2 palette=phishy health=1 behavior=fly speed=0.8 drops=heart:25,coin:40
+enemy spearphish sprites=phish1,phish2 palette=phishBlue health=2 behavior=charge speed=0.6 drops=heart:30,coin:40,brute:10
+enemy popup sprites=popup1,popup2 palette=window health=2 behavior=hop speed=0.8 splits=popuplet:2 drops=heart:30,coin:40
+enemy popuplet sprites=popup1,popup2 palette=windowRed health=1 behavior=hop speed=1 drops=heart:20,coin:25
+enemy bot sprites=bot1,bot2 palette=botty health=2 behavior=walk speed=0.6 drops=heart:25,coin:40,brute:15
+enemy botleader sprites=bot1,bot2 palette=botty health=3 behavior=walk speed=0.7 leader drops=coin:60,heart:40
+enemy trojan sprites=horse palette=horse health=3 behavior=charge speed=0.5 drops=heart:40,coin:40,brute:15
+enemy crawler sprites=byteHead,byteBody palette=wormy health=5 behavior=snake speed=0.9 drops=coin:60,heart:40
+enemy stamper sprites=stamper1,stamper2 palette=stampy health=2 behavior=jump speed=0.7 drops=heart:30,coin:40
+enemy clicker sprites=slime1,slime2 palette=mint health=2 behavior=hop speed=0.9 hungry drops=heart:30,coin:45
+enemy lurkbot sprites=lurker,ripple palette=mint health=2 behavior=surface shot=signalshot drops=coin:50
+enemy ransomware sprites=ransom1,ransom2 palette=ransom health=4 behavior=walk speed=0.45 swallows=strongwall drops=coin:60,heart:40
+enemy zeroday sprites=zeroday palette=zero touch=2 behavior=walk speed=0.6 invincible
+enemy oldbug sprites=zeroday palette=slate health=1 behavior=walk speed=0.3 drops=coin:80
+enemy sock sprites=sock1,sock2 palette=socks health=2 behavior=spin speed=1 drops=heart:30,coin:30
+enemy vacuum sprites=vacuum palette=appliance behavior=trap speed=1.1
+enemy cam sprites=babycam1,babycam2 palette=appliance health=2 behavior=turret shoots=140 shot=signalshot drops=heart:35,coin:35
+enemy auditor sprites=knight palette=paperwork health=3 behavior=walk speed=0.6 armor=front immune=boomerang drops=heart:40,coin:50
+enemy printer sprites=printer1,printer2 palette=paperwork behavior=walk speed=0.35 invincible
+
+// The two halves of the flock look the same. One of them keeps time.
+enemy gadget sprites=toaster1,toaster2 palette=appliance behavior=hop speed=0.5 invincible
+enemy caller sprites=toaster1,toaster2 palette=appliance health=2 behavior=turret shoots=110 shot=signalshot drops=heart:100
+  on defeat
+    run beat_down
+
+// ======== the crew ========
+enemy fridge sprites=fridge1,fridge2 palette=appliance health=8 touch=2 behavior=pace speed=0.7 shoots=120 shot=signalshot spread=3
+enemy bosspost sprites=postmark palette=postmark health=8 behavior=teleport speed=0.9 shot=spamshot spread=3
+  on defeat
+    set post_beaten
+    signal postdown
+enemy bossledger sprites=ledger palette=ledger health=8 behavior=teleport speed=0.8 shot=coinshot spread=3 weak=sword,beam,bomb,flute finisher=flute
+  on defeat
+    set ledger_beaten
+    signal ledgerdown
+  on beaten
+    say "Ledger" "I'd like to offer you a ONE TIME discount!"
+    if not told_restore
+      set told_restore
+      narrate "Ledger is down, but not out. Restore the room, quick! Press B."
+    equip restore
+enemy stolenbadge sprites=idcard palette=badge health=2
+enemy mondayguard sprites=monday palette=monday health=3 behavior=pace speed=0.5 shoots=130 shot=badgeshot spread=3 guarded limbs=stolenbadge:5:ring leaves=mondaybare
+enemy mondaybare sprites=monday palette=shadow health=10 behavior=teleport speed=1 shot=badgeshot spread=3 weak=sword,beam,bomb,flute finisher=flute
+  on defeat
+    signal mondaydown
+  on beaten
+    say "Monday" "I have access. I ALWAYS have access."
+    if not told_rollback
+      set told_rollback
+      narrate "The backups are good. Roll Monday back! Press B."
+    equip restore
+
+// ======== scenes used all over ========
+scene breather
+  heal all
+  sound heal
+  checkpoint
+
+scene sniff_joke
+  signal sniffed
+  set sniffs = random 4
+  if sniffs == 1
+    narrate "You sniff the air. Port 80. Somebody still uses port 80."
+  else if sniffs == 2
+    narrate "All clear. Suspiciously clear. No, just clear."
+  else if sniffs == 3
+    narrate "Somebody nearby is streaming a cooking show."
+  else
+    narrate "You smell coffee. It's you."
+
+// One small sticky note at a time.
+scene memo_found
+  set memos = memos + 1
+  sound secret
+  clue memo

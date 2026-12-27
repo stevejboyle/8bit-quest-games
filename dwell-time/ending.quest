@@ -1,0 +1,112 @@
+// Monday morning.
+map dawn "Monday" music=morning
+  row outside breakfast
+  recolor asphalt=dawnRoad pave=dawnPave masonry=dawnBrick paneDark=dawnPane
+
+scene write_report
+  narrate "MONDAY, 5 AM. The files are back. All that's left is the paperwork."
+  terminal report
+  ask "Root cause of the incident?"
+    option "Vera Lindqvist"
+      set cause = 1
+      narrate "You write down what she did. It's all true. It takes one line."
+    option "Those who said no"
+      set cause = 2
+      narrate "You write down every request, and every time somebody said no. It's all true. It takes a page."
+    option "Both, in full"
+      set cause = 3
+      narrate "You write down what she did, and every time she asked for help first. It takes the longest. It's the truest."
+  if memos >= 4
+    narrate "Then you attach all four memos. Even the one she never sent. Nobody will be able to say they weren't told."
+  else
+    narrate "You wish you had all of her old memos to attach. You have {memos} of 4."
+  if read_report
+    narrate "Under WHO NOTICED FIRST, you type: GARY, ACCOUNTING. 211 days ago. He filled in a form."
+  narrate "You press SEND. Behind you, the printer coughs, whirrs, and prints one perfect page."
+  narrate "It's a ticket from 2009. It says: PRINTER JAMMED."
+  quest monday done
+  music morning
+  time 6
+  warp outside 6 4 down
+
+room outside
+  art
+    nnnnnnnnnnnnnnnn
+    nuuuun++nuuuuuun
+    nnnnnn++nnnnnnnn
+    nuuuunKKnuuuuuun
+    kkkkkkkkkkkkkkkk
+    kkkkkkkkkkkkkkkk
+    aaaaaaaaaaaaaaaa
+    aaaaaaaaaaaaaaaa
+    kkkkkkkkkkkkkkkk
+    kkkkkkkkkkkkkkkk
+    kkkkkkkkkkkkkkkk
+    nnnnnnnnnnnnnnnn
+  put 0 4 1 7 "n"
+  on enter once
+    checkpoint
+    narrate "MONDAY, 6 AM. It's stopped raining. You'd forgotten the city had a sky."
+  sign 4 4 "MERCY POINT HOSPITAL. We never close."
+  npc 10 5 "Night Nurse" sprites=folk palette=nurse
+    say "First surgery's at seven, and every chart's there. I don't know what you did down there. Thank you."
+  npc 3 8 "Gary" sprites=gary palette=gary
+    say "Morning! I've got a new password. It's four random words. The training says that's best."
+    if read_report
+      say "And somebody READ MY REPORT! They want to give me a certificate. Another one!"
+    say "Nightjar" "I'm proud of you, Gary. Don't tell me what it is."
+    say "Gary" "It's 'soup soup soup soup'."
+  npc 11 9 "Patient" sprites=elder palette=elder
+    say "They've printed me a proper wristband. I kept the pen one. It's got a story."
+
+room breakfast
+  art
+    nnnnnnnnnnnnnnnn
+    nnNnnnnnnnnnnNnn
+    nnnuunnnnnnuunnn
+    nnnuunnKnnnuunnn
+    kkkkkkkkkkkkkkkn
+    kkkkkkkkkkkkkkkn
+    aaaaaaaaaaaaaaan
+    aaaaaaaaaaaaaaan
+    kkkkkkkkkkkkkkkn
+    kkkkkkkkkkkkkkkn
+    kkkkkkkkkkkkkkkn
+    nnnnnnnnnnnnnnnn
+  sign 5 4 "ODILE'S. Open all night. Also open now."
+  npc 11 5 "Odile" sprites=odile palette=odile
+    say "You look terrible. Congratulations. Coffee's on the house, and so are the scones. I've left out the raisins."
+    say "Go and talk to her. She's been stood there since five."
+  npc 7 5 "Vera" sprites=vera palette=vera id=vera
+    run vera_ending
+
+scene vera_ending
+  say "Vera" "You sent it."
+  if cause == 1
+    say "Vera" "I read it. One line. It's a fair line. I've already cleared my desk."
+    say "Nightjar" "I left the rest out. Somebody will ask you why. Tell them."
+    say "Vera" "...I will."
+  else if cause == 2
+    say "Vera" "You left me out. You wrote down everybody except me."
+    say "Nightjar" "I wrote down who said no. You can write down the rest. I think you should be the one to do it."
+    say "Vera" "...I've got a pen."
+  else
+    say "Vera" "I read it. All of it. Me, and them, and the memos. Nobody's ever written the whole thing down before."
+    say "Nightjar" "It was the only way it made sense."
+    say "Vera" "I'll have to go and answer for it. Good. I'm so tired of not answering for it."
+  if memos >= 4
+    say "Vera" "The board rang. They read four years of memos over breakfast. They're closing the old accounts today. All 340. By hand. They've asked for you."
+    say "Nightjar" "Is there a budget?"
+    say "Vera" "There's a budget. There's even a chair."
+  else
+    say "Vera" "The board rang. They want to know how to stop it happening again. I said close the old accounts. They said, how much?"
+    say "Nightjar" "What did you say?"
+    say "Vera" "I said, less than this weekend."
+  wait 40
+  say "Vera" "I'm sorry I used your name."
+  say "Nightjar" "I know. It's a good name. I'm having it back."
+  wait 40
+  narrate "The sun comes up over the hospital. Somewhere inside, a phone rings, and somebody on the day team picks it up."
+  say "Nightjar" "We have a DAY TEAM?"
+  say "Vera" "Since nine minutes ago."
+  finish "Time in network: 0 days." "Nightjars sleep in the daytime. Good night."
