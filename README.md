@@ -13,6 +13,38 @@ Adventures in the style of the 8-bit consoles, made with [8bit-quest-engine](htt
 
 The arcade page also has each game as a `.qpkg` file. To play one on your own copy of the engine, press **Games** there and open the file.
 
+## How it fits together
+
+The engine knows how to run a game, the games are scripts, and the arcade is built from both. Arrows show what goes into what.
+
+```mermaid
+flowchart TB
+  subgraph E["8bit-quest-engine repository"]
+    engine["<b>Engine</b><br>runs any game"]
+    hollow["<b>Lantern Hollow</b><br>sample game"]
+  end
+  subgraph G["This repository"]
+    pin["<b>package.json</b><br>names one exact<br>engine version"]
+    games["<b>Official games</b><br>Dwell Time, and<br>each new one"]
+    build["<b>Tests and build</b><br>on every merge to main"]
+  end
+  arcade["<b>Arcade</b><br>play in the browser,<br>or download a .qpkg"]
+  other["<b>Any other game</b><br>a .qpkg from anywhere"]
+  own["<b>Your own copy<br>of the engine</b>"]
+
+  E -->|"only the version<br>named here"| pin
+  pin --> build
+  games --> build
+  build -->|publishes| arcade
+  other -.->|"opened with the<br>Games button"| arcade
+  arcade -.->|".qpkg"| own
+```
+
+- **The engine depends on nothing here.** It never needs to know which games exist.
+- **A game depends only on the engine.** It can live in this repository, in one of its own, or in a `.qpkg` file.
+- **The arcade depends on both.** A new engine reaches it when someone [changes the version here](#using-a-newer-engine), the tests pass and the change is merged. Until then it stays on the version it has.
+- **Opening another game** in the arcade keeps it in that browser only. It isn't added to the page or sent anywhere.
+
 ## Work on a game
 
 ```
