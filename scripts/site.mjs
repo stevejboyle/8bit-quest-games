@@ -15,12 +15,18 @@ function swap(html, from, to) {
   return html.replace(from, () => to);
 }
 
+// What a phone needs to keep the arcade on its Home Screen and open it like an app. Added from a game's page, it still opens the arcade.
+const homeScreen = (up) => `<link rel="manifest" href="${up}app.webmanifest">
+<link rel="apple-touch-icon" href="${up}icon-180.png">
+<meta name="apple-mobile-web-app-title" content="8-Bit Quest">
+<meta name="theme-color" content="#7b1730">`;
+
 // The engine builds a page that stands alone. This gives it a way back to the arcade and its own description.
 // The page starts the last game played in this browser, which could be another one, so it is told which one it is for.
 function playPage(html, title, blurb) {
   const description = /<meta name="claude:search" content="[^"]*">/.exec(html)?.[0];
   if (!description) throw new Error('The engine\'s page has changed: it has no description');
-  html = swap(html, description, `<meta name="description" content="${escape(blurb)}">\n<link rel="icon" href="../icon.svg">`);
+  html = swap(html, description, `<meta name="description" content="${escape(blurb)}">\n<link rel="icon" href="../icon.svg">\n${homeScreen('../')}`);
   html = swap(html, '<button id="shelf-open"', `<a class="arcade" href="../">Arcade</a>\n        <button id="shelf-open"`);
   html = swap(html, '</style>', `.arcade { font: 600 15px/44px "Work Sans", system-ui, sans-serif; padding: 0 14px; border-radius: 8px; background: var(--ground); color: #fff; text-decoration: none; }\n@media (max-width: 600px) { .arcade { padding: 0 10px; font-size: 14px; } }\n</style>`);
   const last = JSON.stringify(JSON.stringify(title)).replace(/</g, '\\u003c');
@@ -53,7 +59,7 @@ for (const g of games) {
       </div>
     </li>`);
 }
-const front = swap(await readFile(root + 'site/index.html', 'utf8'), '<!-- games -->', cards.join('\n').trimStart());
+const front = swap(swap(await readFile(root + 'site/index.html', 'utf8'), '<!-- games -->', cards.join('\n').trimStart()), '<!-- home screen -->', homeScreen(''));
 await writeFile(out + 'index.html', swap(front, '<!-- version -->', VERSION));
-for (const f of ['style.css', 'icon.svg']) await copyFile(`${root}site/${f}`, out + f);
+for (const f of ['style.css', 'icon.svg', 'icon-180.png', 'icon-512.png', 'app.webmanifest']) await copyFile(`${root}site/${f}`, out + f);
 console.log(`dist/site, with ${games.length} games`);
