@@ -26,9 +26,12 @@ test('the site has a page and a working package for every game', async () => {
   const site = root + 'dist/site/', front = readFileSync(site + 'index.html', 'utf8');
   assert.ok(front.includes(`<p>Engine ${VERSION}</p>`));
   for (const [, link] of front.matchAll(/(?:href|src)="(?!https:)([^"]+)"/g)) assert.ok(existsSync(site + link), link);
+  const app = JSON.parse(readFileSync(site + 'app.webmanifest', 'utf8'));
+  for (const { src, sizes } of app.icons) { const png = readFileSync(site + src); assert.equal(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, sizes); }
   for (const g of games) {
     const { title } = compile(await gameFiles(g.source)).game, page = readFileSync(`${site}${g.folder}/index.html`, 'utf8');
     assert.ok(front.includes(`href="${g.folder}/"`) && page.includes(`<title>${title}</title>`) && page.includes('href="../"'));
+    for (const [, link] of page.matchAll(/<link rel="(?:icon|manifest|apple-touch-icon)" href="([^"]+)"/g)) assert.ok(existsSync(`${site}${g.folder}/${link}`), link);
     const files = await readPack(readFileSync(`${site}${g.folder}/${fileName(title)}`));
     assert.equal(compile(files).game.title, title);
   }

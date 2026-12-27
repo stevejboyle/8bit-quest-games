@@ -6,6 +6,7 @@
 <meta name="description" content="Adventures in the style of the 8-bit consoles, free to play in your browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.svg">
+<!-- home screen -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Work+Sans:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -20,11 +21,14 @@
   </ul>
   <footer>
     <p>Your progress stays in this browser, so come back on the same device to carry on.</p>
+    <p id="home" hidden>To play without the browser's bars on an iPhone or iPad, press Share, then <b>Add to Home Screen</b>. Do it before you start a game, because progress made here doesn't move there. It's also safer there: Safari may clear a site's progress when you haven't visited it for a week.</p>
     <p>A <code>.qpkg</code> is a whole game in one file. You only need it to run the <a href="https://github.com/stevejboyle/8bit-quest-engine">engine</a> yourself: press <b>Games</b> there and open the file. The <a href="https://github.com/stevejboyle/8bit-quest-games">scripts</a> are public too, but they're full of spoilers.</p>
     <p>Engine <!-- version --></p>
   </footer>
 </main>
 <script>
+// Only where it helps: in Safari on a phone or tablet, and not once it has been opened from there.
+document.getElementById('home').hidden = navigator.standalone !== false;
 // Someone who has played before carries on where they were.
 for (const cart of document.querySelectorAll('.cart')) {
   try {

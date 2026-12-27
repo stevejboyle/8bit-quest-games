@@ -74,7 +74,7 @@ Every pull request is tested. When a change reaches `main`, GitHub Actions rebui
 | `dwell-time/` | Dwell Time's scripts. `main.quest` lists the rest |
 | `games.json` | The games on the page |
 | `covers/` | Their pictures |
-| `site/` | The arcade's front page |
+| `site/` | The arcade's front page, and what a phone needs to keep it on its Home Screen |
 | `scripts/` | `run.mjs` runs the engine's commands on a game, `site.mjs` builds the arcade, `preview.mjs` shows it |
 | `test/` | Tests for the page, and for each game that needs its own |
 

@@ -1,0 +1,14 @@
+{
+  "name": "8-Bit Quest Games",
+  "short_name": "8-Bit Quest",
+  "description": "Adventures in the style of the 8-bit consoles.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#7b1730",
+  "theme_color": "#7b1730",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
