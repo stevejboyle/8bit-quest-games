@@ -12,6 +12,12 @@ scene vera_first
   say "Vera" "The wards are on paper. Nobody's in danger tonight. Monday, when surgery starts, is another matter."
   say "Vera" "Somebody clicked something. It's Accounting. It's always Accounting."
 
+// Gary is locked out four times: at his desk, then by phone. Each has a flag of its own, so they can come in any order and each counts once.
+scene gary_reset
+  quest gary
+  clue garypass
+  set resets = gary_desk + gary_lobby + gary_toasters + gary_closet
+
 scene gary_one
   say "Gary" "Oh, good, IT. I'm locked out again."
   say "Nightjar" "I'm security, Gary."
@@ -20,20 +26,24 @@ scene gary_one
   say "Gary" "I'll set it to Summer2026 with an exclamation mark."
   say "Nightjar" "You just said it out loud, Gary."
   say "Gary" "So should I add another one?"
-  set gary = 1
-  quest gary
-  clue garypass
+  set gary_desk
+  run gary_reset
 
 scene gary_two
+  if gary
+    run catch_up
   sound ring
   wait 50
   say "Gary" "Hi, it's Gary. From Accounting. I'm locked out."
   say "Nightjar" "Gary, I'm standing in a hacker's lobby."
   say "Gary" "Oh, lovely. Is there parking?"
   narrate "You reset Gary's password. He says he'll use Summer2026. You ask him not to. He says it's easier."
-  set gary = 2
+  set gary_lobby
+  run gary_reset
 
 scene gary_three
+  if gary
+    run catch_up
   sound ring
   wait 50
   say "Gary" "Is this a bad time?"
@@ -42,18 +52,22 @@ scene gary_three
   narrate "You reset Gary's password with one hand."
   say "Gary" "Did you ever read my report? About the noises in the supply closet? I did the training, you know. The whole thing."
   say "Nightjar" "Nobody does the whole thing."
-  set gary = 3
+  set gary_toasters
+  run gary_reset
 
 scene gary_four
+  if gary
+    run catch_up
   sound ring
   wait 50
   say "Gary" "Gary again! Good news. I'm not locked out."
   say "Nightjar" "That IS good news."
-  say "Gary" "I've put the same password on everything, so I can't forget. The printer. The parking gate. The supply closet."
+  say "Gary" "I've put the same password on everything, so I can't forget. The printer. The parking gate. The supply closet. That one hasn't got an exclamation mark, so I left it off."
   say "Nightjar" "..."
   say "Gary" "Oh. Now I'm locked out."
   narrate "You reset Gary's password."
-  set gary = 4
+  set gary_closet
+  run gary_reset
 
 // After the escape. Says what is left to do, and where.
 scene vera_report
@@ -63,8 +77,12 @@ scene vera_report
   say "Nightjar" "I'm on the floor. It's a good floor."
   say "Vera" "One more thing, then you can sleep. It has to be written down, or it'll happen again. All of it. My part too. The incident report."
   say "Vera" "Use the computer right there in the server room, straight in front of you."
-  if not memo_one or not memo_two
-    say "Vera" "And if you can find any more of my old memos, send them with it. I think Gary has one somewhere. I may have left one at Odile's."
+  if not memo_one and not memo_two
+    say "Vera" "And if you can find any of my old memos, send them with it. I think Gary has one somewhere. I may have left one at Odile's."
+  else if not memo_one
+    say "Vera" "And if you can find any more of my old memos, send them with it. I may have left one at Odile's."
+  else if not memo_two
+    say "Vera" "And if you can find any more of my old memos, send them with it. I think Gary has one somewhere."
   narrate "The computer in front of you is blinking: INCIDENT REPORT DUE."
 
 scene vera_night_two
@@ -72,7 +90,10 @@ scene vera_night_two
   wait 50
   say "Vera" "You got one. In a night. I'm putting that in your review."
   say "Nightjar" "Do we still do reviews?"
-  say "Vera" "No. Get some sleep. The gadget one can wait. Shepherd, isn't it?"
+  if not home_done
+    say "Vera" "No. Get some sleep. The gadget one can wait. Shepherd, isn't it?"
+  else
+    say "Vera" "No. Get some sleep. The money one can wait. Ledger, isn't it?"
   narrate "You hadn't told her the name yet."
   say "Vera" "Oh, and there's an alert archive on your computer. You could... no. Never mind. Go to bed."
 

@@ -32,13 +32,22 @@ room loopback
   npc 11 8 "Daemon" sprites=daemon palette=daemon
     if chapter == 1
       say "I run in the background. It's most of my personality."
+    if not post_done
       say "The Dead Letter Office? West, through Geotown, then south from the Guestbook. Mind the pop-ups."
-    else if chapter == 2
+    else if not home_done and sentry_ok
+      say "Shepherd's out past Server Pines. East along the Backbone, then north. You know the way through by now."
+    else if not home_done
       say "Shepherd's out past Server Pines. East along the Backbone, then north. The pines loop. Somebody I know knows the way, but one hop timed out."
-    else if chapter == 3
+    else if not count_done
       say "The Counting House is down in the Mire. South, then east. The market's nice. Buy a honeypot. It isn't honey."
-    else
+    else if not backups_awake
       say "Cold Storage is up past the Perimeter, in the west. Nobody's been there since the backups were made. That's sort of the problem."
+    else if not core_done
+      say "I heard the backups humming from here. The only way left is the big gate, straight up. It's your own front door, isn't it? I'm sorry."
+    else
+      say "It's gone quiet out here. The good kind. I might take up a hobby. In the background."
+  on enter when gary or memo_four and quest memos
+    run catch_up
   on enter once
     checkpoint
     narrate "THE WIRE. Every machine in the world has a front door here. Most of them are open."
@@ -96,7 +105,7 @@ room exchange
       say "I had a route through Server Pines once. Five hops. Here, take it. Hop three always times out on me."
       clue route
       say "Up, up, something, left, up. If you find out what the something is, don't tell me. I like the mystery."
-    else if chapter == 1
+    else if not post_done
       say "Quiet tonight. That's how you know something's wrong."
     else
       say "Did you hear? Someone unplugged Postmark. The spam's down by half. I almost miss it."
@@ -348,7 +357,7 @@ scene gate_code
         warp intake 7 9 up
       wrong
         sound deny
-        narrate "No. Put the pieces in the order you got them."
+        narrate "No. Each piece has a number. They're in your evidence."
       leave
         stop
   sound ring

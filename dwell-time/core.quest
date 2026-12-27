@@ -119,7 +119,6 @@ room records like=hall doors=left,down
       narrate "Vera's out-tray. There's a memo in it that she wrote and never sent. It's dated 211 days ago. It's one line long."
       narrate "MAYBE THEY NEED A SCARE."
       set memo_four
-      quest memos
       run memo_found
   stairs 13 2 -> corridor 2 2 down appears=letterread
   on enter
@@ -149,7 +148,9 @@ room corridor like=hall doors=left,right
     if not has porterbadge
       narrate "SUPPLY CLOSET. Badge first, then password. You don't have a badge that works here. There's one on that island, left of here."
       stop
-    if gary < 4
+    if gary
+      run catch_up
+    if not gary_closet
       run gary_four
     repeat 3
       code "SUPPLY CLOSET. Password?" length=10
@@ -164,10 +165,13 @@ room corridor like=hall doors=left,right
         leave
           stop
     sound ring
-    say "Gary" "Hi, it's Gary. Is it the closet? It's the same as always. Summer2026. No spaces. You told me to get rid of the exclamation mark."
+    say "Gary" "Hi, it's Gary. Is it the closet? It's the same as always. Summer2026. No spaces, and no exclamation mark. The closet hasn't got one."
+  on enter when gary or memo_four and quest memos
+    run catch_up
   on enter once
     checkpoint
-    run gary_four
+    if not gary_closet
+      run gary_four
 
 room closet like=hall doors=left,up
   put 2 1 4 1 "B"
@@ -201,8 +205,11 @@ room closet like=hall doors=left,up
       wait 60
       say "Vera" "You've gone quiet. You found it, didn't you?"
       say "Nightjar" "You knew somebody was in here. For 211 days."
-      say "Vera" "I thought it was one bored contractor. I thought there'd be an audit, and a scare, and they'd finally give us the money. I'd asked four times."
-      say "Vera" "Then it was a hospital full of people. I've been trying to say it all weekend."
+      say "Vera" "I saw one old login, at two in the morning. I thought it was one bored contractor. The auditors were due that month."
+      say "Vera" "They'd find the open account. There'd be a scare, and they'd finally give us the money. A scare on paper. I'd asked three times without one."
+      say "Vera" "Then the audit was put off, and put off again. And every week I didn't say it, it got harder to say."
+      say "Vera" "I was wrong about who it was, and what they'd do. Nobody made me close that alert. Then it was a hospital full of people."
+      say "Vera" "I've been trying to say it all weekend."
       say "Nightjar" "I'm going to finish this. Then I'm going to write it down. All of it."
       say "Vera" "Yes. Good. Do that. ...They're right above you, Nightjar. Be careful."
       clue falsepos
