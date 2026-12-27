@@ -12,7 +12,7 @@
     "test": "node scripts/run.mjs link && node --test test/*.test.mjs"
   },
   "dependencies": {
-    "8bit-quest-engine": "https://codeload.github.com/stevejboyle/8bit-quest-engine/tar.gz/bc51ca1de8dd56b5fe5670f84178cba889e8793e"
+    "8bit-quest-engine": "https://codeload.github.com/stevejboyle/8bit-quest-engine/tar.gz/02c0292ba9ebeac38b1a4f45be71974b80f6a414"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
