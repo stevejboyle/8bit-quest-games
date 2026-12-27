@@ -1,0 +1,87 @@
+// The case: what there is to do, and what Nightjar knows. Spoilers from top to bottom.
+
+quest ransom "Every screen is red"
+  note "Read the ransom note on your computer. Then call it what it is: a long weekend."  when not read_note
+  note "Someone at Mercy Point clicked something. Look at Gary's computer in Accounting. The hospital is at the east end of your street." when read_note
+
+quest postmark "Find Postmark"
+  note "The fake mail came from the Dead Letter Office, in Geotown. Jack in at your own computer, then head WEST from Loopback." when not post_named
+  note "Postmark is unmasked. Get out of the Dead Letter Office before they trace you!" when post_named and not post_done
+
+quest shepherd "Find Shepherd"
+  note "Check the alert archive on your own computer before you jack in." when not read_alert
+  note "Shepherd's Smart Home is past Server Pines, north-east of Loopback. The Packet Sniffer will light the dark part." when read_alert and not home_named
+  note "Shepherd is unmasked. Get out of the Smart Home before they trace you!" when home_named and not home_done
+
+quest ledger "Find Ledger"
+  note "The Counting House stands on an island in the Mire, south-east of Loopback. Its key is across the water in the market." when not has bankkey
+  note "You have the Counting Key. Open the gate at the east end of the market." when has bankkey and not count_named
+  note "Ledger is unmasked. Get out of the Counting House before they trace you!" when count_named and not count_done
+
+quest monday "Find Monday"
+  note "Wake the backups with the Restore Drive. They're in Cold Storage, north-west, past the hole in the Perimeter wall." when not backups_awake
+  note "The backups are awake. Open the big gate north of Loopback. The password has three parts, and each hacker gave you one." when backups_awake and not core_open
+  note "You're inside your own network. Monday is in here somewhere." when core_open and not monday_down
+  note "211 seconds. Get out!" when monday_down and not core_done
+  note "Write the incident report, at the console in the server room." when core_done
+
+quest gary "Gary is locked out"
+  note "Gary from Accounting has forgotten his password. Resets so far: {gary}."
+
+quest memos "Vera's old memos"
+  note "Somebody kept copies of Vera's budget memos. You've found {memos} of 4."
+
+clue sender "Gary's email"
+  note "The email said it was from\nMERCYPOINT.ORG.\nIt was from\nMERCYP0INT.ORG.\nThat O is a zero."
+  note "Posted at:\nDEAD LETTER OFFICE,\nGEOTOWN."
+
+clue missing "The missing number"
+  note "4470, 4471, 4472, 4474, 4475.\nNumbers in a log don't skip. If one is gone, somebody took it."
+
+clue postmark "POSTMARK, Lisbon"
+  note "Writes the crew's fake emails. Can't resist signing their work."
+  note "Fake senders, in the order they were sent:\nNOLAN\nUNWIN\nNOVAK\nOKORO" when saw_senders
+  note "Real name: NUNO." when post_named
+  note "Password, part 1:\nSEE" when post_named
+
+clue shepherd "SHEPHERD, Osaka"
+  note "Runs an army of hijacked gadgets. They call home on a steady beat."
+  note "The FRIDGE calls home every 15 minutes." when knows_fridge
+  note "One gadget wasn't stolen. It's a rice cooker, and it belongs to HARUTO." when saw_owner
+  note "Password, part 2:\nYOU" when home_named
+
+clue ledger "LEDGER, Toronto"
+  note "Locks the files and takes the money. Very polite."
+  note "The invoice has an author. Scrambled, it says:\nBEAT...." when saw_beat
+  note "Restored, it says:\n....RICE" when saw_rice
+  note "Password, part 3:\nMONDAY" when count_named
+
+clue monday "MONDAY, city unknown"
+  note "Leads the crew. Nobody has met them. Nobody likes them."
+  note "Contractor, badge 0008. Let go by a form email. It ended:\nSEE YOU MONDAY!" when saw_letter
+  note "The account was never closed." when saw_letter
+
+clue falsepos "The alert you closed"
+  note "211 days ago, account 0008 logged in at 2 AM. The alert was closed as a false positive.\nClosed by: NIGHTJAR."
+  note "9120, 9121, 9122,\n9124, 9125." when read_alert
+  note "Record 9123: NIGHTJAR logged in from Vera's desk." when found_truth
+
+clue garypass "Gary's password"
+  note "SUMMER2026"
+  note "He asked if he should add another exclamation mark." when gary >= 2
+  note "He uses it for everything." when gary >= 4
+
+clue hop "The missing hop"
+  note "Carved on a stump in Server Pines:\nHOP 3 GOES RIGHT."
+clue route "A route through the pines"
+  note "1  up\n2  up\n3  * timed out\n4  left\n5  up"
+
+clue swampsign "A sign in the Mire"
+  note "PRQGDB\n\nThree steps back, friend."
+
+clue memo "Vera's memos"
+  note "Four years of asking for the same small thing."
+  note "YEAR 1: We need to close old accounts. It would cost very little.\nDeclined." when memo_one
+  note "YEAR 2: We need to close old accounts. Please.\nDeclined." when memo_two
+  note "YEAR 3: I counted. There are 340. One will hurt somebody.\nDeclined. Lovely chart." when memo_three
+  note "NEVER SENT, 211 days ago:\nMaybe they need a scare." when memo_four

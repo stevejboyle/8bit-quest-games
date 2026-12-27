@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>8-Bit Quest Games</title>
+<meta name="description" content="Adventures in the style of the 8-bit consoles, free to play in your browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Work+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>8-Bit Quest Games</h1>
+    <p>Pick a cartridge. Every game is free and plays right here, with a keyboard, a gamepad or a touch screen.</p>
+  </header>
+  <ul id="shelf">
+    <!-- games -->
+  </ul>
+  <footer>
+    <p>Your progress stays in this browser, so come back on the same device to carry on.</p>
+    <p>A <code>.qpkg</code> is a whole game in one file. You only need it to run the <a href="https://github.com/stevejboyle/8bit-quest-engine">engine</a> yourself: press <b>Games</b> there and open the file. The <a href="https://github.com/stevejboyle/8bit-quest-games">scripts</a> are public too, but they're full of spoilers.</p>
+  </footer>
+</main>
+<script>
+// Someone who has played before carries on where they were.
+for (const cart of document.querySelectorAll('.cart')) {
+  try {
+    const save = JSON.parse(localStorage.getItem('quest-save:' + cart.dataset.game));
+    if (!save) continue;
+    const minutes = Math.floor(save.frames / 3600), play = cart.querySelector('.play');
+    play.textContent = 'Continue';
+    play.setAttribute('aria-label', 'Continue ' + cart.dataset.game);
+    if (minutes) cart.querySelector('.facts').append(Object.assign(document.createElement('li'), { className: 'played', textContent: minutes + ' min played' }));
+  } catch { /* no progress to show */ }
+}
+</script>
+</body>
+</html>

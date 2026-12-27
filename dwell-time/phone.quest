@@ -1,0 +1,96 @@
+// The people on the phone. Vera calls about the case, and Gary calls about Gary.
+
+scene vera_first
+  sound ring
+  wait 50
+  say "Vera" "It's Vera. Tell me you're seeing this too."
+  say "Nightjar" "Every screen. They've locked the records."
+  say "Vera" "How bad is it?"
+  say "Nightjar" "They left a phone number for customer support."
+  say "Vera" "How bad is THAT?"
+  say "Nightjar" "They picked up on the first ring. We've never done that."
+  say "Vera" "The wards are on paper. Nobody's in danger tonight. Monday, when surgery starts, is another matter."
+  say "Vera" "Somebody clicked something. It's Accounting. It's always Accounting."
+
+scene gary_one
+  say "Gary" "Oh, good, IT. I'm locked out again."
+  say "Nightjar" "I'm security, Gary."
+  say "Gary" "Then could you securely let me in?"
+  narrate "You reset Gary's password."
+  say "Gary" "I'll set it to Summer2026 with an exclamation mark."
+  say "Nightjar" "You just said it out loud, Gary."
+  say "Gary" "So should I add another one?"
+  set gary = 1
+  quest gary
+  clue garypass
+
+scene gary_two
+  sound ring
+  wait 50
+  say "Gary" "Hi, it's Gary. From Accounting. I'm locked out."
+  say "Nightjar" "Gary, I'm standing in a hacker's lobby."
+  say "Gary" "Oh, lovely. Is there parking?"
+  narrate "You reset Gary's password. He says he'll use Summer2026. You ask him not to. He says it's easier."
+  set gary = 2
+
+scene gary_three
+  sound ring
+  wait 50
+  say "Gary" "Is this a bad time?"
+  say "Nightjar" "There are toasters attacking me, Gary."
+  say "Gary" "I'll be quick, then. I'm locked out."
+  narrate "You reset Gary's password with one hand."
+  say "Gary" "Did you ever read my report? About the noises in the supply closet? I did the training, you know. The whole thing."
+  say "Nightjar" "Nobody does the whole thing."
+  set gary = 3
+
+scene gary_four
+  sound ring
+  wait 50
+  say "Gary" "Gary again! Good news. I'm not locked out."
+  say "Nightjar" "That IS good news."
+  say "Gary" "I've put the same password on everything, so I can't forget. The printer. The parking gate. The supply closet."
+  say "Nightjar" "..."
+  say "Gary" "Oh. Now I'm locked out."
+  narrate "You reset Gary's password."
+  set gary = 4
+
+// After the escape. Says what is left to do, and where.
+scene vera_report
+  sound ring
+  wait 50
+  say "Vera" "Every screen just came back. Every one. Are you all right?"
+  say "Nightjar" "I'm on the floor. It's a good floor."
+  say "Vera" "One more thing, then you can sleep. It has to be written down, or it'll happen again. All of it. My part too. The incident report."
+  say "Vera" "Use the computer right there in the server room, straight in front of you."
+  if not memo_one or not memo_two
+    say "Vera" "And if you can find any more of my old memos, send them with it. I think Gary has one somewhere. I may have left one at Odile's."
+  narrate "The computer in front of you is blinking: INCIDENT REPORT DUE."
+
+scene vera_night_two
+  sound ring
+  wait 50
+  say "Vera" "You got one. In a night. I'm putting that in your review."
+  say "Nightjar" "Do we still do reviews?"
+  say "Vera" "No. Get some sleep. The gadget one can wait. Shepherd, isn't it?"
+  narrate "You hadn't told her the name yet."
+  say "Vera" "Oh, and there's an alert archive on your computer. You could... no. Never mind. Go to bed."
+
+scene vera_night_three
+  sound ring
+  wait 50
+  say "Vera" "Two down. How are you holding up?"
+  say "Nightjar" "I found the alert, Vera. From 211 days ago. I closed it. I don't remember, but it's my name."
+  narrate "She's quiet for a long time."
+  say "Vera" "Everybody misses one. Go home."
+  say "Nightjar" "I AM home."
+  say "Vera" "Then go to sleep. Please."
+
+scene vera_night_four
+  sound ring
+  wait 50
+  say "Vera" "Three. Only Monday left."
+  say "Nightjar" "They're not outside, Vera. The trail goes into OUR network. They've been living in there."
+  say "Vera" "Then don't open that gate until the backups are awake. If it goes wrong, I want something to go back to."
+  say "Nightjar" "Do we know if the backups work?"
+  say "Vera" "I asked for the money to test them. Twice."

@@ -1,0 +1,112 @@
+// Places to jump to while testing. In developer mode, pick "Jump to..." on the title, or press Down on the pause screen.
+// They run in story order, so each one only lists what Nightjar gained since the one before.
+jump "Onto the Wire" loopback 7 6 down
+  set vera_called
+  set met_odile
+  give killcmd quietly
+  give thermos quietly
+  set read_note
+  set gary = 1
+  quest gary quietly
+  clue garypass quietly
+  clue sender quietly
+  clue postmark quietly
+  quest ransom done quietly
+  quest postmark quietly
+
+jump "Dead Letter Office" counter 7 8 up
+  give coin 40 quietly
+  give brute 6 quietly
+  set geo_gift
+
+jump "The four Veras" returns 7 2 up
+  give sniffer quietly
+  give postkey quietly
+  set gary = 2
+  set saw_senders
+
+jump "Saturday night" flat 7 7 down
+  set post_found
+  set post_beaten
+  set post_named
+  set post_done
+  quest postmark done quietly
+  set chapter = 2
+  give heartbeat quietly
+  time 23 quietly
+
+jump "The Smart Home" smartlane 7 8 up
+  set called_two
+  set read_alert
+  clue falsepos quietly
+  quest shepherd quietly
+  set sentry_ok
+  clue route quietly
+  clue hop quietly
+  give patch quietly
+
+jump "The flock" hallway 13 5 right
+  give ping quietly
+  give housekey quietly
+  set knows_fridge
+  set saw_owner
+  clue shepherd quietly
+
+jump "Sunday night" flat 7 7 down
+  set flock_met
+  set flock_down
+  set home_named
+  set home_done
+  set gary = 3
+  quest shepherd done quietly
+  set chapter = 3
+  give heartbeat quietly
+  time 23 quietly
+
+jump "The Counting House" lobby3 7 8 up
+  set called_three
+  quest ledger quietly
+  give bankkey quietly
+
+jump "Ledger" hall3 7 2 up
+  give restore quietly
+  give vaultkey quietly
+  set saw_beat
+  set saw_rice
+  set knows_beatrice
+  clue ledger quietly
+
+jump "Monday, 4 AM" flat 7 7 down
+  set ledger_met
+  set ledger_beaten
+  set count_named
+  set count_done
+  quest ledger done quietly
+  set chapter = 4
+  give heartbeat quietly
+  time 4 quietly
+
+jump "Inside Mercy Point" intake 7 8 up
+  set called_four
+  quest monday quietly
+  clue monday quietly
+  set backups_awake
+  set core_open
+
+jump "Monday" closet 7 8 up
+  set ward_open
+  set saw_letter
+  give porterbadge quietly
+  set closet_open
+  set gary = 4
+
+jump "The report" machine 7 6 up
+  set found_truth
+  set monday_met
+  set monday_down
+  set core_done
+  clue falsepos quietly
+
+jump "Monday morning" outside 6 5 down
+  set cause = 3
+  quest monday done quietly

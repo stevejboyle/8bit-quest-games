@@ -1,0 +1,273 @@
+// Dungeon 3: the Counting House. Ledger's lesson is that what was scrambled can be put back.
+// The way through: a fine survey, the coins, the Restore Drive, the audit, the waiting room, Ledger, the name.
+map count "The Counting House" music=holdmusic dungeon goal=desk3
+  row -       desk3  boss3  strong
+  row waiting audit  hall3  vaultl
+  row -       survey lobby3 coinroom
+  recolor slab=countFloor brick=countWall torch=countLamp
+
+// In a scrambled room E is a wall and e is a floor. Restoring it swaps them. Playing it again swaps them back.
+scene flip
+  if plain
+    set plain = 0
+    change back
+  else
+    set plain = 1
+    change "E" "-"
+    change "e" "X"
+
+scene count_traced
+  sound blast
+  shake 40
+  narrate "TRACED. A door opens under you marked FEES. You land back in the lobby, a little poorer. You still know what you know."
+  take coin 15
+  heal all
+  warp lobby3 7 8 up
+
+room lobby3 like=hall
+  put 2 2 3 1 "J"
+  put 11 2 3 1 "J"
+  put 5 8 1 2 "h"
+  put 10 8 1 2 "h"
+  warp 7 11 wide -> island 7 6 down
+  lock 7 0 wide "ACCOUNTS. It takes Credentials." id=accountsdoor
+  enemy auditor 4 5 when hour == 23
+  enemy auditor 11 5 when hour == 23
+  sign 5 3 "PLEASE TAKE A NUMBER. Now serving: 12. You are: 8,000,211."
+  sign 10 3 "LEFT: How did we do? RIGHT: Cash Handling. UP: Accounts."
+  on enter once
+    checkpoint
+    narrate "THE COUNTING HOUSE. Soft carpet, soft lighting, and very soft music. Your payment is important to them."
+
+room survey like=hall doors=right
+  put 3 3 2 1 "c"
+  put 11 3 2 1 "c"
+  npc 7 3 "Customer Care" sprites=vendor palette=ledger
+    if surveyed
+      say "Thank you for your feedback! It has been locked."
+      stop
+    say "Hi there! How would you rate your ransom experience today?"
+    ask "Your rating?"
+      option "Excellent"
+        say "Customer Care" "That's what everybody says! It's very suspicious!"
+        narrate "Two auditors arrive to look into it."
+        spawn auditor 4 7
+        spawn auditor 11 7
+      option "Poor"
+        say "Customer Care" "I'm so sorry to hear that. Let me fetch my manager. I'm the manager. Here's a small something."
+        run survey_gift
+      option "I'd like to complain"
+        say "Customer Care" "Oh! Nobody EVER does! There's a form! There's a KEY to the form!"
+        run survey_gift
+  sign 5 5 "CUSTOMER PROMISE. If we lose your files, we'll be very disappointed."
+
+scene survey_gift
+  set surveyed
+  give creds
+  signal surveydone
+
+room coinroom like=hall doors=left
+  put 2 2 2 1 "J"
+  put 12 2 2 1 "J"
+  put 2 8 2 1 "J"
+  put 12 8 2 1 "J"
+  put 6 4 1 1 "J"
+  put 9 4 1 1 "J"
+  enemy clicker 5 6
+  enemy clicker 10 6
+  enemy clicker 8 3
+  enemy auditor 11 5
+  chest 6 7 creds appears=clear id=coinkey
+  chest 9 7 dungeonfile appears=clear id=countmap
+  sign 4 3 "CASH HANDLING. The jelly ones love money. A Honeypot will keep them busy."
+  sign 9 9 "The deposit slot only goes one way. Money comes in, says the sign. It doesn't say what happens next."
+
+room hall3 like=hall
+  put 15 6 "X"
+  put 3 3 2 1 "J"
+  put 11 3 2 1 "J"
+  put 3 8 2 1 "J"
+  put 11 8 2 1 "J"
+  lock 7 11 wide id=accountsdoor2
+  lock 15 5 "SECURE STORAGE. It takes Credentials." id=storagedoor
+  lock 7 0 wide needs=vaultkey "MANAGEMENT. It wants the Vault Key." id=vaultdoor
+  enemy auditor 5 5
+  enemy auditor 10 7
+  sign 5 9 "LEFT: Audit. RIGHT: Secure Storage. UP: Management. Everything you see is billable."
+  on enter once
+    checkpoint
+
+room vaultl like=hall doors=left
+  put 0 6 "X"
+  put 4 1 1 10 "e"
+  put 9 1 6 10 "-"
+  put 10 3 "J"
+  put 10 8 "J"
+  lock 0 5 id=storagedoor2
+  chest 12 5 restore id=restorechest
+    narrate "It's a drive full of yesterday. As you lift it, the room scrambles shut around you."
+    set vault_shut
+    change 6 1 1 10 "E"
+    narrate "Press B to restore the room."
+    equip restore
+  put 6 1 1 10 "-"
+  sign 3 3 "SECURE STORAGE. Things that could spoil our business. Do NOT press RESTORE."
+  on enter when vault_shut
+    set plain = 0
+    change back
+  on flute
+    if vault_shut
+      change 6 1 1 10 "-"
+      if not vault_done
+        set vault_done
+        narrate "The wall that wasn't there isn't there any more. What was scrambled can be put back."
+        narrate "In some rooms it swaps two kinds of thing. Press again to swap them back."
+    else
+      narrate "Nothing to restore."
+
+room audit like=hall doors=left,right
+  put 3 1 1 10 "e"
+  put 6 1 1 10 "E"
+  put 9 1 1 10 "e"
+  put 12 1 1 10 "E"
+  put 4 1 2 2 "J"
+  put 7 9 2 2 "J"
+  sign 14 3 "THE AUDIT. Some of this is scrambled. Some of it only looks solid. Restore, step, scramble, step."
+  enemy auditor 4 7
+  chest 11 2 coin 40 id=auditchest
+  on enter
+    set plain = 0
+    change back
+  on flute
+    run flip
+
+terminal invoice "INVOICE 0211"
+  "To:      Mercy Point"
+  "For:     your own files"
+  "Fee:     too much"
+  "Service: 10 percent"
+  "Tip:     optional"
+  ""
+  "File details"
+  "Author:  BEAT####" when not plain
+  "Author:  ####RICE" when plain
+  ""
+  "Thank you for choosing us."
+
+room waiting like=hall doors=right
+  put 1 1 1 10 "B"
+  put 5 3 1 6 "E"
+  put 2 3 3 1 "E"
+  put 2 8 3 1 "E"
+  put 8 2 2 1 "c"
+  treasure 3 5 vaultkey id=vaultkeyhere
+  npc 11 3 "Customer" sprites=elder palette=elder
+    say "I've been on hold since March. I've started humming the harmony."
+  sign 8 2 sprite=computer palette=tool id=invoicepc
+    terminal invoice
+    if plain
+      set saw_rice
+    else
+      set saw_beat
+    clue ledger
+    if saw_beat and saw_rice
+      if not knows_beatrice
+        set knows_beatrice
+        sound secret
+        narrate "First BEAT, then RICE. Two halves of one author."
+    else
+      narrate "Half of the author's name is scrambled. It might read differently if the room were the other way round."
+  sign 11 7 "THE WAITING ROOM. Your call is important to us. It isn't, but the music is nice."
+  on enter
+    set plain = 0
+    change back
+  on flute
+    run flip
+
+room boss3 like=hall
+  put 7 0 2 1 "X"
+  put 3 2 1 1 "J"
+  put 12 2 1 1 "J"
+  put 3 9 1 1 "J"
+  put 12 9 1 1 "J"
+  lock 7 11 wide needs=vaultkey id=vaultdoor2
+  shutter 0 5 opens=ledgerdown
+  shutter 0 6 opens=ledgerdown
+  shutter 15 5 opens=ledgerdown
+  shutter 15 6 opens=ledgerdown
+  on enter when not ledger_beaten
+    checkpoint
+    if not ledger_met
+      set ledger_met
+      say "Ledger" "Hi there! You're through to Ledger. Thanks so much for holding."
+      say "Nightjar" "Unlock the hospital's files."
+      say "Ledger" "I hear that you're frustrated. I'd be frustrated too! Can I put you on a brief hold?"
+      narrate "Hit Ledger until they fall, then press B to RESTORE. That's the only thing they can't bill you for."
+    music showdown
+    spawn bossledger 7 3
+  treasure 7 5 heartbeat appears=ledgerdown id=countheart
+  on flute
+    sound rollback
+  on ledgerdown
+    music holdmusic
+    sound secret
+    say "Ledger" "That's... everything's back the way it was. Oh dear. That's our whole business model."
+
+room strong like=hall doors=left
+  put 3 2 10 1 "J"
+  put 3 9 10 1 "J"
+  chest 7 5 root id=rootchest
+  chest 9 5 coin 60 id=strongcoins
+  sign 11 5
+    if memo_three
+      narrate "A cabinet of stolen files. The MERCY POINT folder is very thin now."
+    else
+      narrate "A cabinet of stolen files. In the MERCY POINT folder is a memo from Vera, from last year. She'd counted the old accounts. There were 340."
+      set memo_three
+      quest memos
+      run memo_found
+
+room desk3 like=hall doors=right
+  put 3 1 10 1 "B"
+  put 6 5 4 1 "c"
+  put 7 5 2 1 "@"
+  sign 7 5 sprite=computer palette=tool id=ledgerpc
+    run ledger_login
+  sign 8 5 sprite=computer palette=tool id=ledgerpcb
+    run ledger_login
+  sign 4 8 "A framed certificate: EMPLOYEE OF THE MONTH. It's signed by the employee."
+  on enter once
+    checkpoint
+    heal all
+
+scene ledger_login
+  if count_named
+    narrate "It just says: THANK YOU FOR HOLDING."
+    stop
+  repeat 3
+    code "LEDGER'S COMPUTER. Your real first name?" length=8
+      answer "BEATRICE"
+        run ledger_named
+        stop
+      wrong
+        sound deny
+        narrate "WRONG. HINT: EVERY DOCUMENT HAS AN AUTHOR."
+      leave
+        stop
+  sound ring
+  say "Vera" "Is there an invoice? Look at the author. Then restore the room, and look again."
+
+scene ledger_named
+  set count_named
+  sound fanfare
+  say "Ledger" "Oh! You read the metadata. Nobody reads the metadata."
+  say "Beatrice" "I'm good at this, you know. I answer in one ring. I send reminders. I had a real job once, and they said I was TOO helpful."
+  say "Nightjar" "There are people in beds, Beatrice."
+  say "Beatrice" "...It's just a number on my screen. It's always just a number. I think I liked it that way."
+  say "Beatrice" "My piece is MONDAY. Like the boss. Monday used to work for you, did you know? Never stopped talking about it. Never really left."
+  clue ledger
+  clue monday
+  narrate "MONDAY. You write it down. The hold music speeds up."
+  music traced
+  say "Beatrice" "That's the trace. Would you like to take a short survey before you RUN?"
+  countdown 75 "TRACE" then count_traced

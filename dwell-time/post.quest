@@ -1,0 +1,370 @@
+// Dungeon 1: the Dead Letter Office. Postmark's lesson is that things aren't from who they say they're from.
+// The way through: open the honest parcel, 4473 in the slots for the Sniffer, the fifth sender, the true carrier, the line-up, the name.
+map post "The Dead Letter Office" music=deadletters dungeon goal=postdesk
+  row -       boss1   postdesk -
+  row slots   returns scales   darkmail
+  row parcels counter mailbags drafts
+  recolor slab=postFloor brick=postWall torch=postLamp
+
+layout hall
+  XXXiXXX--XXXiXXX
+  X--------------X
+  X--------------X
+  X--------------X
+  X--------------X
+  ----------------
+  ----------------
+  X--------------X
+  X--------------X
+  X--------------X
+  X--------------X
+  XXXXXXX--XXXXXXX
+
+scene post_traced
+  sound blast
+  shake 40
+  narrate "TRACED. The floor turns into a chute. You land by the front counter, a little poorer. You still know what you know."
+  take coin 15
+  heal all
+  warp counter 7 8 up
+
+room counter like=hall
+  put 3 3 3 1 "h"
+  put 10 3 3 1 "h"
+  put 2 8 2 1 "I"
+  put 12 8 2 1 "I"
+  warp 7 11 wide -> postoffice 7 6 down
+  lock 7 0 wide "STAFF ONLY. It takes Credentials." id=counterdoor
+  sign 5 4 "COUNTER 1: Letters from your bank. (Not your bank.)"
+  sign 10 4 "COUNTER 2: You have won a prize. (There's no prize.)"
+  enemy stamper 4 6 when hour < 23
+  enemy stamper 11 6 when hour < 23
+  on enter once
+    checkpoint
+    narrate "THE DEAD LETTER OFFICE. Ten million letters a day, and not one of them true."
+
+room parcels like=hall doors=right
+  put 1 1 14 1 "L"
+  put 6 9 4 2 "I"
+  put 2 8 2 1 "I"
+  sign 7 2 "PARCEL AUDIT. One of these is from who it says it's from. The hospital's address is MERCYPOINT.ORG. Read slowly."
+  sign 3 3 "FROM: billing@mercyp0int.org"
+  sign 6 3 "FROM: prizes@mercypoint.org.win"
+  sign 9 3 "FROM: canteen@mercypoint.org"
+  sign 12 3 "FROM: vera@mercypiont.org"
+  sign 3 4 sprite=chest palette=chest id=p1 when not opened_one
+    set opened_one
+    remove p1
+    sound deny
+    narrate "It wasn't billing."
+    spawn trojan 3 4
+  sign 6 4 sprite=chest palette=chest id=p2 when not opened_two
+    set opened_two
+    remove p2
+    sound deny
+    narrate "It wasn't a prize."
+    spawn trojan 6 4
+  chest 9 4 creds id=p3
+    narrate "It's soup, and under the soup, a sticky note. The canteen is the only honest department in the building."
+  sign 12 4 sprite=chest palette=chest id=p4 when not opened_four
+    set opened_four
+    remove p4
+    sound deny
+    narrate "MERCYPIONT. Look again. It wasn't Vera."
+    spawn trojan 12 4
+  sign 5 8 "The chute you came in by is stuck. Up and out, I'm afraid. The exit's through the right-hand door, then down."
+  on enter once
+    checkpoint
+
+room mailbags like=hall doors=left,right
+  put 4 3 2 1 "I"
+  put 10 3 2 1 "I"
+  put 4 8 2 1 "I"
+  put 10 8 2 1 "I"
+  enemy stamper 6 3
+  enemy stamper 9 8
+  enemy phish 12 9
+  enemy phish 12 2
+  shutter 15 5 opens=clear
+  shutter 15 6 opens=clear
+  chest 7 5 dungeonfile appears=clear id=postmap
+  sign 2 2 "OUTGOING. Today's batch: 'Your parcel is late.' 'Your account is closed.' 'Hello dear.'"
+
+terminal outbox "OUTBOX: POSTMARK"
+  "Best work. Do NOT delete."
+  ""
+  "1 From NOLAN, the bank"
+  "  Clicked by: 40"
+  "2 From UNWIN, the courier"
+  "  Clicked by: 112"
+  "3 From NOVAK, the prince"
+  "  Clicked by: 3"
+  "4 From OKORO, the helpdesk" id=fourth
+  "  Clicked by: 1  GARY" id=fourthb
+  ""
+  "I always sign my work."
+  "First letter of each."
+
+terminal outboxafter "OUTBOX: POSTMARK"
+  "1 From NOLAN, the bank"
+  "2 From UNWIN, the courier"
+  "3 From NOVAK, the prince"
+  "4 From OKORO, the helpdesk"
+  ""
+  "I always sign my work."
+
+scene found_outbox
+  sound secret
+  set saw_senders
+  narrate "There it is. One click, one Gary, one hospital."
+  narrate "NOLAN, UNWIN, NOVAK, OKORO. Postmark signs everything. You note down all four names, in order."
+  clue postmark
+  signal outkey
+
+room drafts like=hall doors=left
+  put 3 2 3 1 "c"
+  put 10 2 3 1 "c"
+  put 12 8 2 2 "I"
+  put 2 8 2 2 "I"
+  sign 7 3 sprite=computer palette=tool id=outboxpc
+    if saw_senders
+      terminal outboxafter
+      stop
+    narrate "Postmark's outbox. Which one got into Mercy Point?"
+    terminal outbox
+      pick fourth
+        run found_outbox
+      pick fourthb
+        run found_outbox
+      wrong
+        narrate "That one went somewhere else. Who clicked, at the hospital?"
+  chest 11 5 creds appears=outkey id=outchest
+  enemy phish 4 5
+  enemy phish 11 9
+  sign 5 5 "SPELLING MISTAKES ARE A FEATURE. They keep the clever ones away. - Postmark"
+
+terminal sortlog "SORTING MACHINE LOG"
+  "4470 02:51 SORTED 9000"
+  "4471 02:58 OPENED BADGE 0192"
+  "4472 03:01 OPENED BADGE 0008"
+  "4474 03:01 CLOSED"
+  "4475 03:07 ALARM TEST OK"
+  ""
+  "Locker code: the record that somebody removed."
+
+room returns like=hall
+  put 3 3 2 2 "L"
+  put 11 3 2 2 "L"
+  put 3 7 2 2 "L"
+  put 11 7 2 2 "L"
+  put 15 6 "X"
+  lock 7 11 wide id=counterdoor2
+  lock 7 0 wide needs=postkey "POSTMASTER. It wants the Sorting Key." id=postdoor
+  lock 15 5 "SCALES. It takes Credentials." id=scalesdoor
+  sign 5 2 sprite=computer palette=tool id=sortpc
+    terminal sortlog
+    clue missing
+  sign 9 2 "WEST: lockers. EAST: scales. NORTH: the Postmaster. RETURN TO SENDER: everyone."
+  enemy stamper 6 5
+  enemy stamper 9 8
+  on enter once
+    checkpoint
+    run gary_two
+
+room slots like=hall doors=right
+  put 2 1 12 2 "L"
+  put 6 3 4 1 "X"
+  put 6 4 1 2 "X"
+  put 9 4 1 2 "X"
+  shutter 7 5 wide opens=lockeropen
+  chest 7 4 sniffer id=snifferchest
+    narrate "Labels lie. This doesn't. Dark rooms won't bother you now, and neither will Server Pines."
+  sign 11 4 sprite=keypad palette=mint id=lockerpad
+    if locker_open
+      narrate "The light is green."
+      stop
+    repeat 3
+      code "LOCKER. Which record is missing?" digits=4
+        answer "4473"
+          set locker_open
+          sound unlock
+          signal lockeropen
+          stop
+        wrong
+          sound deny
+        leave
+          stop
+    sound ring
+    say "Vera" "Stuck? Look at the sorting machine's log, in the room to the right. Read the numbers down the side, not the words."
+  enemy phish 3 8
+  enemy phish 12 9
+
+room scales like=hall doors=left,right
+  put 0 6 "X"
+  put 6 2 4 1 "h"
+  put 6 9 4 1 "h"
+  lock 0 5 id=scalesdoor2
+  enemy trojan 11 3
+  enemy trojan 11 8
+  enemy stamper 8 5
+  shutter 15 5 opens=clear
+  shutter 15 6 opens=clear
+  sign 3 3 "WEIGH STATION. If a message is too good to be true, put it on the left."
+  sign 12 4 "NIGHT ROUND. It's dark past here. Three carriers. Two are lying."
+  on clear
+    checkpoint
+
+room darkmail like=hall doors=left dark
+  put 4 2 2 1 "L"
+  put 10 2 2 1 "L"
+  put 4 9 2 1 "L"
+  put 10 9 2 1 "L"
+  npc 12 3 "Carrier" sprites=folk palette=courier id=carrier1 when not has postkey
+    run carrier_check
+    if sniff_ok
+      narrate "The Sniffer shows where they really come from: a basement, pretending to be Lisbon."
+      ask "Take the key they're holding out?"
+        option "Take it"
+          sound deny
+          narrate "It's a rubber snake."
+          hurt 1
+        option "No, thank you"
+          say "Carrier" "Suit yourself, dear customer friend."
+  npc 13 6 "Carrier" sprites=folk palette=courier id=carrier2 when not has postkey
+    run carrier_check
+    if sniff_ok
+      narrate "The Sniffer shows where they really come from: THE DEAD LETTER OFFICE, SORTING HALL. It's true."
+      ask "Take the key they're holding out?"
+        option "Take it"
+          say "Carrier" "Finally. Do you know how long I've been stood here being honest?"
+          give postkey
+          signal keytaken
+          remove carrier1
+          remove carrier3
+        option "No, thank you"
+          say "Carrier" "Nobody believes the real one. It's a hazard of the job."
+  npc 12 8 "Carrier" sprites=folk palette=courier id=carrier3 when not has postkey
+    run carrier_check
+    if sniff_ok
+      narrate "The Sniffer shows where they really come from: seven countries at once. Nobody comes from seven countries at once."
+      ask "Take the key they're holding out?"
+        option "Take it"
+          sound deny
+          narrate "It's a rubber snake. It has a coupon on it."
+          hurt 1
+        option "No, thank you"
+          say "Carrier" "You have been selected! To leave!"
+  enemy spearphish 6 4
+  enemy spearphish 6 8
+  sign 3 4 "It's pitch dark. Your Sniffer would light this up. Press B."
+
+scene carrier_check
+  set sniff_ok = has sniffer
+  if not sniff_ok
+    say "Carrier" "I'm the real one."
+
+// ---- the line-up ----
+scene wrong_vera
+  sound deny
+  narrate "She turns into a cloud of spam."
+  spawn phish 4 8
+  spawn phish 11 8
+
+scene right_vera
+  set post_found
+  remove vera1
+  remove vera2
+  remove vera3
+  remove vera4
+  music showdown
+  shake 30
+  say "Postmark" "What gave me away? Was it the hair?"
+  say "Nightjar" "Vera would never ask for my password. Nobody real ever does."
+  spawn bosspost 7 3
+
+room boss1 like=hall doors=down,right
+  lock 7 11 wide needs=postkey id=postdoor2
+  shutter 15 5 opens=postdown
+  shutter 15 6 opens=postdown
+  npc 3 4 "Vera" sprites=vera palette=vera id=vera1 when not post_found
+    say "Nightjar? You shouldn't be in here. Go home. I'll send someone. We don't HAVE someone, but I'll send them."
+    ask "Is this one Postmark?"
+      option "Yes. Got you!"
+        run wrong_vera
+      option "Let me think"
+        say "Vera" "Think faster."
+  npc 6 3 "Vera" sprites=vera palette=vera id=vera2 when not post_found
+    say "I put you in for a raise. It was declined. I put in for a chair, and that was declined too."
+    ask "Is this one Postmark?"
+      option "Yes. Got you!"
+        run wrong_vera
+      option "Let me think"
+        say "Vera" "It was a nice chair."
+  npc 9 3 "Vera" sprites=vera palette=vera id=vera3 when not post_found
+    say "There you are. Quickly, I'm locked out. Give me your password, and I'll fix everything from my end."
+    ask "Is this one Postmark?"
+      option "Yes. Got you!"
+        run right_vera
+      option "Let me think"
+        say "Vera" "There's no time to think! That's what I always say!"
+  npc 12 4 "Vera" sprites=vera palette=vera id=vera4 when not post_found
+    say "Have you eaten? You haven't eaten. There's a sandwich in the fridge with my name on it. Take it. It's from Tuesday."
+    ask "Is this one Postmark?"
+      option "Yes. Got you!"
+        run wrong_vera
+      option "Let me think"
+        say "Vera" "Think about the sandwich."
+  on enter once
+    checkpoint
+    narrate "Four Veras look up at once. One of them is Postmark. Talk to each of them."
+  on enter when post_found and not post_beaten
+    music showdown
+    spawn bosspost 7 3
+  treasure 7 5 heartbeat appears=postdown id=postheart
+  on postdown
+    music deadletters
+    sound secret
+    say "Postmark" "Fine. FINE. My desk's through there. But you'll never get my name. Nobody ever reads the names."
+
+room postdesk like=hall doors=left
+  put 3 2 10 1 "L"
+  put 6 5 4 1 "c"
+  put 7 5 2 1 "@"
+  sign 7 5 sprite=computer palette=tool id=postpc
+    run postmark_login
+  sign 8 5 sprite=computer palette=tool id=postpcb
+    run postmark_login
+  sign 4 8 "A shelf of rubber stamps. URGENT. FINAL NOTICE. DEAR SIR OR MADAM. One is worn right down: SORRY."
+  on enter once
+    checkpoint
+    heal all
+
+scene postmark_login
+  if post_named
+    narrate "It just says: BYE."
+    stop
+  repeat 3
+    code "POSTMARK'S COMPUTER. Your real first name?" length=4
+      answer "NUNO"
+        run postmark_named
+        stop
+      wrong
+        sound deny
+        narrate "WRONG. HINT: I ALWAYS SIGN MY WORK."
+      leave
+        stop
+  sound ring
+  say "Vera" "Those four fake senders. Read me just the first letter of each. In order."
+
+scene postmark_named
+  set post_named
+  sound fanfare
+  say "Postmark" "...Nobody's called me Nuno in years. Not even my mother. She gets my newsletters."
+  say "Nuno" "I used to deliver real letters. People were pleased to see me. Do you know what that's like?"
+  say "Nightjar" "I work in security. No."
+  say "Nuno" "Monday has the big password. We each keep a piece. Mine's SEE. I never knew the rest. I didn't ask. I should've asked."
+  clue postmark
+  narrate "SEE. You write it down. Then every light in the room turns red."
+  music traced
+  say "Nuno" "That's the trace. I didn't start it! RUN! Sorry! Run!"
+  countdown 75 "TRACE" then post_traced

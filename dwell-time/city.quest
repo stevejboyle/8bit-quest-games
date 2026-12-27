@@ -1,0 +1,439 @@
+// The city, where it is always night and always raining, and the rooms you come home to.
+map city "The City" music=rain outdoors weather=rain
+  row alley street corner mercy
+
+room alley
+  art
+    nnnnnnnnnnnnnnnn
+    nnunnwnnnnunnwnn
+    nnnnnnnnnnnnnnnn
+    nnlnnnnKnnnnnlnn
+    nkkkkkkkkkkkkkkk
+    nkkkkkkkkkkkkkkk
+    naaaaaaaaaaaaaaa
+    naaaaaaaaaaaaaaa
+    nkkkkkkkkkkkkkkk
+    nkkkkkkkkkkkkkkk
+    nkkkkkkkkkkkkkkk
+    nnnnnnnnnnnnnnnn
+  warp 7 3 -> flat 7 9 up
+  sign 5 4 "THE LOOPBACK APARTMENTS. Unit 1 of 1."
+  npc 11 9 "Someone Smoking" sprites=folk palette=folkPurple
+    if chapter == 1
+      say "Power's fine. Phones are fine. It's just the hospital that's gone red. You work there? Course you do. You've got the face."
+    else if chapter == 2
+      say "My doorbell told me to have a nice day this morning. It doesn't have a speaker."
+    else
+      say "Long weekend. Everyone's away. That's when they do it, isn't it? When there's only one of you."
+
+room street
+  art
+    nnnnnnnnnnnnnnnn
+    nwnnunnunnwnnunn
+    nnnnnnnnnnnnnnnn
+    nnunnwnlnnunlnwn
+    kkkkkkkkkkkkkkkk
+    kkkkkkkkkkkkkkkk
+    aaaaaaaaaaaaaaaa
+    aaaaaaaaaaaaaaaa
+    kkkkkkkkkkkkkkkk
+    kkkkkkkkkkkkkkkk
+    kkkkkkkkkkkkkkkk
+    nnnnnnnnnnnnnnnn
+  sign 3 4 sprite=phone palette=slate
+    narrate "A public phone. Somebody has scratched into it: FREE WIFI. There's no wifi."
+  npc 11 9 "Courier" sprites=folk palette=courier roam=1
+    if chapter == 1
+      say "Three days of holiday and I'm on every one. What's your excuse?"
+    else
+      say "You again! Don't they have a day team?"
+      say "Nightjar" "I am the day team."
+
+room corner
+  art
+    nnnnnnnnnnnnnnnn
+    nnNnnnnnnnnnnNnn
+    nnnwwnnnnnnwwnnn
+    nnnwwnnKnnnwwnnn
+    kkkkkkkkkkkkkkkk
+    kkkkkkkkkkkkkkkk
+    aaaaaaaaaaaaaaaa
+    aaaaaaaaaaaaaaaa
+    kkkkkkkkkkkkkkkk
+    kkkkkkkkkkkkkkkk
+    kkkkkkkkkkkkkkkk
+    nnnnnnnnnnnnnnnn
+  warp 7 3 -> diner 7 9 up
+  sign 5 4 "ODILE'S. Open all night. Closed for no one."
+
+room mercy
+  art
+    nnnnnnnnnnnnnnnn
+    nwuwun++nwuwuwun
+    nnnnnn++nnnnnnnn
+    nuwuwnKKnwuwuuwn
+    kkkkkkkkkkkkkkkn
+    kkkkkkkkkkkkkkkn
+    aaaaaaaaaaaaaaan
+    aaaaaaaaaaaaaaan
+    kkkkkkkkkkkkkkkn
+    kkkkkkkkkkkkkkkn
+    kkkkkkkkkkkkkkkn
+    nnnnnnnnnnnnnnnn
+  warp 6 3 wide -> lobby 7 9 up
+  sign 4 4 "MERCY POINT HOSPITAL. We never close. Visitors, please sign in. Visitors, please also sign out."
+
+// ======== indoors ========
+map inside "Indoors" music=rain
+  row flat  diner lobby accounts machine
+  recolor inside=plaster floor=carpet cloth=sheet
+
+terminal ransomnote "YOUR FILES ARE SAFE*"
+  "Hello, Mercy Point Hospital!"
+  ""
+  "Your files have been locked by LONG WEEKEND, a leading provider of having your files."
+  ""
+  "Pay by MONDAY, 6 AM."
+  "After that they are deleted."
+  ""
+  "Questions? Our support team is here 24 hours a day."
+  ""
+  "Your team tonight:"
+  "  POSTMARK  delivery"
+  "  SHEPHERD  hosting"
+  "  LEDGER    billing"
+  "  MONDAY    management"
+  ""
+  "Have a great weekend!"
+  ""
+  "* from you"
+
+terminal archive "ALERT ARCHIVE"
+  "Closed alerts, 211 days ago"
+  ""
+  "9120 23:02 LOGIN  NIGHTJAR"
+  "9121 23:40 LOGOUT NIGHTJAR"
+  "9122 02:14 ALERT  ACCT 0008"
+  "9124 02:16 CLOSED NIGHTJAR"
+  "9125 02:17 LOGOUT NIGHTJAR"
+  ""
+  "Reason: FALSE POSITIVE"
+
+terminal report "INCIDENT REPORT"
+  "Mercy Point Hospital"
+  "Prepared by: NIGHTJAR"
+  ""
+  "Time in network:  211 days"
+  "Files lost:       0"
+  "Ransom paid:      0"
+  "Printers fixed:   0"
+  ""
+  "Root cause:"
+  "  _"
+
+room flat
+  art
+    ################
+    #zz###BB####zz##
+    #______________#
+    #______________#
+    #______________#
+    #bb____________#
+    #bb____________#
+    #______________#
+    #______________#
+    #______________#
+    #______________#
+    #######mm#######
+  put 10 3 3 1 "c"
+  put 11 3 "@"
+  warp 7 11 wide -> alley 7 4 down
+  sign 1 5
+    narrate "Your bed. You remember it fondly."
+  sign 6 1 "Forty books about passwords, and one about birds."
+  sign 11 3 sprite=computer palette=tool id=desk
+    run home_computer
+  chest 5 4 killcmd id=firstchest
+    narrate "You keep it in a box. It isn't a toy."
+  sign 13 5 sprite=note palette=sticky
+    narrate "A sticky note, in your own handwriting: DON'T WRITE PASSWORDS ON STICKY NOTES."
+    if not flat_note
+      set flat_note
+      give coin 10
+      narrate "There was a bit of budget stuck to the back."
+  on enter once
+    checkpoint
+  on enter when not vera_called
+    set vera_called
+    run vera_first
+  on enter when chapter == 2 and not called_two
+    set called_two
+    checkpoint
+    heal all
+    narrate "SATURDAY, 11 PM. You slept in your chair. It counts."
+    if not home_done
+      quest shepherd
+    run vera_night_two
+  on enter when chapter == 3 and not called_three
+    set called_three
+    checkpoint
+    heal all
+    narrate "SUNDAY, 11 PM. Seven hours left."
+    if not count_done
+      quest ledger
+    run vera_night_three
+  on enter when chapter == 4 and not called_four
+    set called_four
+    checkpoint
+    heal all
+    narrate "MONDAY, 4 AM. Two hours left."
+    quest monday
+    clue monday
+    run vera_night_four
+
+scene home_computer
+  if core_done
+    narrate "A reminder is blinking: INCIDENT REPORT DUE. It has to be written at the hospital, on the computer in the server room."
+  if not read_note
+    terminal ransomnote
+    set read_note
+    narrate "LONG WEEKEND. You've heard of them. They always strike on a holiday Friday."
+    narrate "You can start where it started: Accounting, at the hospital. East along the street."
+    stop
+  if chapter >= 2 and not read_alert
+    terminal archive
+    set read_alert
+    clue falsepos
+    narrate "Someone logged in with account 0008, 211 days ago. An alert went off. It was closed as a false positive."
+    wait 40
+    narrate "Closed by NIGHTJAR. That's you."
+    wait 40
+    say "Nightjar" "I don't... remember that."
+    narrate "Something about that list bothers you. But Shepherd is out there, and it's late."
+  ask "Where to?"
+    option "Jack in to the Wire" when chapter >= 2 or clue sender
+      run jack_in
+    option "Read the ransom note"
+      terminal ransomnote
+    option "The alert archive" when read_alert
+      terminal archive
+    option "Leave it"
+      narrate "The cursor blinks at you."
+
+scene jack_in
+  narrate "You put on the headset. The rain stops, because there isn't any."
+  sound jack
+  warp loopback 7 6 down
+
+room diner
+  art
+    ################
+    #zz#zz####zz#zz#
+    #______________#
+    #___hhhhhhhh___#
+    #______________#
+    #______________#
+    #_tt________tt_#
+    #______________#
+    #______________#
+    #_tt________tt_#
+    #______________#
+    #######mm#######
+  put 2 6 2 1 "c"
+  put 12 6 2 1 "c"
+  put 2 9 2 1 "c"
+  put 12 9 2 1 "c"
+  warp 7 11 wide -> corner 7 4 down
+  npc 7 2 "Odile" sprites=odile palette=odile id=odile
+    run odile_talk
+  sign 7 3
+    run odile_talk
+  sign 8 3
+    run odile_talk
+  npc 11 5 "Night Nurse" sprites=folk palette=nurse
+    if chapter == 1
+      say "We've gone back to paper. I've got a drug chart in one hand and a pen in the other, like it's 1986."
+    else if chapter == 2
+      say "You know what paper never does? Restart to install updates."
+    else
+      say "First surgery's at seven. I'm not telling you that to frighten you. I'm telling you because you'd want to know."
+  sign 2 9
+    narrate "Somebody left a memo under the napkins. It's from Vera, three years ago. ANOTHER REQUEST: CLOSE OLD ACCOUNTS."
+    if not memo_one
+      set memo_one
+      quest memos
+      run memo_found
+
+scene odile_talk
+  if not met_odile
+    set met_odile
+    say "Odile" "You look like a person who's about to say 'just coffee'."
+    say "Nightjar" "Just coffee."
+    say "Odile" "First thermos is free. After that it's ten."
+    give thermos
+    stop
+  ask "Coffee? It'll keep you up."
+    option "Fill my thermos, 10" when coins >= 10 and not full thermos
+      take coin 10
+      give thermos
+    option "Stay until 4 AM" when hour == 23
+      say "Odile" "Sit. I'll wake you if the world ends."
+      time 4
+      say "Odile" "Four o'clock. It hasn't ended. In some places it's already lunchtime."
+      narrate "Different people are awake now, all over the world."
+    option "What do you know?"
+      if chapter == 1
+        say "Odile" "I know nobody robs a hospital by the front door."
+      else if chapter == 2
+        say "Odile" "Your boss was in. The tired one. She asked if I'd ever done something wrong for a good reason. I said I put raisins in the scones."
+      else
+        say "Odile" "There used to be another one like you. A contractor. Sat right there, every night. Then one Monday, they didn't."
+    option "I'm fine"
+      say "Odile" "You're not, but all right."
+
+room lobby
+  art
+    ################
+    #zz#zz#++#zz#zz#
+    #______________#
+    #____hhhhhh____#
+    #______________#
+    #_______________
+    #_______________
+    #______________#
+    #cc__________cc#
+    #______________#
+    #______________#
+    #######mm#######
+  put 7 1 2 1 "+"
+  put 6 1 "#"
+  put 9 1 "#"
+  warp 7 11 wide -> mercy 6 4 down
+  npc 7 2 "Front Desk" sprites=folk palette=nurse
+    run front_desk
+  sign 7 3
+    run front_desk
+  sign 8 3
+    run front_desk
+  sign 3 4 sprite=note palette=paperwork
+    narrate "VISITOR LOG. Everyone who signed in this year has signed out again, except one. Badge 0008. The date is a Monday."
+  npc 4 7 "Patient" sprites=elder palette=elder
+    if chapter == 1
+      say "They've put my name on my wrist in PEN. I feel like a parcel."
+    else
+      say "Are you the computer person? You look exactly how I hoped you'd look. Eat something."
+
+scene front_desk
+  if core_done
+    say "Front Desk" "The screens are back! Vera says you've a report to write. Server room: through Accounting, and keep going right."
+  else if not clue sender
+    say "Front Desk" "Accounting is through there on the right. Gary's still here. Gary's always still here."
+  else
+    say "Front Desk" "The red screens are at least festive."
+
+terminal garymail "INBOX: GARY"
+  "FROM  payroll@mercypoint.org"
+  "RE    Your payslip"
+  ""
+  "FROM  canteen@mercypoint.org"
+  "RE    Soup"
+  ""
+  "FROM  helpdesk@mercyp0int.org" id=fake
+  "RE    URGENT: click to stay"
+  "      employed" 
+  ""
+  "FROM  vera@mercypoint.org"
+  "RE    PLEASE do the training"
+  ""
+  "FROM  canteen@mercypoint.org"
+  "RE    Re: Soup"
+
+room accounts
+  art
+    ################
+    #BB##zz##zz##BB#
+    #______________#
+    #______________#
+    #__cc______cc__#
+    _______________#
+    _______________#
+    #__cc______cc__#
+    #______________#
+    #______________#
+    #______________#
+    ################
+  put 15 5 1 2 "_"
+  put 4 4 "@"
+  sign 1 1
+    if memo_two
+      narrate "Nine years of receipts, and a space where a memo was."
+    else
+      narrate "Nine years of receipts. Behind them is another of Vera's memos, from two years ago. WE NEED TO CLOSE OLD ACCOUNTS. PLEASE."
+      set memo_two
+      quest memos
+      run memo_found
+  npc 5 5 "Gary" sprites=gary palette=gary id=gary
+    if not gary
+      run gary_one
+      say "Is this about the email? It said I'd be fired if I didn't click. I like it here."
+      say "It's on my screen. I've got the soup ones too, if that helps."
+    else if not clue sender
+      say "It's on my screen, just there. Second desk."
+    else if chapter == 1
+      say "I'm so sorry about all this. I did do the training. I got a certificate."
+    else
+      say "I'm on a new one now. Summer2026. With TWO exclamation marks."
+  sign 4 4 sprite=computer palette=tool id=garypc
+    if clue sender
+      terminal garymail
+      stop
+    narrate "Gary's inbox. One of these is not from who it says it's from."
+    terminal garymail
+      pick fake
+        sound secret
+        narrate "MERCYP0INT, with a zero. The real one has an O."
+        clue sender
+        clue postmark
+        narrate "You follow the postmark back. DEAD LETTER OFFICE, GEOTOWN. That's on the Wire."
+        quest ransom done
+        quest postmark
+        narrate "Any computer on the network will do to jack in. The one in the server room next door is closest."
+      wrong
+        narrate "No, that one's real. Read the addresses slowly, one letter at a time."
+
+room machine
+  art
+    ################
+    #SSS##SSSS##SSS#
+    #______________#
+    #______________#
+    #______________#
+    _______________#
+    _______________#
+    #______________#
+    #_SS_SS__SS_SS_#
+    #______________#
+    #______________#
+    ################
+  sign 7 4 sprite=computer palette=tool id=console
+    if core_done
+      ask "The incident report. Sending it ends the weekend."
+        option "Write it now"
+          run write_report
+        option "Not yet"
+          narrate "The cursor waits. It's good at that."
+    else if chapter >= 2 and not read_alert
+      narrate "Vera mentioned an alert archive on your computer at home. You should look at that first."
+    else if clue sender
+      ask "The server room console."
+        option "Jack in to the Wire"
+          run jack_in
+        option "Leave it"
+          narrate "It hums. You hum back."
+    else
+      narrate "It's asking who clicked what. Good question. Gary's computer would know."
+  enemy printer 11 5
+  on enter when core_done and not report_due
+    set report_due
+    run vera_report
+  sign 13 4 "The printer has been jammed since before you worked here. Three engineers have tried. One of them is a baker now."

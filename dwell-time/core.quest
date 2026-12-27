@@ -1,0 +1,266 @@
+// The finale: Mercy Point's own network. It looks like the hospital, because it is.
+map core "Mercy Point" music=inside dungeon goal=monday
+  row ward   records  monday
+  row intake corridor closet
+  recolor slab=coreFloor brick=coreWall torch=coreLamp
+
+item porterbadge "Porter's Badge" sprite=idcard palette=badge
+  found "Ping brought back a Porter's Badge! The photo is just a thumb."
+
+terminal goodbye "MAIL, 212 DAYS AGO"
+  "FROM  Human Resources"
+  "TO    Contractor 0008"
+  "RE    Your contract"
+  ""
+  "Dear CONTRACTOR,"
+  ""
+  "Your contract has ended. Please return your badge."
+  ""
+  "This is an automatic message, so nobody will read a reply."
+  ""
+  "Have a great weekend, and see you Monday!"
+  ""
+  "REPLIES: 1"
+  "'Is this a mistake? I came in on Monday. My badge still works.'"
+  ""
+  "READ BY: nobody"
+
+terminal deletedlog "ARCHIVE, RESTORED"
+  "9120 23:02 LOGIN  NIGHTJAR"
+  "9121 23:40 LOGOUT NIGHTJAR"
+  "9122 02:14 ALERT  ACCT 0008"
+  "9123 02:15 LOGIN  NIGHTJAR"
+  "     FROM DESK V. LINDQVIST"
+  "9124 02:16 CLOSED NIGHTJAR"
+  "9125 02:17 LOGOUT NIGHTJAR"
+  ""
+  "Reason: FALSE POSITIVE"
+
+terminal closetlog "ALERT ARCHIVE"
+  "9120 23:02 LOGIN  NIGHTJAR"
+  "9121 23:40 LOGOUT NIGHTJAR"
+  "9122 02:14 ALERT  ACCT 0008"
+  "#### ##### ######  ########"
+  "9124 02:16 CLOSED NIGHTJAR"
+  "9125 02:17 LOGOUT NIGHTJAR"
+
+room intake like=hall doors=up,right
+  put 3 3 2 2 "b"
+  put 11 3 2 2 "b"
+  put 3 8 3 1 "h"
+  put 7 11 2 1 "-"
+  warp 7 11 wide -> gatehouse 7 4 down
+  oneway 15 5 left
+  oneway 15 6 left
+  enemy ransomware 5 6
+  enemy bot 10 3 when monday_down
+  enemy ransomware 11 8
+  sign 9 9 "MERCY POINT, INTAKE. You've walked down this corridor every night for years. It's odd to see the inside of the walls."
+  on enter once
+    checkpoint
+    narrate "You're in. It's the hospital, but wrong. Someone has moved the furniture. Someone has been LIVING here."
+  on step 7 10 2 1 when monday_down and not core_done
+    run core_escaped
+
+room ward like=hall doors=down,right dark
+  put 2 2 2 2 "b"
+  put 6 2 1 2 "r"
+  put 9 2 1 2 "r"
+  put 12 2 2 2 "b"
+  put 2 8 2 2 "b"
+  put 12 8 2 2 "b"
+  shutter 15 5 opens=wardopen
+  shutter 15 6 opens=wardopen
+  sign 4 3 "BED 1. Label: PATIENT. The Sniffer says: patient monitor, third floor. True."
+  sign 11 3 "BED 2. Label: PATIENT. The Sniffer says: patient monitor, third floor. True."
+  sign 4 8 "BED 3. Label: PATIENT. The Sniffer says: coffee machine, staff room. Harmless. Slightly smug."
+  sign 11 8
+    if ward_open
+      narrate "BED 4 is empty. It was only ever a tunnel."
+    else
+      narrate "BED 4. Label: PATIENT. The Sniffer says: BADGE 0008. A blanket over a hole in the wall."
+      ask "Pull the blanket off?"
+        option "Pull it"
+          set ward_open
+          sound secret
+          narrate "Behind it is a tunnel, worn smooth. The bars on the right slide up."
+          signal wardopen
+        option "Not yet"
+          narrate "It rustles."
+  enemy spearphish 8 4
+  enemy crawler 8 8
+  on enter once
+    narrate "It's dark. Four beds, four labels. One of them's lying."
+
+room records like=hall doors=left,down
+  put 4 1 1 10 "E"
+  put 5 1 4 4 "B"
+  put 5 7 1 4 "e"
+  put 5 6 4 1 "-"
+  put 9 1 1 10 "e"
+  put 12 1 1 10 "E"
+  put 13 9 2 1 "B"
+  put 7 11 2 1 "X"
+  put 6 11 "X"
+  put 5 7 4 1 "-"
+  enemy ransomware 7 9
+  sign 3 3 "RECORDS. The crew scrambled this first. You know what to do about scrambled things."
+  sign 13 4 sprite=computer palette=tool id=letterpc
+    terminal goodbye
+    if not saw_letter
+      set saw_letter
+      narrate "A form email. Nobody read the reply. Nobody closed the account."
+      clue monday
+      signal letterread
+  sign 14 7
+    if memo_four
+      narrate "Vera's out-tray. Empty now."
+    else
+      narrate "Vera's out-tray. There's a memo in it that she wrote and never sent. It's dated 211 days ago. It's one line long."
+      narrate "MAYBE THEY NEED A SCARE."
+      set memo_four
+      quest memos
+      run memo_found
+  stairs 13 2 -> corridor 2 2 down appears=letterread
+  on enter
+    set plain = 0
+    change back
+  on flute
+    run flip
+
+room corridor like=hall doors=left,right
+  put 5 1 5 3 "o"
+  put 7 2 "-"
+  put 4 1 "-"
+  put 4 8 3 1 "h"
+  put 10 8 3 1 "h"
+  oneway 0 5 left
+  oneway 0 6 left
+  stairs 2 2 -> records 13 3 down
+  treasure 7 2 porterbadge id=porterhere
+  shutter 15 5 opens=closetopen
+  shutter 15 6 opens=closetopen
+  enemy bot 5 9
+  enemy bot 10 5
+  sign 14 4 sprite=keypad palette=mint id=closetpad
+    if closet_open
+      narrate "The light is green. So is the closet."
+      stop
+    if not has porterbadge
+      narrate "SUPPLY CLOSET. Badge first, then password. You don't have a badge that works here. There's one on that island, left of here."
+      stop
+    if gary < 4
+      run gary_four
+    repeat 3
+      code "SUPPLY CLOSET. Password?" length=10
+        answer "SUMMER2026"
+          set closet_open
+          sound unlock
+          narrate "Oh, Gary."
+          signal closetopen
+          stop
+        wrong
+          sound deny
+        leave
+          stop
+    sound ring
+    say "Gary" "Hi, it's Gary. Is it the closet? It's the same as always. Summer2026. No spaces. You told me to get rid of the exclamation mark."
+  on enter once
+    checkpoint
+    run gary_four
+
+room closet like=hall doors=left,up
+  put 2 1 4 1 "B"
+  put 10 1 4 1 "B"
+  put 11 8 2 2 "b"
+  shutter 7 0 wide opens=truth
+  sign 12 7 "A camp bed. A kettle. A calendar with every Monday crossed out."
+  sign 3 2
+    narrate "Tally marks, scratched into the wall. You don't need to count them. You count them. 211."
+  sign 3 8
+    narrate "A note taped to the shelf, from 211 days ago. TO: IT. 'Strange noises in the supply closet. Somebody is living in there? Gary, Accounting.' STATUS: UNREAD."
+    set read_report
+  sign 7 5 sprite=computer palette=tool id=alertpc
+    if found_truth
+      terminal deletedlog
+    else
+      narrate "The alert archive again. This is where it's really kept. One record has been wiped."
+      terminal closetlog
+      narrate "9120, 9121, 9122, and then 9124. What was scrambled can be put back."
+  on enter once
+    checkpoint
+  on flute
+    if not found_truth
+      set found_truth
+      terminal deletedlog
+      wait 30
+      narrate "9123. NIGHTJAR logged in, at 02:15. From Vera's desk."
+      narrate "You'd gone home at 23:40. You didn't close the alert. Vera did. With your name."
+      wait 40
+      sound ring
+      wait 60
+      say "Vera" "You've gone quiet. You found it, didn't you?"
+      say "Nightjar" "You knew somebody was in here. For 211 days."
+      say "Vera" "I thought it was one bored contractor. I thought there'd be an audit, and a scare, and they'd finally give us the money. I'd asked four times."
+      say "Vera" "Then it was a hospital full of people. I've been trying to say it all weekend."
+      say "Nightjar" "I'm going to finish this. Then I'm going to write it down. All of it."
+      say "Vera" "Yes. Good. Do that. ...They're right above you, Nightjar. Be careful."
+      clue falsepos
+      sound secret
+      signal truth
+    else
+      narrate "It stays put back."
+
+scene monday_traced
+  sound blast
+  shake 40
+  narrate "TIME'S UP. The walls fold in, and spit you out by the door. You're still here. Monday isn't."
+  heal all
+  warp intake 7 7 down
+
+room monday like=hall doors=down
+  put 3 2 1 1 "P"
+  put 12 2 1 1 "P"
+  put 3 8 1 1 "P"
+  put 12 8 1 1 "P"
+  shutter 7 11 wide opens=mondaydown
+  on enter when not monday_down
+    checkpoint
+    if not monday_met
+      set monday_met
+      say "Monday" "Oh, it's the night shift. I used to wave to you. You never looked up from your screen."
+      say "Nightjar" "You're account 0008."
+      say "Monday" "I'm a CLERICAL ERROR. They let me go in an email, and it said SEE YOU MONDAY. So I came in on Monday. And nobody stopped me."
+      say "Monday" "Not that day. Not for 211 days. I kept waiting for somebody to notice."
+      narrate "Break the stolen badges first. Then Monday can be hurt."
+    music showdown
+    spawn mondayguard 7 3
+  on flute
+    sound rollback
+  on mondaydown
+    music none
+    wait 40
+    narrate "Every screen in the building blinks once, and goes back to Thursday."
+    say "Monday" "...It's all gone. My whole year."
+    say "Nightjar" "I'm closing the account now. Somebody should have done it properly, and said goodbye."
+    say "Monday" "What would they have said?"
+    say "Nightjar" "Thank you for your work. I'm sorry about the email."
+    wait 40
+    say "Monday" "Huh. ...You've got 211 seconds. I set it on the first day. One for each, I suppose, by the end. You should run."
+    narrate "DOWN through the closet, then LEFT, and LEFT again. Then out of the front door."
+    set monday_down
+    quest monday
+    music traced
+    countdown 211 "SEE YOU" then monday_traced
+
+scene core_escaped
+  countdown stop
+  music none
+  set core_done
+  sound secret
+  narrate "You pull off the headset. You're on the floor of the server room, and for some reason you're holding a stapler."
+  narrate "One by one, all through the hospital, the red screens go out."
+  if hour != 5
+    time 5
+  weather clear in city
+  warp machine 7 6 up

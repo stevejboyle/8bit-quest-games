@@ -1,0 +1,777 @@
+// The Wire: the network, seen from inside the headset.
+// Middle: Loopback and the Backbone. West: Geotown. North: the Perimeter and Cold Storage. North-east: Server Pines. South: the Mire.
+map wire "The Wire" music=wire
+  row backups    snowfield snowgate  pinetop   darkpines smartlane
+  row hole       rampart   gatehouse pines     clearing  hedge
+  row guestbook  geosquare loopback  backbone  exchange  ferry
+  row postoffice cobwebs   ringroad  mirepath  market    island
+  recolor dark=mirewater
+
+// ======== the middle ========
+room loopback
+  art
+    yyyyyyyjjyyyyyyy
+    yggggggjjggggggy
+    ygySyggjjggySygy
+    yggggggjjggggggy
+    ggggggjjjjgggggg
+    jjjjjjjjjjjjjjjj
+    jjjjjjjjjjjjjjjj
+    ggggggjjjjgggggg
+    yggggggjjggggggy
+    ygySyggjjggySygy
+    yggggggjjggggggy
+    yyyyyyyjjyyyyyyy
+  put 0 4 "y"
+  put 0 7 "y"
+  put 15 4 "y"
+  put 15 7 "y"
+  stairs 4 4 -> flat 11 4 up
+  sign 5 4 "LOOPBACK. 127.0.0.1. There's no place like it. (The stairs go home.)"
+  sign 9 3 "WEST: Geotown. EAST: the Backbone. NORTH: the Perimeter. SOUTH: the Ring Road."
+  npc 11 8 "Daemon" sprites=daemon palette=daemon
+    if chapter == 1
+      say "I run in the background. It's most of my personality."
+      say "The Dead Letter Office? West, through Geotown, then south from the Guestbook. Mind the pop-ups."
+    else if chapter == 2
+      say "Shepherd's out past Server Pines. East along the Backbone, then north. The pines loop. Somebody I know knows the way, but one hop timed out."
+    else if chapter == 3
+      say "The Counting House is down in the Mire. South, then east. The market's nice. Buy a honeypot. It isn't honey."
+    else
+      say "Cold Storage is up past the Perimeter, in the west. Nobody's been there since the backups were made. That's sort of the problem."
+  on enter once
+    checkpoint
+    narrate "THE WIRE. Every machine in the world has a front door here. Most of them are open."
+
+room backbone
+  art
+    yyyyyyyjjyyyyyyy
+    yggggggjjggggggy
+    yggygggjjgggyggy
+    yggggggjjggggggy
+    yggggggjjggggggy
+    jjjjjjjjjjjjjjjj
+    jjjjjjjjjjjjjjjj
+    yggggggggggggggy
+    yggygggggggySygy
+    ySygggggggggyggy
+    yggggggggggggggy
+    yyyyyyyyyyyyyyyy
+  sign 9 4 "THE BACKBONE. Keep moving. NORTH: Server Pines."
+  enemy bot 3 7
+  enemy bot 11 3
+  enemy phish 9 9
+  npc 5 3 "VERA" sprites=vera palette=postmark when not phished and chapter >= 1
+    say "It is I, your boss, Vera. I am in a meeting and cannot talk. Please kindly buy ten gift cards. It is URGENT."
+    ask "Help Vera?"
+      option "Of course, right away"
+        set phished
+        narrate "You click before you think. It happens to everybody."
+        sound deny
+        narrate "It was a test. You've been enrolled in MANDATORY TRAINING."
+        warp training 7 9 up
+      option "Look at the address"
+        set phished
+        narrate "VERA@MERCYP0INT.ORG. That O is a zero."
+        say "VERA" "Congratulations! You passed the phishing test. Here is a small amount of budget."
+        give coin 30
+        narrate "She vanishes before you can ask who's paying for this."
+
+room exchange
+  art
+    yyyyyyyjjyyyyyyy
+    ygggggjjjjgggggy
+    ygSgggjjjjgggSgy
+    ygSggggjjggggSgy
+    yggggggjjggggggy
+    jjjjjjjjjjjjjjjj
+    jjjjjjjjjjjjjjjj
+    yggggggjjggggggy
+    ygSggggjjggggSgy
+    ygSggggggggggSgy
+    yggggggggggggggy
+    yyyyyyyyyyyyyyyy
+  npc 5 8 "Switchboard" sprites=daemon palette=folkPurple
+    if not clue route
+      say "I had a route through Server Pines once. Five hops. Here, take it. Hop three always times out on me."
+      clue route
+      say "Up, up, something, left, up. If you find out what the something is, don't tell me. I like the mystery."
+    else if chapter == 1
+      say "Quiet tonight. That's how you know something's wrong."
+    else
+      say "Did you hear? Someone unplugged Postmark. The spam's down by half. I almost miss it."
+  sign 9 4 "NORTH: a clearing, for people who are lost. EAST: the ferry. It isn't running."
+  enemy popup 11 8
+  enemy popup 3 4
+
+room ferry
+  art
+    yyyyyyyjjyyyyyyy
+    yggggggjjggooooo
+    yggggggjjggooooo
+    yggggggjjggooooo
+    yggggggjjggooooo
+    jjjjjjjjjvvvoooo
+    jjjjjjjjjvvvoooo
+    yggggggggggooooo
+    yggggggggggooooo
+    yggSgggggggooooo
+    yggggggggggooooo
+    yyyyyyyyyyyyyyyy
+  sign 9 7 "THE TRANSOCEANIC FERRY. Everything on the internet crosses the sea in a cable. The ferry is mostly for show."
+  npc 4 7 "Ferry Clerk" sprites=folk palette=courier
+    say "A shark bit the cable. People think I'm joking. It's a real thing that happens. Look it up."
+  enemy lurkbot 13 3
+  enemy lurkbot 13 9
+  treasure 13 5 brute 4 id=ferrybrute
+  put 12 5 "v"
+  put 13 5 "v"
+  oneway 7 0 down
+  oneway 8 0 down
+
+room ringroad
+  art
+    yyyyyyyjjyyyyyyy
+    yggggggjjggggggy
+    yggjjjjjjjjjjggy
+    yggjggggggggjggy
+    yggjggggggggjggy
+    jjjjgggSSgggjjjj
+    jjjjgggSSgggjjjj
+    yggjggggggggjggy
+    yggjggggggggjggy
+    yggjjjjjjjjjjggy
+    yggggggggggggggy
+    yyyyyyyyyyyyyyyy
+  npc 5 3 "Token" sprites=daemon palette=folkGreen
+    say "This is a token ring. You can only talk when you're holding the token."
+    say "Nightjar" "Who's holding it now?"
+    say "..."
+    narrate "They hand you the token. It's a coin."
+    if not ring_token
+      set ring_token
+      give coin 5
+    else
+      narrate "Then they take it back."
+  sign 2 4 "WEST: Cobweb Site. EAST: the Mire. NORTH: Loopback. ROUND AND ROUND: the Ring Road."
+  enemy botleader 10 8
+  enemy bot 5 8
+  enemy bot 10 3
+
+// ======== Geotown, where the old home pages are ========
+room geosquare
+  art
+    GGGGGGGGGGGGGGGG
+    G**********G***G
+    G*GM****MG*G***G
+    G*GG****GG*G***G
+    G**********G***G
+    **************jj
+    **************jj
+    G**********G***G
+    G*GM**U*MG*G***G
+    G*GG**U*GG*G***G
+    G**********G***G
+    GGGGGGGGGGGGGGGG
+  put 11 5 "*"
+  put 11 6 "*"
+  sign 6 4 "WELCOME TO GEOTOWN! You are visitor number 0000211. Best viewed at 640 by 480."
+  sign 6 7 "THIS PAGE IS UNDER CONSTRUCTION. Back soon! Last updated: 1998."
+  npc 4 7 "Webmaster" sprites=elder palette=folkRed
+    if not geo_gift
+      say "A visitor! A real one! Sign the guestbook! Here, have these. I was going to make fireworks for the page."
+      set geo_gift
+      give brute 6
+      say "Some walls round here are hollow. Mine, mostly."
+    else
+      say "I'm adding a page about my cat. It'll be done by 1999."
+  enemy popup 3 1
+  enemy popup 9 10
+  crack 11 2 fires=geohole id=geocrack
+  put 12 1 3 4 "*"
+  put 11 4 4 1 "G"
+  put 11 2 "*"
+  stairs 13 2 -> nook_a 7 9 up
+
+room guestbook
+  art
+    GGGGGGGGGGGGGGGG
+    G**************G
+    G*GG********GG*G
+    G*GM********MG*G
+    G**************G
+    G***************
+    G***************
+    G**************G
+    G*MG********GM*G
+    G*GG********GG*G
+    G******jj******G
+    GGGGGGGjjGGGGGGG
+  sign 7 4 id=guestbooksign
+    narrate "THE GUESTBOOK. Three entries."
+    narrate "1998: 'cool page!!' 2003: 'is anyone still here'. And 211 days ago: 'Just passing through. See you Monday!'"
+    if not guest_signed
+      ask "Sign it?"
+        option "Sign it NIGHTJAR"
+          set guest_signed
+          narrate "Somewhere, a visitor counter goes up by one. Somewhere, a webmaster cries."
+          give coin 10
+        option "Don't leave traces"
+          narrate "Professional. Sad, but professional."
+  enemy phish 4 5
+  enemy phish 11 7
+  enemy popup 10 2
+  sign 9 9 "SOUTH: the Dead Letter Office."
+
+room postoffice
+  art
+    GGGGGGGjjGGGGGGG
+    GyyyyyyjjyyyyyyG
+    GyyRRRRRRRRRRyyG
+    GyyRRRRRRRRRRyyG
+    GyyHWHHHHHHWHyyG
+    GggHHHHDDHHHHgjj
+    Gggggggjjggggjjj
+    GggggggjjjjjjjgG
+    GggggggggggggggG
+    GggIgggggggggIgG
+    GggggggggggggggG
+    GGGGGGGGGGGGGGGG
+  put 7 1 2 1 "g"
+  put 1 1 14 1 "g"
+  put 1 2 2 4 "g"
+  put 13 2 2 4 "g"
+  put 2 5 "D"
+  put 3 4 "H"
+  put 2 4 "H"
+  put 2 3 "R"
+  warp 7 5 wide -> counter 7 9 up when hour < 23
+  on step 7 5 2 1 when hour == 23
+    narrate "The front door is shut. In Lisbon it's four in the morning, and Postmark is asleep. OPENS AT NINE, it says."
+    narrate "There's a parcel chute round the left side. It's about your size."
+  warp 2 5 -> parcels 3 9 up
+  sign 5 6 "DEAD LETTER OFFICE. If it was never meant to arrive, it came from here. HOURS: 9 to 5, Lisbon."
+  sign 1 6 "PARCELS. No people. Seriously."
+  enemy phish 11 8 when not post_done
+  enemy phish 5 9 when not post_done
+  on enter once
+    checkpoint
+  on enter when post_named and not post_done
+    run night_one_over
+
+// The three dungeons can be finished in any order once their tools are found, so this counts them instead of naming one.
+scene next_night
+  set chapter = 1 + post_done + home_done + count_done
+  if chapter < 4
+    time 23
+  else if hour != 4
+    time 4
+  warp flat 7 7 down
+
+scene night_one_over
+  countdown stop
+  music none
+  set post_done
+  sound secret
+  narrate "You're out. Behind you, the lights in the Dead Letter Office go off one floor at a time."
+  narrate "You send Postmark's real name to the police in Lisbon. They sound awake. Then you pull off the headset, and sit down for one minute."
+  quest postmark done
+  run next_night
+
+room cobwebs
+  art
+    GGGGGGGGGGGGGGGG
+    G***G******G***G
+    G*M*G*G**G*G*M*G
+    G***G*G**G*G***G
+    G*****G**G*****G
+    jj************jj
+    jj************jj
+    G*****G**G*****G
+    G***G*G**G*G***G
+    G*M*G*G**G*G*M*G
+    G***G******G***G
+    GGGGGGGGGGGGGGGG
+  sign 8 4 "COBWEB SITE. This page has moved. The new page has also moved."
+  enemy crawler 7 9
+  enemy popup 2 3
+  enemy popup 13 8
+  sign 12 4 "404. The thing you're looking for isn't here. Have you tried climbing in through the broken picture?"
+  falsewall 13 2 tile=M
+  put 13 2 "*"
+  warp 13 2 -> nook_c 7 9 up
+
+// ======== the Perimeter and Cold Storage ========
+room gatehouse
+  art
+    FFFFFFFFFFFFFFFF
+    FFFFFFSSSSFFFFFF
+    FFFFFFSDDSFFFFFF
+    FgggggSjjSgggggF
+    FggggggjjggggggF
+    jjjjjjjjjggggggF
+    jjjjjjjjjggggggF
+    FggggggjjggggggF
+    FggSgggjjgggSggF
+    FggggggjjggggggF
+    FggggggjjggggggF
+    FFFFFFFjjFFFFFFF
+  warp 7 2 wide -> intake 7 9 up when core_open
+  on step 7 2 2 1 when not core_open
+    narrate "It doesn't move. There's a keypad on the post."
+  put 9 3 "g"
+  sign 9 3 sprite=keypad palette=mint id=gatepad
+    run gate_code
+  sign 5 4 "THE PERIMETER. Mercy Point Hospital's own firewall. It keeps everyone out. Nearly everyone. WEST: the wall."
+  enemy bot 3 7
+  enemy bot 12 7
+
+scene gate_code
+  if core_open
+    narrate "The light is green."
+    stop
+  if not (post_named and home_named and count_named)
+    narrate "It's your own front gate, with a new lock on it. Someone has changed the password. Twelve letters."
+    narrate "On the back of the keypad, in marker: WE EACH KEEP A PIECE."
+    stop
+  if not backups_awake
+    narrate "You know the password. But if this goes wrong, you'll want something to go back to. Wake the backups first."
+    stop
+  repeat 3
+    code "Twelve letters. Three pieces, from three people." length=12
+      answer "SEEYOUMONDAY"
+        sound unlock
+        set core_open
+        shake 30
+        narrate "SEE YOU MONDAY. It was their goodbye, and it was their plan."
+        narrate "The gate swings open. Behind it is a place you walk through every night."
+        warp intake 7 9 up
+      wrong
+        sound deny
+        narrate "No. Put the pieces in the order you got them."
+      leave
+        stop
+  sound ring
+  say "Vera" "Read me what they each gave you. First Postmark, then Shepherd, then Ledger. No spaces, dear."
+
+room rampart
+  art
+    FFFFFFFFFFFFFFFF
+    FggggggggggggggF
+    FggggggggggggggF
+    FgFFFFgggFFFFFgF
+    FggggggggggggggF
+    jjjjjjjjjjjjjjjj
+    jjjjjjjjjjjjjjjj
+    FggggggggggggggF
+    FgFFFFFgggFFFFgF
+    FggggggggggggggF
+    FggggggggggggggF
+    FFFFFFFFFFFFFFFF
+  enemy ransomware 4 2 when chapter >= 3
+  enemy bot 11 9
+  enemy bot 4 9
+  enemy zeroday 11 2 when not has patch
+  enemy oldbug 11 2 when has patch
+  sign 7 2 "WALL INSPECTED WEEKLY. The last tick is two years ago. The next box says: 'Requested more staff.'"
+  block 8 9 fires=rampstairs
+  stairs 8 9 -> nook_d 7 9 up appears=rampstairs
+  put 7 8 "F"
+  put 9 8 "F"
+
+room hole
+  art
+    FFFFFFFVVFFFFFFF
+    Fxxxxxxxxxxxxxxx
+    FxxVxxxxxxxxVxxF
+    FxxxxxxxxxxxxxxF
+    FxxxxxxxxxxxxggF
+    Uxxxxxxxxxxxgjjj
+    Uxxxxxxxxxxxgjjj
+    FxxxxxxxxxxxxggF
+    FxxxxxxxxxxxxxxF
+    FxxVxxxxxxxxVxxF
+    FxxxxxxxxxxxxxxF
+    FFFFFFFFFFFFFFFF
+  put 7 0 2 1 "x"
+  put 15 1 "F"
+  sign 2 5
+    narrate "This is it. The hole they came in by. It isn't broken. It's a door, with a badge reader, and it's been left open."
+    narrate "Last badge used: 0008."
+    set saw_hole
+  sign 9 2 "NORTH: Cold Storage. Backups are kept here, and hopefully work."
+  enemy crawler 8 8
+  enemy phish 4 3
+
+room backups
+  art
+    VVVVVVVVVVVVVVVV
+    VxxxxxxxxxxxxxxV
+    VxVEVxVEVxVEVxxV
+    VxVEVxVEVxVEVxxV
+    VxVVVxVVVxVVVxxV
+    Vxxxxxxxxxxxxxxx
+    Vxxxxxxxxxxxxxxx
+    VxVVVxVVVxVVVxxV
+    VxVEVxVEVxVEVxxV
+    VxVEVxVEVxVEVxxV
+    VxxxxxxxxxxxxxxV
+    VVVVVVVxxVVVVVVV
+  sign 7 5
+    if backups_awake
+      narrate "Every tape is humming. One says MERCY POINT, THURSDAY. You could kiss it. You don't. It's very cold."
+    else
+      narrate "BACKUPS. Rows of tapes, asleep and scrambled. A label says: TO TEST, RESTORE. DATE LAST TESTED: blank."
+  on enter once
+    checkpoint
+  on flute
+    if not backups_awake
+      set backups_awake
+      change "E" "S"
+      shake 40
+      sound fanfare
+      narrate "One by one the tapes wake up. They're good. Two years without a test, and every single one is GOOD."
+      heal all
+      sound ring
+      wait 50
+      say "Vera" "Are you laughing or crying?"
+      say "Nightjar" "The backups work, Vera."
+      say "Vera" "...Oh. So am I, then."
+      checkpoint
+    else
+      narrate "The tapes hum the same note back."
+
+room snowfield
+  art
+    VVVVVVVVVVVVVVVV
+    VxxxxxxxxxxxxxxV
+    VxxxxVxxxxVxxxxV
+    VxxxxxxxxxxxxxxV
+    VxxVxxxxxxxxVxxV
+    xxxxxxxxxxxxxxxx
+    xxxxxxxxxxxxxxxx
+    VxxVxxxxxxxxVxxV
+    VxxxxxxxxxxxxxxV
+    VxxxxVxxxxVxxxxV
+    VxxxxxxxxxxxxxxV
+    VVVVVVVVVVVVVVVV
+  enemy zeroday 4 8 when not has patch
+  enemy zeroday 11 3 when not has patch
+  enemy oldbug 4 8 when has patch
+  enemy oldbug 11 3 when has patch
+  enemy phish 8 8
+  sign 6 4 "COLD STORAGE. Please keep the door shut. The past gets out."
+  put 8 0 "x"
+  crack 8 0 id=snowcrack
+  warp 8 0 -> nook_e 7 9 up
+
+room snowgate
+  art
+    VVVVVVVVVVVVVVVV
+    VxxxxxxxxxxxxxxV
+    VxxVVxxxxxxVVxxV
+    VxxVxxxxxxxxVxxV
+    VxxxxxxxxxxxxxxV
+    xxxxxxxxxxxxxxxV
+    xxxxxxxxxxxxxxxV
+    VxxxxxxxxxxxxxxV
+    VxxVxxxxxxxxVxxV
+    VxxVVxxxxxxVVxxV
+    VxxxxxxxxxxxxxxV
+    VVVVVVVVVVVVVVVV
+  npc 7 3 "Archivist" sprites=elder palette=ghostly
+    if backups_awake
+      say "You WOKE them? All of them? In all my years nobody ever came to check."
+      if not archive_gift
+        set archive_gift
+        give thermos
+    else
+      say "Three copies. Two kinds of tape. One kept far away. I've said it every day since 1994. You're the first to hear it."
+  enemy ransomware 11 7
+  enemy ransomware 4 8
+  chest 12 5 coin 40 id=snowchest
+
+// ======== Server Pines and the Smart Lane ========
+room pines maze=up,up,right,left,up exit=down
+  art
+    yyyyyyyjjyyyyyyy
+    yggyggggggggyggy
+    yggggyggggyggggy
+    yggggggggggggggy
+    ygyggggggggggygy
+    gggggggyyggggggg
+    gggggggyyggggggg
+    ygyggggggggggygy
+    yggggggggggggggy
+    yggggyggggyggggy
+    yggyggggggggyggy
+    yyyyyyyjjyyyyyyy
+  sign 9 9 "SERVER PINES. Every tree's the same tree. Without a route you'll walk in circles. DOWN always leads out."
+  on loop 3
+    narrate "You've passed this tree before. It nods at you. You need all five hops, in order."
+
+room clearing
+  art
+    yyyyyyyyyyyyyyyy
+    yggggggggggggggy
+    ygggyggggggygggy
+    yggggggggggggggy
+    yggggggggggggggy
+    yggggggggggggggy
+    yggggggggggggggy
+    yggggggggggggggy
+    ygggygggggggygyy
+    yggggggggggggggy
+    yggggggjjggggggy
+    yyyyyyyjjyyyyyyy
+  sign 5 4
+    narrate "A tree stump, with writing carved in it. HOP 3 GOES RIGHT. SORRY."
+    clue hop
+  chest 11 4 patch id=patchchest
+    narrate "The label says: FIXES THE THING NOBODY KNEW ABOUT."
+  enemy zeroday 11 7 when not has patch
+  enemy zeroday 4 7 when not has patch
+  enemy oldbug 11 7 when has patch
+  enemy oldbug 4 7 when has patch
+  npc 7 2 "Camper" sprites=folk palette=folkGreen
+    if has patch
+      say "Took your time installing that, did you? No judgment. I've been clicking REMIND ME LATER since spring."
+    else
+      say "Those things are zero-days. You can't hurt them. Nobody can, until there's a patch. Which is in that box, funnily enough."
+
+room pinetop
+  art
+    yyyyyyyyyyyyyyyy
+    yggggggggggggggy
+    yggyggygggyggggy
+    yggggggggggggggy
+    yggggggggggggggy
+    yggggggggggggjjj
+    yggggggjjjjjjjjj
+    yggggggjjggggggy
+    yggygggjjgggyggy
+    yggggggjjggggggy
+    yggggggjjggggggy
+    yyyyyyyjjyyyyyyy
+  on enter once
+    checkpoint
+    sound secret
+  sign 6 8 "PINE TOP. You made it. EAST: the Unlit Pines. Bring a light, and don't believe the labels."
+  enemy spearphish 5 4
+  enemy bot 11 9
+  chest 3 3 coin 30 id=pinechest
+
+room darkpines dark
+  art
+    yyyyyyyyyyyyyyyy
+    yggggyggggggyggy
+    ygyggggyyggggggy
+    yggggggggggygggy
+    yyygggggggggggyy
+    jjgggygggggyggjj
+    jjggggggggggggjj
+    yygggggyygggggyy
+    yggygggggggggyyy
+    yggggggggygggggy
+    yggggyggggggyggy
+    yyyyyyyyyyyyyyyy
+  npc 3 5 "Sentry" sprites=daemon palette=mint id=sentry when not sentry_ok
+    if has sniffer
+      say "Halt. Who goes... oh. You can see me. You've got a Sniffer. Then you can see THEM, too. Go on."
+      set sentry_ok
+      remove sentry
+      remove sentry2
+    else
+      say "Halt. It's too dark for you, and everything in there lies about who it is. Come back when you can see where things really come from."
+  npc 3 6 "Sentry" sprites=daemon palette=mint id=sentry2 when not sentry_ok
+    say "What they said."
+  put 3 4 "y"
+  put 3 7 "y"
+  put 3 3 "y"
+  put 3 8 "y"
+  put 4 1 1 2 "y"
+  put 4 9 1 2 "y"
+  put 5 1 "y"
+  put 3 9 "y"
+  enemy spearphish 9 8
+  enemy spearphish 11 2
+  enemy crawler 9 4
+
+room smartlane
+  art
+    YYYYYYYYYYYYYYYY
+    Y..............Y
+    Y..RRRRRRRRRR..Y
+    Y..RRRRRRRRRR..Y
+    Y..HWWHHHHWWH..Y
+    jj.HHHHDDHHHH..Y
+    jjj...*jj*.....Y
+    Y..jjjjjjjjj...Y
+    Y..*...jj..*...Y
+    Y......jj......Y
+    Y......jj......Y
+    YYYYYYYjjYYYYYYY
+  warp 7 5 wide -> porch 7 9 up when hour == 23
+  on step 7 5 2 1 when hour != 23
+    narrate "The smart lock says: GOOD EVENING. NOBODY IS HOME. In Osaka it's dinner time, and Shepherd has gone out."
+    narrate "There's a garden gate round the back, to the south."
+  sign 6 7 "THE SMART HOME. It knows you're here. It has added you to the shopping list."
+  enemy cam 2 9 when not home_done
+  enemy cam 13 9 when not home_done
+  on enter once
+    checkpoint
+  on enter when home_named and not home_done
+    run night_two_over
+
+scene night_two_over
+  countdown stop
+  music none
+  set home_done
+  sound secret
+  narrate "Behind you, forty thousand toasters let go of the internet, and go back to toast."
+  narrate "You send Shepherd's real name to the police in Osaka. Then you sleep like a machine that's been switched off."
+  quest shepherd done
+  run next_night
+
+room hedge
+  art
+    YYYYYYYjjYYYYYYY
+    Y......jj......Y
+    Y.YYYY.jj.YYYY.Y
+    Y.Y....jj....Y.Y
+    Y.Y.YYYYYYYY.Y.Y
+    Y.Y..........Y.Y
+    Y.YYYY.YY.YYYY.Y
+    Y......YY......Y
+    Y.YYYYYYYYYYYY.Y
+    Y..............Y
+    Y......jj......Y
+    YYYYYYYjjYYYYYYY
+  put 5 5 "D"
+  warp 5 5 -> nursery 7 9 up when hour < 23
+  on step 5 5 when hour == 23
+    narrate "The garden gate. It's bolted from the inside. Through the hedge you can hear Shepherd humming. They're home."
+  sign 9 10 "ONE WAY. The hedge says so."
+  enemy sock 3 9
+  enemy sock 12 9
+  chest 10 5 honeypot 2 id=hedgechest
+
+// ======== the Mire ========
+room mirepath
+  art
+    YYYYYYYYYYYYYYYY
+    YqqqqqqqqqqqqqqY
+    YqqooqqqqqqooqqY
+    YqqooqqqqqqooqqY
+    YqqqqqqqqqqqqqqY
+    vvvvvvvvvvvvvvvv
+    vvvvvvvvvvvvvvvv
+    YqqqqqqqqqqqqqqY
+    YqqoooqqqqooqqqY
+    YqqoooqqqqooqqqY
+    YqqqqqqqqqqqqqqY
+    YYYYYYYYYYYYYYYY
+  put 7 1 1 2 "S"
+  put 9 1 1 2 "S"
+  put 8 1 "D"
+  sign 6 4
+    narrate "PRQGDB. Three steps back, friend."
+    clue swampsign
+  sign 10 2 sprite=keypad palette=mint id=mirepad
+    if mire_open
+      narrate "The light is green."
+      stop
+    narrate "A steel door, out here in the mud. Somebody hid something and wanted to remember the word."
+    repeat 3
+      code "Say the word." length=6
+        answer "MONDAY"
+          set mire_open
+          sound unlock
+          signal mireopen
+          stop
+        wrong
+          sound deny
+        leave
+          stop
+    narrate "Three wrong words. That sign by the path has letters on it. What if each one took three steps back? D, C, B, A."
+  shutter 8 2 opens=mireopen
+  warp 8 1 -> nook_b 7 9 up when mire_open
+  enemy lurkbot 4 3
+  enemy lurkbot 11 9
+  enemy clicker 6 8
+  enemy clicker 12 7
+
+room market
+  art
+    YYYYYYYYYYYYYYYY
+    YqqqqqqqqqqooooY
+    YqhhhhhhqqqooooY
+    YqqqqqqqqqqooqqY
+    YqqqqqqqqqqooqqY
+    vvvvvvvvvvvooqqY
+    vvvvvvvvvvvvvvvv
+    YqqqqqqqqqqqqqqY
+    YqqqqqqqqqqqqqqY
+    YqqooqqqqqooqqqY
+    YqqqqqqqqqqqqqqY
+    YYYYYYYYYYYYYYYY
+  put 13 3 2 3 "o"
+  put 13 4 "q"
+  put 15 5 "Y"
+  lock 15 6 needs=bankkey "THE COUNTING HOUSE. Staff only. The staff lost the key, says a note. It fell in the water." id=bankgate
+  treasure 13 4 bankkey id=bankkeyhere
+  npc 4 1 "Trader" sprites=vendor palette=vendor
+    say "All legal, all legal. Mostly legal. Prices are on the counter."
+  sale 3 3 brute 15 4
+  sale 5 3 honeypot 10
+  sale 7 3 thermos 20
+  sign 9 7
+    if has bankkey
+      narrate "LOST PROPERTY. The space where a key was."
+    else
+      narrate "LOST PROPERTY. Something gold is on that rock in the water, straight ahead and to the right. Nobody here can swim, or run on water."
+  enemy clicker 6 9
+  enemy lurkbot 11 9
+
+room island
+  art
+    oooooooooooooooo
+    oqqqqqqqqqqqqqqo
+    oqqRRRRRRRRRRqqo
+    oqqRRRRRRRRRRqqo
+    oqqHWHWHHWHWHqqo
+    oqqHHHHDDHHHHqqo
+    vvvvvvvvvvvqqqqo
+    oqqqqqqqqqqqqqqo
+    oqqqqqqqqqqqqqqo
+    oqqqqqqqqqqqqqqo
+    oqqqqqqqqqqqqqqo
+    oooooooooooooooo
+  put 0 5 "Y"
+  put 13 5 "D"
+  put 13 4 "H"
+  put 13 3 "R"
+  lock 0 6 needs=bankkey id=bankgate2
+  warp 7 5 wide -> lobby3 7 9 up when hour == 23
+  on step 7 5 2 1 when hour != 23
+    narrate "CLOSED. In Toronto it's the same time as it is here, and Ledger believes in a good night's sleep."
+    narrate "There's a night deposit slot on the right. It's for bags. You're carrying one."
+  warp 13 5 -> coinroom 7 9 up
+  sign 5 7 "THE COUNTING HOUSE. We care about your files. That's why we took them."
+  sign 11 7 sprite=phone palette=slate
+    narrate "A payphone. You listen. It's hold music. It has been for some time."
+  enemy lurkbot 0 9
+  on enter once
+    checkpoint
+  on enter when count_named and not count_done
+    run night_three_over
+
+scene night_three_over
+  countdown stop
+  music none
+  set count_done
+  sound secret
+  narrate "The Counting House goes quiet. Even the hold music stops. It was the only thing holding the place up."
+  narrate "You send Ledger's real name to the police in Toronto. They thank you, and put you on hold."
+  quest ledger done
+  run next_night
