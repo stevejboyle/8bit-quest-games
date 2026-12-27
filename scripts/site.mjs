@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { gameFiles } from '8bit-quest-engine/scripts/files.mjs';
 import { compile } from '8bit-quest-engine/quest/compile.js';
+import { VERSION } from '8bit-quest-engine/quest/version.js';
 import { fileName, writePack } from '8bit-quest-engine/quest/pack.js';
 import { engine, games, root } from './games.mjs';
 
@@ -52,6 +53,7 @@ for (const g of games) {
       </div>
     </li>`);
 }
-await writeFile(out + 'index.html', swap(await readFile(root + 'site/index.html', 'utf8'), '<!-- games -->', cards.join('\n').trimStart()));
+const front = swap(await readFile(root + 'site/index.html', 'utf8'), '<!-- games -->', cards.join('\n').trimStart());
+await writeFile(out + 'index.html', swap(front, '<!-- version -->', VERSION));
 for (const f of ['style.css', 'icon.svg']) await copyFile(`${root}site/${f}`, out + f);
 console.log(`dist/site, with ${games.length} games`);

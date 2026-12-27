@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { gameFiles } from '8bit-quest-engine/scripts/files.mjs';
 import { compile } from '8bit-quest-engine/quest/compile.js';
+import { VERSION } from '8bit-quest-engine/quest/version.js';
 import { fileName, readPack } from '8bit-quest-engine/quest/pack.js';
 import { games, root } from '../scripts/games.mjs';
 
@@ -23,6 +24,7 @@ test('every game compiles without warnings, and has a cover', async () => {
 test('the site has a page and a working package for every game', async () => {
   execFileSync(process.execPath, [root + 'scripts/site.mjs'], { stdio: 'pipe' });
   const site = root + 'dist/site/', front = readFileSync(site + 'index.html', 'utf8');
+  assert.ok(front.includes(`<p>Engine ${VERSION}</p>`));
   for (const [, link] of front.matchAll(/(?:href|src)="(?!https:)([^"]+)"/g)) assert.ok(existsSync(site + link), link);
   for (const g of games) {
     const { title } = compile(await gameFiles(g.source)).game, page = readFileSync(`${site}${g.folder}/index.html`, 'utf8');
