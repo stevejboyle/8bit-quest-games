@@ -63,6 +63,7 @@ room study like=hall doors=left
   put 11 3 "@"
   sign 11 3 sprite=computer palette=tool id=beaconpc
     if knows_fridge
+      signal beatfound
       terminal beacons
       stop
     narrate "Something in this house takes its orders from outside. Which one?"

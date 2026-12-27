@@ -1,5 +1,5 @@
 // Dwell Time: one security engineer, one long weekend, 211 days of somebody else in the network.
-// Version 1.0.1. What changed is in CHANGELOG.md.
+// Version 1.0.2. What changed is in CHANGELOG.md.
 // The story runs city, wire, post, wire, home, wire, count, wire, core, ending.
 include "art.quest"
 include "audio.quest"

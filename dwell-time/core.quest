@@ -76,6 +76,7 @@ room ward like=hall doors=down,right dark
   sign 4 8 "BED 3. Label: PATIENT. The Sniffer says: coffee machine, staff room. Harmless. Slightly smug."
   sign 11 8
     if ward_open
+      signal wardopen
       narrate "BED 4 is empty. It was only ever a tunnel."
     else
       narrate "BED 4. Label: PATIENT. The Sniffer says: BADGE 0008. A blanket over a hole in the wall."
@@ -111,7 +112,7 @@ room records like=hall doors=left,down
       set saw_letter
       narrate "A form email. Nobody read the reply. Nobody closed the account."
       clue monday
-      signal letterread
+    signal letterread
   sign 14 7
     if memo_four
       narrate "Vera's out-tray. Empty now."
@@ -143,6 +144,7 @@ room corridor like=hall doors=left,right
   enemy bot 10 5
   sign 14 4 sprite=keypad palette=mint id=closetpad
     if closet_open
+      signal closetopen
       narrate "The light is green. So is the closet."
       stop
     if not has porterbadge

@@ -262,3 +262,33 @@ test('the closing summary counts every clue there is', () => {
   assert.deepEqual(counted, Object.keys(game.clues).sort());
   assert.ok(ending.includes(`{evidence} of ${counted.length}`));
 });
+
+// ---- found by playing it in odd orders ----
+test('the ransom note sends you to Accounting only if you still have to go there', async () => {
+  const words = async (state) => (await visit('flat', 11, 5, { ...state, vars: { vera_called: 1, called_two: 1, ...state.vars } }, 'Leave it')).use(11, 3);
+  assert.match(await words({ vars: { chapter: 1 } }), /LONG WEEKEND[^]*You can start where it started/);
+  const late = await words({ vars: { chapter: 2 }, clues: allClues });
+  assert.match(late, /LONG WEEKEND/); assert.doesNotMatch(late, /You can start where it started/); assert.match(late, /ALERT ARCHIVE/);
+  const after = await words({ vars: { chapter: 4, called_three: 1, called_four: 1, core_done: 1, read_alert: 1 }, clues: allClues });
+  assert.match(after, /INCIDENT REPORT DUE/); assert.doesNotMatch(after, /always strike on a holiday/);
+});
+
+test('a false Vera is gone once she is found out, and Postmark is still there', async () => {
+  const t = await visit('boss1', 7, 8, { items: { killcmd: 1, postkey: 1 }, vars: { chapter: 1 } }, 'Got you');
+  t.w.state.hp = t.w.state.maxHp = 40;
+  assert.match(await t.use(3, 4), /cloud of spam/);
+  assert.deepEqual(['vera1', 'vera2', 'vera3', 'vera4'].map((id) => !!t.tagged(id)), [false, true, true, true]);
+});
+
+test('no jump leaves you locked in, and what was solved opens again when used', async () => {
+  const engine = fakeEngine(), game = addScreens(engine, compile(files).game, { read: () => null, write() {} });
+  game.install();
+  const jump = async (label) => { await game.jumpTo(game.jumps.findIndex((j) => j.label === label)); return engine.scenes[0].state; };
+  for (const [label, dungeon] of [['The four Veras', 'post'], ['Ledger', 'count']]) assert.equal((await jump(label)).keyring[dungeon], 2, label);
+  const monday = await jump('Monday');
+  for (const [room, x, y, at, event] of [['ward', 11, 7, [11, 8], 'wardopen'], ['records', 13, 5, [13, 4], 'letterread'], ['corridor', 14, 5, [14, 4], 'closetopen']]) {
+    const t = await visit(room, x, y, monday);
+    await t.use(...at);
+    assert.ok(t.w.flag(`@${room}/${event}`), event);
+  }
+});

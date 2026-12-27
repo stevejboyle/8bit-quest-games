@@ -128,6 +128,7 @@ room drafts like=hall doors=left
   put 2 8 2 2 "I"
   sign 7 3 sprite=computer palette=tool id=outboxpc
     if saw_senders
+      signal outkey
       terminal outboxafter
       stop
     narrate "Postmark's outbox. Which one got into Mercy Point?"
@@ -182,6 +183,7 @@ room slots like=hall doors=right
     narrate "Labels lie. This doesn't. Dark rooms won't bother you now, and neither will Server Pines."
   sign 11 4 sprite=keypad palette=mint id=lockerpad
     if locker_open
+      signal lockeropen
       narrate "The light is green."
       stop
     repeat 3
@@ -291,6 +293,7 @@ room boss1 like=hall doors=down,right
     say "Nightjar? You shouldn't be in here. Go home. I'll send someone. We don't HAVE someone, but I'll send them."
     ask "Is this one Postmark?"
       option "Yes. Got you!"
+        remove vera1
         run wrong_vera
       option "Let me think"
         say "Vera" "Think faster."
@@ -298,6 +301,7 @@ room boss1 like=hall doors=down,right
     say "I put you in for a raise. It was declined. I put in for a chair, and that was declined too."
     ask "Is this one Postmark?"
       option "Yes. Got you!"
+        remove vera2
         run wrong_vera
       option "Let me think"
         say "Vera" "It was a nice chair."
@@ -312,6 +316,7 @@ room boss1 like=hall doors=down,right
     say "Have you eaten? You haven't eaten. There's a sandwich in the fridge with my name on it. Take it. It's from Tuesday."
     ask "Is this one Postmark?"
       option "Yes. Got you!"
+        remove vera4
         run wrong_vera
       option "Let me think"
         say "Vera" "Think about the sandwich."
