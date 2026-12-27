@@ -12,14 +12,25 @@ scene write_report
       narrate "You write down what she did. It's all true. It takes one line."
     option "Those who said no"
       set cause = 2
-      narrate "You write down every request, and every time somebody said no. It's all true. It takes a page."
+      if memo_one and memo_two and memo_three
+        narrate "You write down every request, and every time somebody said no. It's all true. It takes a page."
+      else if memo_one or memo_two or memo_three
+        narrate "You write down every request you can prove, and who said no. It's all true. There are gaps, and you say so."
+      else
+        narrate "You write down that Vera asked for help, and somebody said no. You believe it. You've no paper to prove it, and you say so."
     option "Both, in full"
       set cause = 3
-      narrate "You write down what she did, and every time she asked for help first. It takes the longest. It's the truest."
-  if memos >= 4
+      if memo_one and memo_two and memo_three
+        narrate "You write down what she did, and every time she asked for help first. It takes the longest. It leaves the least out."
+      else
+        narrate "You write down what she did, and that she'd asked for help first, as far as you can show it. It takes the longest."
+  run count_memos
+  if memos == 4
     narrate "Then you attach all four memos. Even the one she never sent. Nobody will be able to say they weren't told."
+  else if memos
+    narrate "You attach what you have of Vera's memos: {memos} of 4. You write that there are more."
   else
-    narrate "You wish you had all of her old memos to attach. You have {memos} of 4."
+    narrate "Vera's old memos would help. You didn't find any, so you write down that they exist."
   if read_report
     narrate "Under WHO NOTICED FIRST, you type: GARY, ACCOUNTING. 211 days ago. He filled in a form."
   narrate "You press SEND. Behind you, the printer coughs, whirrs, and prints one perfect page."
@@ -44,6 +55,8 @@ room outside
     kkkkkkkkkkkkkkkk
     nnnnnnnnnnnnnnnn
   put 0 4 1 7 "n"
+  on enter when gary or memo_four and quest memos
+    run catch_up
   on enter once
     checkpoint
     narrate "MONDAY, 6 AM. It's stopped raining. You'd forgotten the city had a sky."
@@ -56,6 +69,7 @@ room outside
       say "And somebody READ MY REPORT! They want to give me a certificate. Another one!"
     say "Nightjar" "I'm proud of you, Gary. Don't tell me what it is."
     say "Gary" "It's 'soup soup soup soup'."
+    quest gary done
   npc 11 9 "Patient" sprites=elder palette=elder
     say "They've printed me a proper wristband. I kept the pen one. It's got a story."
 
@@ -80,28 +94,68 @@ room breakfast
   npc 7 5 "Vera" sprites=vera palette=vera id=vera
     run vera_ending
 
+// Everything here is counted from what the player did. The closing screen that follows shows the time played.
+terminal closed "INCIDENT CLOSED"
+  "Mercy Point Hospital"
+  "Closed by: NIGHTJAR"
+  ""
+  "Time in network:  211 days"
+  "Crew stopped:     {post_done + home_done + count_done + monday_down} of 4"
+  "Vera's memos:     {memos} of 4"
+  "Evidence found:   {evidence} of 12"
+  "Gary's resets:    {resets}"
+  ""
+  "Root cause:"
+  "  Vera Lindqvist" when cause == 1
+  "  Those who said no" when cause == 2
+  "  Both, in full" when cause == 3
+  ""
+  "Printer:"
+  "  Still jammed. Ticket open"
+  "  since 2009. Not our fault."
+
+scene case_closed
+  run catch_up
+  set evidence = clue sender + clue missing + clue postmark + clue shepherd + clue ledger + clue monday
+  set evidence = evidence + clue falsepos + clue garypass + clue hop + clue route + clue swampsign + clue memo
+  terminal closed
+
 scene vera_ending
+  run count_memos
   say "Vera" "You sent it."
   if cause == 1
     say "Vera" "I read it. One line. It's a fair line. I've already cleared my desk."
-    say "Nightjar" "I left the rest out. Somebody will ask you why. Tell them."
+    if memos
+      say "Nightjar" "The memos are attached. I didn't say what they mean. Somebody will ask you. Tell them."
+    else
+      say "Nightjar" "I left the rest out. Somebody will ask you why. Tell them."
     say "Vera" "...I will."
   else if cause == 2
-    say "Vera" "You left me out. You wrote down everybody except me."
-    say "Nightjar" "I wrote down who said no. You can write down the rest. I think you should be the one to do it."
+    say "Vera" "Under ROOT CAUSE you wrote down everybody except me."
+    say "Nightjar" "I wrote down who said no. The log is in there too. You can write down the rest. I think you should be the one to do it."
     say "Vera" "...I've got a pen."
   else
-    say "Vera" "I read it. All of it. Me, and them, and the memos. Nobody's ever written the whole thing down before."
+    if memos
+      say "Vera" "I read it. All of it. Me, and them, and the memos. Nobody's ever written the whole thing down before."
+    else
+      say "Vera" "I read it. All of it. Me, and them. Nobody's ever written the whole thing down before."
     say "Nightjar" "It was the only way it made sense."
     say "Vera" "I'll have to go and answer for it. Good. I'm so tired of not answering for it."
-  if memos >= 4
-    say "Vera" "The board rang. They read four years of memos over breakfast. They're closing the old accounts today. All 340. By hand. They've asked for you."
+  if memos == 4
+    say "Vera" "The board rang. They read three years of memos over breakfast, and the one I never sent. They're closing the old accounts today. All 340. By hand. They've asked for you."
     say "Nightjar" "Is there a budget?"
     say "Vera" "There's a budget. There's even a chair."
   else
-    say "Vera" "The board rang. They want to know how to stop it happening again. I said close the old accounts. They said, how much?"
+    if memos
+      say "Vera" "The board rang. They've read what you found of my memos, and asked if there's more. There is."
+      say "Vera" "They want to know how to stop it happening again. I said close the old accounts. They said, how much?"
+    else
+      say "Vera" "The board rang. They want to know how to stop it happening again. I said close the old accounts. They said, how much?"
     say "Nightjar" "What did you say?"
     say "Vera" "I said, less than this weekend."
+  say "Vera" "The wards are running again, on Thursday's files. That's the easy half. Now somebody has to check every account and every machine."
+  say "Nightjar" "That's weeks."
+  say "Vera" "It is. But it's weeks with the lights on."
   wait 40
   say "Vera" "I'm sorry I used your name."
   say "Nightjar" "I know. It's a good name. I'm having it back."
@@ -109,4 +163,6 @@ scene vera_ending
   narrate "The sun comes up over the hospital. Somewhere inside, a phone rings, and somebody on the day team picks it up."
   say "Nightjar" "We have a DAY TEAM?"
   say "Vera" "Since nine minutes ago."
+  wait 40
+  run case_closed
   finish "Time in network: 0 days." "Nightjars sleep in the daytime. Good night."

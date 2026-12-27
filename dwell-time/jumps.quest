@@ -1,12 +1,25 @@
 // Places to jump to while testing. In developer mode, pick "Jump to..." on the title, or press Down on the pause screen.
 // They run in story order, so each one only lists what Nightjar gained since the one before.
+// The engine doesn't run the game's `begin` lines for a jump, so the first one does what they do. If it ever does, `if not chapter` keeps the hearts from doubling.
+// Each has what the story makes certain by then. Of the optional things, they have only these:
+//   Onto the Wire: one Thermos, and Gary met at his desk
+//   Dead Letter Office: 40 budget, and the Webmaster's 6 Brute Force
+//   The four Veras: the missing number, as evidence
+//   The Smart Home: the Patch, and the missing hop as evidence
+// They leave out the four memos, Gary's report, the hidden rooms (kill -9, the Next-Gen Firewall, two hearts), training (one heart), Root, and the floor plans.
+// Chests and doors along the way are shut again. A jump doesn't remember opening them.
 jump "Onto the Wire" loopback 7 6 down
+  if not chapter
+    time stop
+    give vessel 2 quietly
+    set chapter = 1
   set vera_called
   set met_odile
   give killcmd quietly
   give thermos quietly
   set read_note
-  set gary = 1
+  set gary_desk
+  set resets = 1
   quest gary quietly
   clue garypass quietly
   clue sender quietly
@@ -22,7 +35,9 @@ jump "Dead Letter Office" counter 7 8 up
 jump "The four Veras" returns 7 2 up
   give sniffer quietly
   give postkey quietly
-  set gary = 2
+  set gary_lobby
+  set resets = 2
+  clue missing quietly
   set saw_senders
 
 jump "Saturday night" flat 7 7 down
@@ -57,7 +72,8 @@ jump "Sunday night" flat 7 7 down
   set flock_down
   set home_named
   set home_done
-  set gary = 3
+  set gary_toasters
+  set resets = 3
   quest shepherd done quietly
   set chapter = 3
   give heartbeat quietly
@@ -82,6 +98,7 @@ jump "Monday, 4 AM" flat 7 7 down
   set count_named
   set count_done
   quest ledger done quietly
+  clue monday quietly
   set chapter = 4
   give heartbeat quietly
   time 4 quietly
@@ -89,7 +106,6 @@ jump "Monday, 4 AM" flat 7 7 down
 jump "Inside Mercy Point" intake 7 8 up
   set called_four
   quest monday quietly
-  clue monday quietly
   set backups_awake
   set core_open
 
@@ -98,15 +114,19 @@ jump "Monday" closet 7 8 up
   set saw_letter
   give porterbadge quietly
   set closet_open
-  set gary = 4
+  set gary_closet
+  set resets = 4
 
 jump "The report" machine 7 6 up
   set found_truth
   set monday_met
   set monday_down
   set core_done
-  clue falsepos quietly
+  time 5 quietly
+  weather clear in city
 
 jump "Monday morning" outside 6 5 down
+  set report_due
   set cause = 3
+  time 6 quietly
   quest monday done quietly

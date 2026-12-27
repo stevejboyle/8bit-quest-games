@@ -132,8 +132,37 @@ scene sniff_joke
   else
     narrate "You smell coffee. It's you."
 
-// One small sticky note at a time.
+// The four memo flags say which ones were found. The count always comes from them, so nothing can be counted twice.
+scene count_memos
+  set memos = memo_one + memo_two + memo_three + memo_four
+  if memos == 4
+    quest memos done
+
 scene memo_found
-  set memos = memos + 1
   sound secret
+  quest memos
   clue memo
+  run count_memos
+  if memos == 4
+    narrate "That's all four of Vera's memos. They're in your evidence."
+  else
+    narrate "You keep it with your evidence. That's {memos} of Vera's 4 memos."
+
+// For progress saved before version 1.0.1. It kept Gary's calls in one number, `gary`, which skipped a reset if he called before you met.
+// Only meeting him at his desk used to start his quest, so an open quest there means that one happened.
+scene catch_up
+  if gary
+    if quest gary
+      set gary_desk
+    if gary >= 2
+      set gary_lobby
+    if gary >= 3 or flock_met
+      set gary_toasters
+    if gary >= 4
+      set gary_closet
+    clear gary
+    quest gary quietly
+    clue garypass quietly
+    set resets = gary_desk + gary_lobby + gary_toasters + gary_closet
+  if quest memos
+    run count_memos

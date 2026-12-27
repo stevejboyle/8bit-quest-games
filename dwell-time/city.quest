@@ -124,9 +124,35 @@ terminal report "INCIDENT REPORT"
   "Prepared by: NIGHTJAR"
   ""
   "Time in network:  211 days"
-  "Files lost:       0"
+  "Files back to:    Thursday"
   "Ransom paid:      0"
   "Printers fixed:   0"
+  ""
+  "Attached:"
+  "* Fake email to Gary, from" when clue sender
+  "  MERCYP0INT.ORG" when clue sender
+  "* Contractor 0008: let go," when saw_letter
+  "  account never closed" when saw_letter
+  "* Alert 9122: closed as a" when read_alert or found_truth
+  "  false positive" when read_alert or found_truth
+  "* Record 9123: wiped, then" when found_truth
+  "  restored" when found_truth
+  "* Gary's form about noises:" when read_report
+  "  211 days old, unread" when read_report
+  "* Memo, 3 years ago:" when memo_one
+  "  not urgent" when memo_one
+  "* Memo, 2 years ago:" when memo_two
+  "  no budget" when memo_two
+  "* Memo, last year:" when memo_three
+  "  declined" when memo_three
+  "* Memo, 211 days ago:" when memo_four
+  "  never sent" when memo_four
+  ""
+  "Still to do:"
+  "* Close every old account"
+  "* Check every machine"
+  "* Find out what else they"
+  "  touched"
   ""
   "Root cause:"
   "  _"
@@ -161,6 +187,8 @@ room flat
       set flat_note
       give coin 10
       narrate "There was a bit of budget stuck to the back."
+  on enter when gary or memo_four and quest memos
+    run catch_up
   on enter once
     checkpoint
   on enter when not vera_called
@@ -173,6 +201,8 @@ room flat
     narrate "SATURDAY, 11 PM. You slept in your chair. It counts."
     if not home_done
       quest shepherd
+    else if not count_done
+      quest ledger
     run vera_night_two
   on enter when chapter == 3 and not called_three
     set called_three
@@ -209,7 +239,7 @@ scene home_computer
     narrate "Closed by NIGHTJAR. That's you."
     wait 40
     say "Nightjar" "I don't... remember that."
-    narrate "Something about that list bothers you. But Shepherd is out there, and it's late."
+    narrate "Something about that list bothers you. But the rest of the crew is out there, and it's late."
   ask "Where to?"
     option "Jack in to the Wire" when chapter >= 2 or clue sender
       run jack_in
@@ -221,6 +251,10 @@ scene home_computer
       narrate "The cursor blinks at you."
 
 scene jack_in
+  if not has killcmd and not has killnine
+    narrate "You reach for the headset, and stop. You've nothing to defend yourself with, and it isn't friendly in there."
+    narrate "The Kill Command is still in its box, on the floor of your apartment. The Loopback Apartments, west end of the street."
+    stop
   narrate "You put on the headset. The rain stops, because there isn't any."
   sound jack
   warp loopback 7 6 down
@@ -258,10 +292,12 @@ room diner
     else
       say "First surgery's at seven. I'm not telling you that to frighten you. I'm telling you because you'd want to know."
   sign 2 9
-    narrate "Somebody left a memo under the napkins. It's from Vera, three years ago. ANOTHER REQUEST: CLOSE OLD ACCOUNTS."
-    if not memo_one
+    if memo_one
+      narrate "Napkins. Vera's memo from three years ago was under them."
+    else
+      narrate "Somebody left a memo under the napkins. It's from Vera, three years ago. RE: OLD ACCOUNTS."
+      narrate "'People leave. Their logins don't. May I close them?' Somebody has written across it: NOT URGENT."
       set memo_one
-      quest memos
       run memo_found
 
 scene odile_talk
@@ -368,15 +404,18 @@ room accounts
     if memo_two
       narrate "Nine years of receipts, and a space where a memo was."
     else
-      narrate "Nine years of receipts. Behind them is another of Vera's memos, from two years ago. WE NEED TO CLOSE OLD ACCOUNTS. PLEASE."
+      narrate "Nine years of receipts. Behind them is one of Vera's memos, from two years ago. RE: SPARE HANDS."
+      narrate "'One person could close all the old accounts in two weeks. Please.' It's stamped: NO BUDGET. It's a very expensive stamp."
       set memo_two
-      quest memos
       run memo_found
   npc 5 5 "Gary" sprites=gary palette=gary id=gary
-    if not gary
+    if gary
+      run catch_up
+    if not gary_desk
       run gary_one
-      say "Is this about the email? It said I'd be fired if I didn't click. I like it here."
-      say "It's on my screen. I've got the soup ones too, if that helps."
+      if not clue sender
+        say "Is this about the email? It said I'd be fired if I didn't click. I like it here."
+        say "It's on my screen. I've got the soup ones too, if that helps."
     else if not clue sender
       say "It's on my screen, just there. Second desk."
     else if chapter == 1
@@ -433,6 +472,8 @@ room machine
     else
       narrate "It's asking who clicked what. Good question. Gary's computer would know."
   enemy printer 11 5
+  on enter when gary or memo_four and quest memos
+    run catch_up
   on enter when core_done and not report_due
     set report_due
     run vera_report

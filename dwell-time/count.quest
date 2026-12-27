@@ -222,9 +222,9 @@ room strong like=hall doors=left
     if memo_three
       narrate "A cabinet of stolen files. The MERCY POINT folder is very thin now."
     else
-      narrate "A cabinet of stolen files. In the MERCY POINT folder is a memo from Vera, from last year. She'd counted the old accounts. There were 340."
+      narrate "A cabinet of stolen files. In the MERCY POINT folder is a memo from Vera, from last year. RE: 340 OPEN DOORS."
+      narrate "She'd counted the old accounts, and drawn a chart. 'One of them will hurt somebody.' The reply says: NO. LOVELY CHART."
       set memo_three
-      quest memos
       run memo_found
 
 room desk3 like=hall doors=right

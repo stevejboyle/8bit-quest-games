@@ -169,7 +169,8 @@ room returns like=hall
   enemy stamper 9 8
   on enter once
     checkpoint
-    run gary_two
+    if not gary_lobby
+      run gary_two
 
 room slots like=hall doors=right
   put 2 1 12 2 "L"

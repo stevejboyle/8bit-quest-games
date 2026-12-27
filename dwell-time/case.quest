@@ -26,7 +26,8 @@ quest monday "Find Monday"
   note "Write the incident report, at the console in the server room." when core_done
 
 quest gary "Gary is locked out"
-  note "Gary from Accounting has forgotten his password. Resets so far: {gary}."
+  note "Gary from Accounting has forgotten his password. Resets so far: {resets}."
+  note "Gary from Accounting has forgotten his password. Resets so far: {gary}." when gary
 
 quest memos "Vera's old memos"
   note "Somebody kept copies of Vera's budget memos. You've found {memos} of 4."
@@ -42,19 +43,19 @@ clue postmark "POSTMARK, Lisbon"
   note "Writes the crew's fake emails. Can't resist signing their work."
   note "Fake senders, in the order they were sent:\nNOLAN\nUNWIN\nNOVAK\nOKORO" when saw_senders
   note "Real name: NUNO." when post_named
-  note "Password, part 1:\nSEE" when post_named
+  note "Password, part 1: SEE" when post_named
 
 clue shepherd "SHEPHERD, Osaka"
   note "Runs an army of hijacked gadgets. They call home on a steady beat."
   note "The FRIDGE calls home every 15 minutes." when knows_fridge
   note "One gadget wasn't stolen. It's a rice cooker, and it belongs to HARUTO." when saw_owner
-  note "Password, part 2:\nYOU" when home_named
+  note "Password, part 2: YOU" when home_named
 
 clue ledger "LEDGER, Toronto"
   note "Locks the files and takes the money. Very polite."
   note "The invoice has an author. Scrambled, it says:\nBEAT...." when saw_beat
   note "Restored, it says:\n....RICE" when saw_rice
-  note "Password, part 3:\nMONDAY" when count_named
+  note "Password, part 3: MONDAY" when count_named
 
 clue monday "MONDAY, city unknown"
   note "Leads the crew. Nobody has met them. Nobody likes them."
@@ -68,8 +69,8 @@ clue falsepos "The alert you closed"
 
 clue garypass "Gary's password"
   note "SUMMER2026"
-  note "He asked if he should add another exclamation mark." when gary >= 2
-  note "He uses it for everything." when gary >= 4
+  note "Sometimes he adds an exclamation mark, or two." when gary_desk
+  note "It's on everything he has, even the supply closet. That keypad has no exclamation mark." when gary_closet
 
 clue hop "The missing hop"
   note "Carved on a stump in Server Pines:\nHOP 3 GOES RIGHT."
@@ -80,8 +81,8 @@ clue swampsign "A sign in the Mire"
   note "PRQGDB\n\nThree steps back, friend."
 
 clue memo "Vera's memos"
-  note "Four years of asking for the same small thing."
-  note "YEAR 1: We need to close old accounts. It would cost very little.\nDeclined." when memo_one
-  note "YEAR 2: We need to close old accounts. Please.\nDeclined." when memo_two
-  note "YEAR 3: I counted. There are 340. One will hurt somebody.\nDeclined. Lovely chart." when memo_three
-  note "NEVER SENT, 211 days ago:\nMaybe they need a scare." when memo_four
+  // Three lines each, so that a page of nine never cuts one in two.
+  note "3 YEARS AGO: Old accounts\nMay I close old logins?\nREPLY: Not urgent." when memo_one
+  note "2 YEARS AGO: Spare hands\n2 weeks closes them all.\nREPLY: No budget." when memo_two
+  note "LAST YEAR: 340 open doors\nOne will hurt somebody.\nREPLY: No. Lovely chart." when memo_three
+  note "211 DAYS AGO: (no title)\nMaybe they need a scare.\nNEVER SENT." when memo_four
