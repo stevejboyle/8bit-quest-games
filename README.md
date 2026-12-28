@@ -54,6 +54,7 @@ npm run check -- dwell-time     # list every mistake in the scripts
 npm run pack -- dwell-time      # writes dist/dwell-time.qpkg
 npm run preview                 # builds the arcade and shows it at http://localhost:8080
 npm test
+npm run test:long               # plays all of Dwell Time over and over by itself, about two minutes
 ```
 
 The engine's [scripting guide](https://github.com/stevejboyle/8bit-quest-engine/blob/main/docs/SCRIPTING.md) explains the scripts. A game can use any file from the engine's `game/` folder, such as its art, sounds and tools.
@@ -76,7 +77,7 @@ Every pull request is tested. When a change reaches `main`, GitHub Actions rebui
 | `covers/` | Their pictures |
 | `site/` | The arcade's front page, and what a phone needs to keep it on its Home Screen |
 | `scripts/` | `run.mjs` runs the engine's commands on a game, `site.mjs` builds the arcade, `preview.mjs` shows it |
-| `test/` | Tests for the page, and for each game that needs its own |
+| `test/` | Tests for the page, and for each game that needs its own. `test/routes/` plays Dwell Time to the end by pressing buttons, so it's full of spoilers |
 
 ## Using a newer engine
 
@@ -85,6 +86,7 @@ All the games share one exact version of the engine, until you move them to anot
 ```
 npm install 8bit-quest-engine@https://codeload.github.com/stevejboyle/8bit-quest-engine/tar.gz/COMMIT
 npm test
+npm run test:long
 ```
 
 ## Rights
