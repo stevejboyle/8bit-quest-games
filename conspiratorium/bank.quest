@@ -1,0 +1,268 @@
+// The Third National Bank: where it starts, and what it's standing on.
+map bank "Third National Bank" music=lobbymusic
+  row records tellers   office    vaultb
+  row closet  banklobby breakroom -
+  row boiler  -         -         -
+  recolor slab=marble brick=bankwall torch=steellamp
+
+scene thursday
+  wait 30
+  say "Brenda" "It's 10:15. Here she comes."
+  walk tadwell up 3
+  say "Mrs. Tadwell" "Good morning, dear! One hundred dollars from my checking, please. In flies. FIVES. In fives."
+  narrate "You count it out. She smells of peppermint and pond."
+  say "Mrs. Tadwell" "Such a polite young person. You look just like somebody I work for. With! I work WITH. I'm retired. Goodbye!"
+  walk tadwell down 3
+  remove tadwell
+  wait 30
+  narrate "You look at the screen. Every Thursday for six years, $100 out. Nothing in. And the balance hasn't moved by a cent."
+  say "Clerk" "Brenda? That account never goes down."
+  say "Brenda" "Mm-hm."
+  say "Clerk" "You KNEW?"
+  say "Brenda" "Nobody asks me. Her file's in Records, through the door on the left. It's got a code now. Mr. Hopkins sets every code to the time of his lunch."
+  quest account
+  run phone_call
+
+room tellers like=hall doors=left,right,down
+  put 1 1 14 1 "S"
+  put 2 6 5 1 "n"
+  put 9 6 5 1 "n"
+  put 1 7 6 1 "-"
+  put 0 4 "X"
+  shutter 0 5 opens=recordsopen
+  shutter 0 6 opens=recordsopen
+  npc 7 8 "Mrs. Tadwell" sprites=tadwell palette=tadwell id=tadwell when not saw_ledger and not has pen
+    say "Goodbye, dear!"
+  npc 11 5 "Brenda" sprites=brenda palette=brenda id=brenda
+    run brenda_talk
+  sign 11 6
+    run brenda_talk
+  sign 1 4 sprite=keypad palette=screen id=recordspad
+    if records_open
+      signal recordsopen
+      narrate "The light is green."
+      stop
+    repeat 3
+      code "RECORDS. Enter the code." digits=4
+        answer "1145"
+          set records_open
+          sound unlock
+          signal recordsopen
+          stop
+        wrong
+          sound deny
+          narrate "The light stays red. You feel judged by it."
+        leave
+          stop
+    say "Brenda" "It's when he has his LUNCH, honey. It's on the wall in the break room. Down, then right."
+  sign 4 6 "WINDOW 1. Closed since the last merger. Nobody knows who we merged with."
+  sign 13 6 "FREE CANDY for customers. It's all peppermint. It's all from one customer."
+  sign 6 1 "Filing cabinets. A label says HISTORY OF THE BANK. It's empty, apart from a lily pad."
+
+scene brenda_talk
+  if not saw_ledger
+    say "Brenda" "Records is on the left. The code's the time of Mr. Hopkins's lunch. It's up in the break room, down and to the right."
+  else if not has pen
+    say "Brenda" "Found it, huh? Write it down before it changes. There's one working pen in this bank. It's by the front door, on a chain. We used to have two."
+  else if not has flyer
+    say "Brenda" "Hear that thumping? That's the boiler room. We don't have a boiler."
+  else if not has hanger
+    say "Brenda" "Frogs, is it? I put that in the suggestion box in 2009."
+  else if not has redpen
+    say "Brenda" "You beat Doris Tadwell? In a fair fight? Well, somebody had to."
+    say "Brenda" "Here. I've been saving it for a person who corrects things."
+    give redpen
+  else if not broadcast_failed
+    say "Brenda" "Moon's a set, birds run on batteries, and the pond's got a parking permit. I eat lunch by the window, honey. I see things."
+  else if not pen_back
+    say "Brenda" "Jammed from under the bank? Then try the pen stand. That chain never did look like it was for the pen."
+  else
+    say "Brenda" "Go on, then. I'll cover your window. I've been covering it for six years."
+
+terminal ledger "CHECKING ACCOUNTS"
+  "NAME        LAST   NOW"
+  "M. ABBOT     812   790"
+  "J. BIGGS     240   195"
+  "R. DUNN     1406  1380"
+  "S. PLATT      77    12"
+  "T. ADWELL   5000  5000" id=hers
+  "G. VOSS      333   301"
+  "B. WICK      908   871"
+  ""
+  "All balances in dollars."
+
+room records like=hall doors=right
+  put 1 1 14 1 "S"
+  put 2 4 1 5 "S"
+  put 4 4 1 5 "S"
+  put 11 4 1 5 "S"
+  put 13 7 1 2 "S"
+  put 7 4 "@"
+  put 8 4 "c"
+  shutter 15 5 opens=recordsopen
+  shutter 15 6 opens=recordsopen
+  sign 7 4 sprite=computer palette=screen id=ledgerpc
+    if saw_ledger
+      terminal ledger
+      narrate "T. ADWELL. Opened in 1974. Still $5000."
+      stop
+    narrate "Every account in the bank, last week and this week. Which one hasn't moved?"
+    terminal ledger
+      pick hers
+        set saw_ledger
+        sound secret
+        narrate "T. ADWELL. $100 out every Thursday since 1974, and it's never changed. Money doesn't do that. You've seen money."
+        narrate "The signature on the card starts with a T and an R. The rest is under a coffee ring. It looks a lot like your handwriting. You think no more about it."
+        clue account
+        narrate "You ought to write this down. You need a pen. There's one by the front door, on a chain."
+      wrong
+        narrate "No, that one went down. That's what they do. Look for one that didn't."
+  sign 2 5 "A to F. Smells of paper."
+  sign 4 6 "G to M. Smells of older paper."
+  sign 11 5 "FROG. The drawer is just labelled FROG. It's locked, and it's humming."
+  on enter once
+    signal recordsopen
+
+room office like=hall doors=left,right
+  put 9 2 4 1 "c"
+  put 15 6 "X"
+  put 2 1 3 1 "S"
+  put 13 9 1 2 "S"
+  lock 15 5 needs=vaultpass "THE VAULT. Mr. Hopkins has to open it himself. He's shy about it." id=vaultdoor
+  npc 10 3 "Mr. Hopkins" sprites=hopkins palette=hopkins
+    if has flystick and not has vaultpass
+      say "Is that... a FLY? On a STICK?"
+      narrate "Something happens, very quickly. The fly is gone. Mr. Hopkins is dabbing his lips."
+      take flystick
+      say "I'm not a frog. People ask. I just have a condition where I like flies and ponds."
+      say "You've earned a look in the vault."
+      give vaultpass
+    else if has vaultpass
+      say "I've checked. Twice. With a doctor. Not a frog."
+    else if not saw_ledger
+      say "Is something wrong? Nothing's wrong. Why are you looking at my hands? They're just DAMP."
+    else
+      say "You're taking a break? You've BEEN taking breaks? It's fine. Go. I've got some... standing near water to do."
+  sign 9 2 "A nameplate: MR. HOPKINS. NOT A FROG. It's engraved."
+  sign 12 2 "His lunch: a jar with holes in the lid."
+  sign 3 1 "EMPLOYEE OF THE MONTH. It's been Brenda since 1998. She has never been told."
+
+item vaultpass "Vault Pass" sprite=idbadge palette=penGold
+  found "You got the Vault Pass! It's still a bit damp."
+
+room vaultb like=hall doors=left
+  put 0 6 "X"
+  put 3 2 2 2 "L"
+  put 11 2 2 2 "L"
+  put 3 8 2 2 "L"
+  put 11 8 2 2 "L"
+  lock 0 5 needs=vaultpass id=vaultdoor2
+  chest 7 5 compday id=vaultheart
+    narrate "It's your request for a day off, from three years ago. It's stamped APPROVED. Nobody thought to mention it."
+  sign 9 5 sprite=letter palette=note
+    narrate "The full contents of the vault: fourteen dollars, a rubber duck, and a signed photo of the vault."
+    if not vault_cash
+      set vault_cash
+      give coin 14
+
+room closet like=hall doors=right
+  put 2 2 3 2 "L"
+  put 11 2 3 2 "L"
+  put 2 8 3 2 "J"
+  chest 7 4 clipboard id=clipchest
+  sign 4 8 "LOST PROPERTY. It's all left socks."
+  sign 12 3 "Boxes of deposit slips, signed in advance. The handwriting is very familiar. You've got a lot of work to do, so you don't dwell on it."
+
+room banklobby like=hall doors=left,up
+  put 7 11 2 1 "m"
+  put 2 2 2 1 "B"
+  put 12 2 2 1 "B"
+  put 11 8 3 1 "b"
+  put 15 5 1 2 "-"
+  warp 7 11 wide -> bankfront 4 4 down when has pen
+  stairs 12 4 -> boiler 11 9 left
+  stairs 4 9 -> c_stairs 7 9 up appears=penopen
+  sign 4 8 sprite=pen palette=penGold when not has pen
+    if not saw_ledger
+      narrate "The bank's one working pen, on a chain. You don't need to write anything down yet. Give it time."
+    else
+      narrate "The bank's one working pen. You pull. The chain comes too, all nine feet of it, and somewhere under the floor something goes CLUNK."
+      set took_pen
+      give pen
+      narrate "It's mightier than the sword. You don't have a sword, so you can't check."
+      narrate "Something is thumping, down the stairs on the right."
+  sign 4 8 sprite=bpad palette=clip when has pen
+    if pen_back
+      signal penopen
+      narrate "The pen stand. The stairs beside it go down a very long way."
+    else if broadcast_failed
+      narrate "The empty pen stand. There's a slot in it, just the shape of nine feet of chain."
+      ask "Put the chain back?"
+        option "Put it back"
+          sound unlock
+          shake 60
+          narrate "You feed the chain into the slot, for the first time since Thursday. You keep the pen. You're not an animal."
+          narrate "CLUNK. The floor of the bank slides open, very politely, around the potted plant."
+          set pen_back
+          sound secret
+          signal penopen
+        option "Not yet"
+          narrate "You put your hand in your pocket and whistle."
+    else
+      narrate "The empty pen stand. Somebody has left a note: WHO TOOK THE PEN?"
+  sign 2 6 sprite=plantpot palette=plant "A plastic plant. It's the only thing in here that's thriving."
+  sign 11 6 "THIRD NATIONAL BANK. YOUR MONEY IS PROBABLY FINE."
+  on step 7 10 2 1 when not has pen
+    if saw_ledger
+      narrate "You need to write this down before you go anywhere. The pen's over there, on the left."
+    else
+      say "Mr. Hopkins" "Your break is at NOON! It isn't noon! It's never been noon!"
+  on enter once
+    checkpoint
+
+room breakroom like=hall doors=left
+  put 3 3 3 1 "n"
+  put 10 3 1 1 "O"
+  put 6 7 3 2 "c"
+  put 12 8 2 1 "b"
+  sign 4 3 "The coffee machine. It says DESCALE. It has always said DESCALE."
+  sign 8 2 sprite=letter palette=note
+    narrate "NOTICE. Mr. Hopkins is at lunch from 11:45, by the pond. Do not follow him. Do not ask about the splashing."
+    set saw_lunch
+  sign 12 2 sprite=letter palette=note "STAFF HANDBOOK, page 1 of 1. Last raise: 1974."
+  sign 10 3 "The microwave. It's been at 0:01 since you started."
+  npc 11 6 "Security Guard" sprites=folk palette=folkPurple
+    if not has pen
+      say "Night shift, day shift, it's all chairs. Never seen a robber. Seen some frogs."
+    else
+      say "You took the PEN? I'm meant to stop that. It's the only thing on my list."
+
+room boiler
+  art
+    XXXiXXXXXXXXiXXX
+    XLL---------LLXX
+    XL------------LX
+    X--------------X
+    X--------------X
+    X---XX----XX---X
+    X---XX----XX---X
+    X--------------X
+    X--------------X
+    X--------------X
+    XLL----------LLX
+    XXXXXXXXXXXXXXXX
+  stairs 12 9 -> banklobby 12 5 down
+  enemy intern 5 3
+  enemy intern 9 3
+  enemy intern 7 8
+  chest 7 2 flyer appears=clear id=flyerchest
+    narrate "The frogs dropped a sack marked $100, a bus timetable for a pond, and this."
+    clue account
+    quest account
+    narrate "There's a woman who'd want to hear about this. Dot. She has a radio show at three in the morning, in her garage, in the north of town. You're the listener."
+  on enter once
+    say "Frog Intern" "Ribbit! I mean... HELLO, FELLOW HUMANS. We're the BOILER."
+    narrate "They're frogs. In ties. They're wearing tiny lanyards."
+    say "Frog Intern" "It's the clerk! It's the one from the POSTER! Get 'em!"
+  on clear
+    narrate "They hop off through a drain, muttering about overtime."

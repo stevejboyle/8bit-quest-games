@@ -9,6 +9,7 @@ Adventures in the style of the 8-bit consoles, made with [8bit-quest-engine](htt
 | Game | What it is |
 |---|---|
 | [Dwell Time](https://stevejboyle.github.io/8bit-quest-games/dwell-time/) | Every screen in the hospital has gone red, and you're the only security engineer on duty. About 45 minutes |
+| [The Conspiratorium](https://stevejboyle.github.io/8bit-quest-games/conspiratorium/) | A little old lady's $100 a week is funding the Frog People. Put on a tin foil hat and wake up the world. About an hour, with three endings |
 | [Lantern Hollow](https://stevejboyle.github.io/8bit-quest-games/lantern-hollow/) | The engine's short sample game. Its scripts are in the engine's repository |
 
 The arcade page also has each game as a `.qpkg` file. To play one on your own copy of the engine, press **Games** there and open the file.
@@ -54,7 +55,7 @@ npm run check -- dwell-time     # list every mistake in the scripts
 npm run pack -- dwell-time      # writes dist/dwell-time.qpkg
 npm run preview                 # builds the arcade and shows it at http://localhost:8080
 npm test
-npm run test:long               # plays all of Dwell Time over and over by itself, about two minutes
+npm run test:long               # plays the games over and over by itself, about two minutes
 ```
 
 The engine's [scripting guide](https://github.com/stevejboyle/8bit-quest-engine/blob/main/docs/SCRIPTING.md) explains the scripts. A game can use any file from the engine's `game/` folder, such as its art, sounds and tools.

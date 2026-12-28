@@ -6,6 +6,12 @@
     "color": "#1f4f5c"
   },
   {
+    "folder": "conspiratorium",
+    "blurb": "A little old lady takes $100 out of your bank every week, and her balance never drops. Put on a tin foil hat, follow the money to the Frog People, and wake up the world. The jokes are terrible on purpose.",
+    "facts": ["About an hour", "Puzzles and combat", "Three endings", "Saves by itself"],
+    "color": "#4a2f6b"
+  },
+  {
     "folder": "lantern-hollow",
     "engine": "game",
     "blurb": "The village lantern has gone out, and the wilds are creeping closer. A tiny first adventure, with a sword, a cave and a boss.",

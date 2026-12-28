@@ -1,0 +1,195 @@
+// What the clerk carries, and what gets in the way.
+
+// ======== gear ========
+item pen "The Pen" sprite=pen palette=pen
+  found "You got the Pen! Press A to make your point. At full health it also makes a point across the room."
+item redpen "The Red Pen" sprite=pen palette=penRed use=sword power=2
+  found "You got the Red Pen! Twice as critical. It hits twice as hard."
+item goldpen "The Fountain Pen" sprite=pen palette=penGold use=sword power=3
+  found "You got the Fountain Pen! It's for signing treaties and settling arguments."
+item clipboard "Clipboard" sprite=clipboard palette=clip use=shield
+  found "You got a Clipboard! It stops simple shots from the front. Also, nobody questions a person with a clipboard."
+item hardclip "Executive Clipboard" sprite=clipboard palette=clipHard use=shield power=2
+  found "You got the Executive Clipboard! It stops nearly anything, including small talk."
+item foilhat "Tin Foil Hat" sprite=foilhat palette=foil use=armor power=1 wear=clerkFoil
+  found "You got a Tin Foil Hat! It doesn't do anything. It makes you feel seen by nobody, which is the point."
+item heavyhat "Heavy Duty Foil Hat" sprite=foilhat palette=clipHard use=armor power=2 wear=clerkHeavy
+  found "You got the Heavy Duty Foil Hat! Everything hurts half as much. Dishwasher safe."
+item widehat "Extra Wide Foil Hat" sprite=foilhat palette=penGold use=armor power=4 wear=clerkWide
+  found "You got the Extra Wide Foil Hat, with the serrated edge! Everything hurts a quarter as much. It could also cover a turkey."
+item redstring "Red String" sprite=stringy palette=redstring use=ladder
+  found "You got the Red String! It connects anything to anything. Walk at a narrow gap, and it holds you up."
+item saucer "Tiny Flying Saucer" sprite=saucer palette=saucer use=boomerang range=8 runs
+  found "You got a Tiny Flying Saucer! Press B. It stuns what it hits, and brings things back from across a gap. Officially, it's a weather balloon."
+item truth "Truth Bombs" sprite=truthbomb palette=truth use=bomb amount=6 max=12
+  found "You got # Truth Bombs! Press B to drop one, then back away. For cracked walls and awkward dinners."
+item flystick "Fly on a Stick" sprite=flystick palette=fly use=bait max=5
+  found "You got a Fly on a Stick! Frog People can't leave it alone. Neither can Mr. Hopkins."
+item gaslamp "Swamp Gas Lamp" sprite=gaslamp palette=gaslamp use=lamp
+  found "You got the Swamp Gas Lamp! Press B in a dark room. It lights things up, and it explains everything you've ever seen."
+  on use
+    run lamp_joke
+item airhorn "Air Horn" sprite=airhorn palette=horn use=flute sound=honk
+  found "You got the Air Horn! Press B to wake people up. It's the least subtle thing you own, and you own a tin foil hat."
+  on use
+    narrate "HOOOONK. Nobody here needed that."
+item swan "Inflatable Swan" sprite=swan palette=swan use=raft
+  found "You got the Inflatable Swan! Stand on a jetty and walk at the water. His name is Gerald."
+item casserole "Casserole" sprite=casserole palette=horn max=3
+  found "You got a Casserole! Press B to eat it and fill every heart. Nobody knows what's in it. Dot has theories."
+  on use
+    if health >= max_health
+      narrate "You're full. Save it. It'll keep. That's one of the theories."
+    else
+      take casserole
+      sound heal
+      heal all
+item smallclip "Paper Clip" sprite=key palette=steel use=key
+  found "You got a bent Paper Clip! It opens one locked door, if you don't look directly at how."
+item compday "Comp Day" sprite=compday palette=compday use=heart
+  found "You got a Comp Day! Six years of overtime, and here's one. You can hold one more heart."
+item floorplan "Fire Exit Plan" sprite=chart palette=note use=map
+  found "You got the Fire Exit Plan! Even secret societies have to put one up. Every room is on your map now."
+
+// ======== things for the story ========
+item flyer "Bingo Flyer" sprite=letter palette=note
+  found "You got a Bingo Flyer! GOLDEN LILYPAD BINGO. Every Thursday. South end of Main Street. Somebody has eaten a corner of it."
+item bingokey "Lucky Dauber" sprite=candy palette=horn
+item hanger "Coat Hanger" sprite=hanger palette=hanger
+  found "You got a Coat Hanger! It's a high-gain broadcast antenna, if you believe in it."
+item dish "Satellite Dish" sprite=dish palette=dish
+  found "You got the Satellite Dish! It says PROPERTY OF AREA 52. You put your thumb over that."
+item reel "Reel of Tape" sprite=reel palette=reel
+  found "You got the Reel of Tape! It's labelled MOON, TAKE 94. You can record over it."
+item brain "Pigeon Brain" sprite=brain palette=brain
+  found "You got a Pigeon Brain! It's about the size of a walnut, and it has a USB port."
+item hangarkey "Hangar Pass" sprite=idbadge palette=badge
+  found "You got the Hangar Pass! The photo has been blacked out. So has the back."
+item megaphone "Megaphone" sprite=mega palette=megap
+  found "You got the Megaphone! Whoever holds it is in charge. That's how films work."
+item nestkey "Nest Egg" sprite=candy palette=penGold
+  found "You got the Nest Egg! It fits the lock on the big door in the assembly hall. Don't ask which end."
+item cratetag "Crate Tag" sprite=letter palette=dish
+  found "You got a Crate Tag! It opens SPECIAL CRATES, above the specimen pens."
+item ticketstub "Tour Ticket" sprite=letter palette=card
+  found "You got a Tour Ticket! ADMIT ONE BEING. Somebody at the Area 51 gift shop is looking for this."
+item tinsaucer "Souvenir" sprite=saucer palette=horn
+
+// ======== shots ========
+shot candyshot sprite=candy palette=horn speed=1.5
+shot ballshot sprite=pellet palette=bingoRed speed=1.5
+shot fineprint sprite=fine palette=note speed=1.5
+shot badgeshot sprite=bolt palette=stylus speed=1.7
+shot noteshot sprite=fine palette=horn speed=1.6
+shot inkshot sprite=pellet palette=inky speed=1.7
+shot eggshot sprite=fine palette=swan speed=1.7
+shot heavyshot sprite=bolt palette=balloonHot speed=1.8 shield=2
+shot saucershot sprite=saucer palette=saucer speed=2.4 spins returns
+
+// ======== nuisances ========
+enemy intern sprites=intern1,intern2 palette=frog health=2 behavior=hop speed=0.8 hungry drops=heart:30,coin:40
+enemy internblue sprites=intern1,intern2 palette=frogBlue health=3 behavior=jump speed=0.8 hungry drops=heart:30,coin:45,truth:10
+enemy frogguard sprites=frogman palette=frogRed health=4 behavior=walk speed=0.7 shoots=100 shot=noteshot hungry drops=heart:40,coin:50,truth:15
+enemy beigeman sprites=beige palette=beige health=3 behavior=walk speed=0.7 shoots=110 shot=badgeshot drops=heart:30,coin:45
+enemy pigeon sprites=pigeon1,pigeon2 palette=pigeon health=1 behavior=fly speed=0.9 drops=heart:25,coin:30
+enemy goldpigeon sprites=pigeon1,pigeon2 palette=pigeonGold health=2 behavior=charge speed=0.7 drops=heart:30,coin:60
+enemy contrail sprites=plane1,plane2 palette=plane health=2 behavior=walk speed=1 shoots=90 shot=fineprint drops=heart:25,coin:40
+enemy mothman sprites=moth1,moth2 palette=mothy health=3 behavior=fly speed=1 drops=heart:40,coin:40
+enemy bingoball sprites=ball1,ball2 palette=bingoRed health=2 behavior=hop speed=0.9 splits=bingohalf:2 drops=heart:30,coin:40
+enemy bingohalf sprites=ball1,ball2 palette=bingoBlue health=1 behavior=hop speed=1 drops=heart:20,coin:20
+enemy yarnball sprites=yarn1,yarn2 palette=yarn health=2 behavior=jump speed=0.7 drops=heart:30,coin:30
+enemy cart sprites=cart1,cart2 palette=cart behavior=trap speed=1.1
+enemy specimen sprites=goo1,goo2 palette=gummy health=3 behavior=hop speed=0.7 splits=blob:2 drops=heart:30,coin:40
+enemy blob sprites=slime1,slime2 palette=gummy health=1 behavior=hop speed=0.9 drops=heart:20,coin:20
+enemy moonrock sprites=rocky1,rocky2 palette=moony health=3 behavior=charge speed=0.5 drops=heart:35,coin:40,truth:15
+enemy sock sprites=sockA,sockB palette=socky health=2 behavior=hop speed=1 drops=heart:30,coin:30
+enemy stagelight sprites=thornShut,thornOpen palette=stylus health=2 behavior=turret shoots=130 shot=heavyshot drops=heart:40,coin:40
+
+// Only the Air Horn gets through to them. They aren't dangerous. They're just in the way.
+enemy sheeple sprites=sheeple1,sheeple2 palette=sheep health=1 touch=0 behavior=walk speed=0.3 weak=flute drops=coin:100
+  on defeat
+    set woken = woken + 1
+
+// ======== the ones in charge ========
+enemy tadwellboss sprites=scooter1,scooter2 palette=scooter health=9 behavior=pace speed=0.7 shoots=120 shot=candyshot spread=3
+  phase 6 speed=1 summons=yarnball:1
+    say "Mrs. Tadwell" "Slow down? At MY age?"
+  phase 3 shoots=85
+    say "Mrs. Tadwell" "I've buried three husbands and a mailbox, dear!"
+enemy balloonboss sprites=balloon1,balloon2 palette=balloon health=10 behavior=pace speed=0.5 shoots=120 shot=badgeshot spread=3
+  phase 6 behavior=fly speed=0.8 palette=balloonHot
+    narrate "The loudspeaker says: THIS IS A PERFECTLY NORMAL WEATHER BALLOON. It has started to glow."
+  phase 3 shot=heavyshot
+    narrate "The loudspeaker says: IT DOES THAT."
+enemy directorboss sprites=director palette=director health=10 behavior=teleport speed=0.8 shot=noteshot spread=3
+  phase 7
+    say "The Director" "CUT! Less flailing! Take two!"
+  phase 4 speed=1.1 summons=moonrock:1
+    say "The Director" "CUT! Where are my rocks? Send in the ROCKS!"
+enemy bigpigeon sprites=bigbird1,bigbird2 palette=bigbird palette2=bigbirdHot health=12 touch=2 behavior=leap weak=sword,beam,bomb,flute finisher=flute
+  on beaten
+    narrate "The Big Pigeon falls over. Its eye blinks: SLEEP MODE. A sign on its chest says WAKE TO RESET."
+    equip airhorn
+enemy robedintern sprites=robed palette=croak health=2
+enemy croakguard sprites=croak palette=croak health=4 behavior=pace speed=0.5 shoots=130 shot=fineprint spread=3 guarded limbs=robedintern:5:ring leaves=croakalone
+enemy croakalone sprites=croak palette=croak health=10 behavior=teleport speed=0.9 shot=noteshot spread=3
+  phase 5 speed=1.2 summons=intern:1
+    say "The Grand Croak" "Somebody hold my calls!"
+  on defeat
+    run unmask
+    spawn oldclerkboss 7 3
+enemy oldclerkboss sprites=oldclerk palette=oldclerk health=10 behavior=walk speed=1.1 shoots=80 shot=saucershot weak=sword,beam,bomb,flute finisher=flute
+  phase 6 behavior=teleport shot=heavyshot spread=3
+    say "Older You" "I know every move you've got! I had them FIRST!"
+  phase 3 speed=1.2
+    say "Older You" "My KNEE! Our knee! Look after that knee!"
+  on defeat
+    signal croakdown
+  on beaten
+    say "Older You" "Just... resting my eyes."
+    if not told_horn
+      set told_horn
+      narrate "They nod off standing up. You know what that means. Wake them up! Press B."
+    equip airhorn
+
+// ======== scenes used all over ========
+scene breather
+  heal all
+  sound heal
+  checkpoint
+
+scene lamp_joke
+  set lampjoke = random 4
+  if lampjoke == 1
+    narrate "It's swamp gas. It was always swamp gas."
+  else if lampjoke == 2
+    narrate "It reflects off a cloud, a bird and the planet Venus, all at once. Case closed."
+  else if lampjoke == 3
+    narrate "It smells like the truth. The truth smells like eggs."
+  else
+    narrate "It's already light. You feel illuminated. You check that nobody heard you say that."
+
+scene count_towers
+  set towers = tower_hill + tower_golf + tower_gas + tower_mesa + tower_isle
+  quest towers
+  clue towerlist
+  if towers == 5
+    quest towers done
+    sound secret
+    narrate "All five towers are off. Somewhere, a thousand pigeons say 'coo?' and sit down."
+    narrate "The fence around Bird Works must be dead now. It's in the north-east corner of town."
+    quest birds
+  else
+    narrate "The big G goes dark. Your phone loses one bar. That's {towers} of 5."
+
+scene count_parts
+  set parts = has hanger + has dish + has reel + has brain
+  if parts == 4
+    quest wake
+    narrate "That's all four parts. Take them to Dot's garage, on the north side of town."
+  else
+    narrate "That's {parts} of the 4 parts for Dot's transmitter."
+
+scene count_bus
+  set busproof = bus_pass + bus_bench + bus_driver + bus_space
+  clue busclue

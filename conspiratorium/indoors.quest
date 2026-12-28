@@ -1,0 +1,264 @@
+// The insides of Mildew Falls.
+map indoorsmap "Indoors" music=mildew
+  row apartment garage hats diner market gasshop socellar
+
+room apartment like=indoors
+  put 1 5 2 2 "b"
+  put 10 1 4 1 "B"
+  put 12 5 2 2 "c"
+  put 2 1 2 1 "#"
+  warp 7 11 wide -> elm 4 4 down
+  sign 10 1 "Your books: 'Banking for Beginners', 'Banking for Beginners, Volume 2', and a bus timetable you've read for fun."
+  sign 1 5
+    narrate "Your bed. It's a perfectly good bed. You have a rest."
+    heal all
+    sound heal
+  sign 12 5
+    if bus_pass
+      narrate "A space on the table where your bus pass used to be."
+      stop
+    narrate "Your bus pass! Six years of stamps. The photo's from your first day. You look so hopeful."
+    set bus_pass
+    run count_bus
+  sign 5 2 sprite=ringer palette=phonep
+    narrate "Your answering machine: YOU HAVE 4,016 NEW MESSAGES. They're all from the same number. You've been meaning to get to them."
+  chest 12 8 casserole id=homecasserole
+    narrate "Your mother sent it. In 2019."
+
+room garage like=indoors
+  put 1 1 5 1 "N"
+  put 10 1 5 1 "N"
+  put 4 4 3 1 "O"
+  put 7 4 3 1 "c"
+  put 1 8 2 2 "L"
+  put 13 8 2 2 "L"
+  warp 7 11 wide -> dotyard 7 4 down
+  npc 8 3 "Dot" sprites=dot palette=dot id=dot
+    run dot_talk
+  sign 8 4
+    run dot_talk
+  sign 7 4 "A microphone, a mug, and a switch marked ON AIR and OFF AIR, IN THEORY."
+  sign 3 1 "A cork board. Red string joins the moon to a pigeon, the pigeon to a sock, and the sock to a photo of a sandwich. The sandwich is circled."
+  sign 12 1 "Another cork board. In the middle is a drawing of a hooded figure and WHO??? Somebody has drawn your haircut on it. It's only a sketch."
+  sign 5 4 "Monitors. One shows the pond. One shows a different angle of the pond. One's the cactus."
+
+scene dot_talk
+  if not has flyer
+    say "Dot" "You're the LISTENER! I'd know that breathing anywhere! Come back when you've got evidence. I only talk to evidence."
+  else if not met_dot
+    set met_dot
+    say "Dot" "Frogs. In the BOILER. In TIES. ...I've been on the air for eleven years, and I was JOKING."
+    say "Dot" "Sit down. You know the Illuminati? Triangles, eyeballs, robes?"
+    say "Clerk" "They're real?"
+    say "Dot" "They're a DECOY. So are the lizard people. That's just actors! It's all to stop you looking in the POND. The real ones are THE ILLUMINATOUS. And they're run by the FROG PEOPLE."
+    say "Clerk" "That's not a very good name."
+    say "Dot" "That's how you know a committee's behind it."
+    say "Dot" "Missing socks? Them. Printer ink? Them. The one shopping cart with the bad wheel? THEM. And the whole thing runs on a hundred dollars a week."
+    say "Clerk" "That's not much."
+    say "Dot" "Nobody's had a raise since 1974! Now, put this on."
+    give foilhat
+    say "Dot" "We've got to WAKE UP THE WORLD. I can do it from here, but I need four parts for the transmitter. Follow the money. Start with that bingo hall. It's straight down, at the other end of Main Street."
+    quest account done
+    quest parts
+    quest bingo
+    give casserole
+  else if parts == 4 and not broadcast_failed
+    run broadcast
+  else if broadcast_failed and not pen_back
+    say "Dot" "Under the BANK, listener! Where did you get that pen? Put the chain BACK!"
+  else if pen_back
+    say "Dot" "What are you doing here? Go DOWN there! And if there's a snack table, take a photo."
+  else if not has hanger
+    say "Dot" "The bingo hall! Straight down Main Street. I need an antenna. Anything bent will do."
+  else if not has dish or not has reel
+    say "Dot" "The Outskirts are open. Down past the gas station, on the right. AREA 52's got a dish. And the MOON's got a tape. You won't need a rocket. It's on a hill."
+    if not has gaslamp
+      say "Dot" "Take a light. If you haven't got one, there's a gray fellow in the Area 51 gift shop who's lost."
+  else
+    say "Dot" "Last one's a pigeon brain. BIRD WORKS, top right corner of town. The fence is live, and it runs off those five big Gs."
+    if towers < 5
+      say "Dot" "They say it's 5G. Five GIANT Gs. Switch 'em off. Two are out of town: one on the mesa, one on an island in the lake."
+    if not has swan
+      say "Dot" "For the lake, ask Bigfoot. He's got a pool toy. Everybody knows that."
+    quest towers
+  if parts < 4 and met_dot and count casserole == 0
+    say "Dot" "And eat something."
+    give casserole
+
+scene broadcast
+  say "Dot" "That's all of it. A hanger, a dish, a tape and a BRAIN. Stand back."
+  sound jingle
+  wait 40
+  shake 20
+  narrate "It's 3 AM. Dot leans into the microphone. The needle swings all the way over."
+  say "Dot" "PEOPLE OF EARTH! THIS IS DOT! WAKE U-"
+  sound powerdown
+  music none
+  wait 50
+  narrate "Hold music. On every frequency. Very gentle hold music."
+  say "Dot" "We're JAMMED! Something's sitting right on top of us! It's coming from... that can't be right. It's coming from under the THIRD NATIONAL BANK."
+  say "Clerk" "I work there."
+  say "Dot" "Is there anything ODD about it?"
+  narrate "You think about the frogs, the lily pads, Mr. Hopkins, the hum in the cabinet marked FROG, and the pen with nine feet of chain that went CLUNK."
+  say "Clerk" "The coffee's bad."
+  set broadcast_failed
+  quest parts done
+  say "Dot" "Nine feet of chain? Put it BACK, listener! Take this. You'll need your strength."
+  give casserole
+  music mildew
+
+room hats like=indoors
+  put 2 1 3 1 "B"
+  put 11 1 3 1 "B"
+  put 5 3 6 1 "n"
+  warp 7 11 wide -> mainst 3 4 down
+  npc 7 2 "Mr. Foil" sprites=elder palette=elder
+    run hat_talk
+  sign 7 3
+    run hat_talk
+  sale 4 6 heavyhat 60 once id=hatsale
+  sale 7 6 casserole 15
+  sale 10 6 flystick 5
+  sign 13 6 "SHINY SIDE OUT. Shiny side IN is how they get you."
+  sign 2 6 sprite=foilhat palette=foil "A child's size. It says: MY FIRST DOUBT."
+
+scene hat_talk
+  if has widehat
+    say "Mr. Foil" "The Extra Wide! With the edge! I only ever made one. I gave it to a man with a folding chair."
+  else if has heavyhat
+    say "Mr. Foil" "Heavy Duty. A fine choice. You can hardly hear them now, can you? No? You never could? Then it's working."
+  else
+    say "Mr. Foil" "Welcome to Foil and Sons. I'm Foil. There aren't any sons. That's a cover story."
+
+room diner like=indoors
+  put 3 3 10 1 "n"
+  put 2 7 2 1 "c"
+  put 12 7 2 1 "c"
+  put 2 9 2 1 "c"
+  put 12 9 2 1 "c"
+  warp 7 11 wide -> mainst 12 4 down
+  npc 7 2 "Waitress" sprites=folk palette=folkRed
+    run diner_talk
+  sign 7 3
+    run diner_talk
+  npc 11 6 "Regular" sprites=folk palette=folkPurple
+    if not has dish
+      say "My brother-in-law works at Area 52. He says there's no Area 52, so I said, where do you go all day? And he CRIED."
+    else
+      say "They say the moon landing was faked. I say it was real, and the MOON'S faked. Think about it. Have you ever seen the back?"
+  sign 2 7 "Ketchup, mustard, and a third one nobody has ever tried."
+
+scene diner_talk
+  if quest larry and not has sandwich and not quest larry done
+    say "Waitress" "A sandwich for a LIZARD? For Larry? Bless him. It's on the house. We do a bug on rye."
+    give sandwich
+    stop
+  ask "What'll it be, hon?"
+    option "Casserole, 15" when coins >= 15 and not full casserole
+      take coin 15
+      give casserole
+    option "What's in the gravy?"
+      say "Waitress" "What's in the SKY, hon? Same answer."
+    option "Heard anything?"
+      if not has hanger
+        say "Waitress" "Those bingo ladies tip in flies. I don't say anything. They tip WELL."
+      else if not has brain
+        say "Waitress" "Bigfoot came in Tuesday. Lovely manners. Every photo I took came out blurry. I took one with my EYES, and it was blurry."
+      else
+        say "Waitress" "The phone's been ringing since six. It keeps asking for you. I said you don't come in here. It said, 'They will.'"
+    option "Nothing, thanks"
+      say "Waitress" "That's what they all say. Then: gravy."
+
+room market like=indoors
+  put 2 2 3 1 "n"
+  put 6 2 3 1 "n"
+  put 11 2 3 1 "n"
+  put 2 5 1 4 "B"
+  put 5 5 1 4 "B"
+  put 10 5 1 4 "B"
+  put 13 5 1 4 "B"
+  warp 7 11 wide -> mallside 7 4 down
+  enemy cart 8 5
+  sign 3 2
+    run self_checkout
+  sign 7 2
+    run self_checkout
+  sign 12 2 "This one says CASH ONLY. It has never seen cash. It's frightened."
+  sign 2 6 "Aisle 1: soup, string, and fourteen kinds of mayonnaise. You could hide anything behind mayonnaise. That's what it's FOR."
+  sign 13 6 "Aisle 9: PRINTER INK. One ounce, $400. A small frog in an apron is putting the price up as you watch."
+  sale 7 6 truth 20 6 when has truth
+  sale 7 6 flystick 5 when not has truth
+  sale 7 8 casserole 15
+
+scene self_checkout
+  if checkout_done
+    say "Checkout" "THANK YOU FOR SHOPPING. WE KNOW WHERE YOU PARKED. ...YOU DIDN'T PARK. WE KNOW THAT, TOO."
+    stop
+  say "Checkout" "UNEXPECTED ITEM IN BAGGING AREA."
+  say "Clerk" "There isn't anything in the bagging area."
+  say "Checkout" "THAT IS WHAT IS UNEXPECTED."
+  ask "The light is flashing."
+    option "Wait for assistance"
+      wait 90
+      say "Checkout" "NOBODY IS COMING. NOBODY HAS EVER COME. YOU ARE THE FIRST TO WAIT. PLEASE TAKE THIS."
+      give compday
+      set checkout_done
+    option "Lean on the scale"
+      say "Checkout" "PLEASE REMOVE YOURSELF FROM THE BAGGING AREA."
+    option "Back away slowly"
+      say "Checkout" "PLEASE RATE YOUR RETREAT."
+
+room gasshop like=indoors
+  put 4 3 8 1 "n"
+  put 1 1 3 1 "B"
+  put 12 1 3 1 "B"
+  warp 7 11 wide -> gas 3 4 down
+  npc 7 2 "Attendant" sprites=attendant palette=kingly
+    run king_talk
+  sign 7 3
+    run king_talk
+  sign 11 6 sprite=letter palette=note
+    narrate "A sign, in very tired handwriting: YES, I KNOW WHO I LOOK LIKE. NO, I'M NOT HIM. PROUDLY NOT HIM SINCE 1977. UH-HUH."
+    set saw_kingsign
+    clue towerlist
+  sale 3 7 flystick 5
+  sale 6 7 casserole 15
+  sign 13 7 sprite=ringer palette=phonep "A payphone. It rings as you walk by. Then the next one along rings. There isn't a next one along."
+
+scene king_talk
+  if tower_gas
+    say "Attendant" "You shut that G off? Thank you. Thank you very much."
+    narrate "He hears himself say it. He closes his eyes."
+    stop
+  if not met_king
+    set met_king
+    say "Attendant" "Don't."
+    say "Clerk" "I wasn't going to say anyth-"
+    say "Attendant" "The hair's natural. The jumpsuit's for the oil. I just LIKE peanut butter."
+  say "Attendant" "The G? They pay me to mind it. The number's the year I started not being him. It's on my sign."
+  clue towerlist
+
+room socellar
+  art
+    XXXiXXXXXXXXiXXX
+    XJJ----------JJX
+    XJ------------JX
+    X--------------X
+    X--------------X
+    X--JJ------JJ--X
+    X--JJ------JJ--X
+    X--------------X
+    X--------------X
+    XJ-------------X
+    XJJJ---------LLX
+    XXXXXXXXXXXXXXXX
+  stairs 12 9 -> cul 13 9 left
+  enemy sock 4 3
+  enemy sock 10 3
+  enemy sock 7 8
+  enemy sock 3 8
+  chest 7 5 compday appears=clear id=sockheart
+    narrate "It was inside a sock. The left one."
+  sign 7 1 "REGIONAL SOCK DEPOT 7. LEFTS ONLY. Rights are handled by a different department. We don't talk to them."
+  on clear
+    narrate "You find one of yours. You'd given up on it. You have a moment."

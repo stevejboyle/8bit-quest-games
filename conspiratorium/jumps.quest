@@ -1,0 +1,139 @@
+// Places to jump to while testing. In developer mode, pick "Jump to..." on the title, or press Down on the pause screen.
+// They run in story order, so each one only lists what the clerk gained since the one before.
+// The engine doesn't run the game's `begin` lines for a jump, so the first one does what they do.
+// Each has what the story makes certain by then, and nothing optional: no spare hearts, better hats, Swamp Gas Lamp or side quests.
+// Only the last has more: all four proofs of the bus, so that every way to answer the phone can be tried.
+// Chests and doors along the way are shut again. A jump that lands behind a locked door brings a Paper Clip to get out with.
+jump "Dot's garage" garage 7 8 up
+  give vessel 2 quietly
+  set records_open
+  set saw_ledger
+  set saw_lunch
+  set took_pen
+  give pen quietly
+  give clipboard quietly
+  give flyer quietly
+  clue account quietly
+  quest account quietly
+
+jump "The bingo hall" lobbyb 7 9 up
+  set met_dot
+  give foilhat quietly
+  give casserole quietly
+  quest account done quietly
+  quest parts quietly
+  quest bingo quietly
+
+jump "Mrs. Tadwell" hallb 7 3 up
+  give redstring quietly
+  give smallclip quietly
+  set seen_bingodoor
+  set num_b
+  set num_i
+  set num_n
+  set num_g
+  set num_o
+  clue bingonums quietly
+
+jump "The Outskirts" eastgate 7 6 right
+  set bingo_open
+  set tadwell_met
+  set tadwell_down
+  set after_bingo
+  give hanger quietly
+  give redpen quietly
+  set parts = 1
+  clue croakone quietly
+  quest bingo done quietly
+
+jump "Area 52" a_gate 7 8 up
+  set area_found
+
+jump "The weather balloon" a_mess 7 9 down
+  give smallclip quietly
+  give saucer quietly
+  give hangarkey quietly
+  set saw_memo
+  set lab_open
+
+jump "The Moon" m_lot 7 8 up
+  set balloon_met
+  set balloon_down
+  give dish quietly
+  set parts = 2
+  clue croaktwo quietly
+
+jump "The Director" m_set 7 3 up
+  give truth 10 quietly
+  give megaphone quietly
+  set cue_right
+
+jump "Five giant Gs" mainst 7 8 up
+  set director_met
+  set director_down
+  give reel quietly
+  set parts = 3
+  clue croakthree quietly
+  quest towers quietly
+
+jump "Bird Works" b_gate 7 9 up
+  set tower_hill
+  set tower_golf
+  set tower_gas
+  set tower_mesa
+  set tower_isle
+  set towers = 5
+  give swan quietly
+  clue towerlist quietly
+  quest towers done quietly
+  quest birds quietly
+  set fence_down
+
+jump "The Big Pigeon" b_line 7 3 up
+  give smallclip quietly
+  give airhorn quietly
+  give nestkey quietly
+  clue songclue quietly
+  set sung_ok
+  set power_dead
+  set seen_bigdoor
+
+jump "The broadcast" garage 7 8 up
+  set pigeon_met
+  set pigeon_down
+  give brain quietly
+  set parts = 4
+  clue croakfour quietly
+  quest birds done quietly
+  quest wake quietly
+
+jump "The Conspiratorium" banklobby 7 8 left
+  set broadcast_failed
+  quest parts done quietly
+
+jump "The meeting" c_lobby 13 6 right
+  set pen_back
+  set croak_met
+  set stamp_socks
+  set stamp_clocks
+  set stamp_terms
+  set read_terms
+  set stamps_done
+  clue clockclue quietly
+  clue formclue quietly
+  quest stamps done quietly
+
+jump "The Grand Croak" c_ante 11 5 left
+  set board_solved
+  give goldpen quietly
+
+jump "The phone" c_call 9 7 left
+  set throne_met
+  set unmasked
+  set told_horn
+  set croak_down
+  set bus_pass
+  set bus_bench
+  set bus_driver
+  set bus_space
+  clue busclue quietly

@@ -1,0 +1,104 @@
+// What there is to do, and what the clerk knows. Spoilers from top to bottom.
+
+quest account "The $100 account"
+  note "Mrs. Tadwell takes out $100 a week, and her balance never drops. Look her up in Records, left of your window. The door has a code." when not saw_ledger
+  note "It isn't adding up. You need something to write this down with. There's one working pen in the bank, by the front door." when saw_ledger and not has pen
+  note "Something is thumping in the boiler room, below the lobby." when has pen and not has flyer
+  note "Mrs. Tadwell left a bingo flyer behind. Talk to Dot. Her garage is in the north of town." when has flyer
+
+quest bingo "Golden Lilypad Bingo"
+  note "The money goes to the bingo hall, at the south end of town, straight down from Main Street."
+  note "The back room has a five-letter door: B, I, N, G, O. One number for each. Listen to the callers." when seen_bingodoor
+
+quest parts "Four parts for Dot"
+  note "Dot can reach the whole world with four parts. You have {has hanger + has dish + has reel + has brain}."
+  note "* A dish, from Area 52. It's under the sand, next door to the gift shop in the Outskirts." when not has dish
+  note "* A tape, from the Moon. It's on the mesa in the Outskirts, on Stage 4." when not has reel
+  note "* A pigeon's brain, from Bird Works, in the north-east of town." when not has brain
+
+quest towers "5G"
+  note "Five giant letter Gs. Switch them all off to cut the power at Bird Works. Off so far: {towers}."
+  note "* The hill, north of the bank" when not tower_hill
+  note "* The mini golf, south side of town" when not tower_golf
+  note "* The gas station, east side of town" when not tower_gas
+  note "* The mesa, in the Outskirts" when not tower_mesa
+  note "* The island, across the lake" when not tower_isle
+
+quest birds "Birds aren't real"
+  note "The fence at Bird Works is down. It's in the north-east corner of Mildew Falls."
+  note "The Big Pigeon wants a Nest Egg. Cut the power, and look behind the fences." when seen_bigdoor and not has nestkey
+  note "You have the Nest Egg. Try the big door in the assembly hall." when has nestkey
+
+quest wake "Wake up the world"
+  note "Take the four parts to Dot's garage." when not broadcast_failed
+  note "The broadcast is being jammed from under your own bank. Put the pen back where you found it, by the front door." when broadcast_failed and not pen_back
+  note "The Conspiratorium is under the bank. Find the Grand Croak." when pen_back and not croak_down
+  note "The phone is ringing." when croak_down
+
+quest stamps "Form 1-A"
+  note "Nobody sees the Grand Croak without three stamps. You have {stamp_socks + stamp_clocks + stamp_terms}."
+  note "* Missing Socks, left of the stairs" when not stamp_socks
+  note "* Daylight Saving, right of the stairs" when not stamp_clocks
+  note "* Terms and Conditions, left of the lobby" when not stamp_terms
+
+quest sheldon "The edge of the world"
+  note "Sheldon says the world is flat. Measure the hill in town, the mesa and the island in the lake. Taken: {flat_hill + flat_mesa + flat_isle}."
+  note "You have all three readings. Take them back to Sheldon, at the far south-east of the Outskirts." when flat_hill and flat_mesa and flat_isle
+
+quest larry "Larry's sandwich"
+  note "Larry has been a lizard person since 1974 and hasn't been fed. He'd like a sandwich. The diner is on the main street." when not has sandwich
+  note "You have the sandwich. Larry is in his trailer, outside Stage 4." when has sandwich
+
+item sandwich "Sandwich" sprite=fine palette=dish
+  found "You got a Sandwich! It's bug on rye. The bug is lettuce."
+
+clue account "The $100 account"
+  note "T. ADWELL, CHECKING\nOpened 1974.\n$100 out every Thursday.\nBalance never changes."
+  note "Paid to:\nGOLDEN LILYPAD BINGO" when has flyer
+
+clue bingonums "Bingo numbers"
+  note "The back room opens to B I N G O, one number for each."
+  note "B is 7." when num_b
+  note "I is 1." when num_i
+  note "N is FREE. Free means nothing." when num_n
+  note "G is 5." when num_g
+  note "O is 2." when num_o
+
+clue croakone "Croak: a signature"
+  note "Who's the Grand Croak?\nThe account was signed for with a T and an R. The rest is a coffee ring."
+  note "Handwriting looks just like yours.\nTHEORY: a forger!"
+clue croaktwo "Croak: a photo"
+  note "Staff photo, 1974. The Grand Croak has your face and your haircut.\nTHEORY: a very popular haircut!"
+  note "Written on the back, 3rd and 4th letters:\nA I"
+clue croakthree "Croak: a voice"
+  note "The tape is the Grand Croak saying 'please hold'. It's your voice.\nTHEORY: everybody hates their own voice on tape, so it can't be yours!"
+  note "On the box, 5th letter: N"
+clue croakfour "Croak: a name tag"
+  note "A worn old tag, from your bank. Only the last two letters are left:\nE E"
+  note "THEORY: somebody called LEE!"
+
+clue towerlist "5G towers"
+  note "Each one is a big letter G. There are five. Nobody at the phone company will say which G they meant."
+  note "The gas station's keypad: the attendant says the code is how many times a day people ask if he's him." when met_king
+  note "It's 1977. It's on his sign." when saw_kingsign
+
+clue formclue "Clause 52, part B"
+  note "The Frogs' own small print says a visitor may leave a meeting:\nDOWN, UP, UP, RIGHT." when read_terms
+
+clue clockclue "The frogs' clocks"
+  note "The memo: SPRING FORWARD, FALL BACK. Except on Thursdays, when the big clock is always set to the time of the withdrawal, one hour forward."
+  note "Mrs. Tadwell comes in at 10:15."
+
+clue songclue "The morning chorus"
+  note "Bird Works test song:\nCOO, CAW, TWEET, HONK."
+  note "The honk is a goose. They only made one. Everyone was sorry."
+
+clue bigfootclue "How to find Bigfoot"
+  note "He's private. From the crop circle, he goes:\nLEFT, UP, UP, LEFT." when saw_bigsign
+
+clue busclue "Getting around"
+  note "Your bus pass. Six years, stamped every day." when bus_pass
+  note "A bench plaque:\nRESERVED FOR THE TRAINEE." when bus_bench
+  note "The driver says you've never missed one." when bus_driver
+  note "Your parking space at the bank. There's a tree growing in it." when bus_space
+  note "It's almost as if you don't have a car." when bus_pass + bus_bench + bus_driver + bus_space == 4

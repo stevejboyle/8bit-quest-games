@@ -1,0 +1,269 @@
+// Bird Works. The way through: the dock's clip, the crumb room's clip, the morning chorus, the blackout, the duct, the Big Pigeon.
+map birds "Bird Works" music=birdworks dungeon goal=b_brain
+  row b_roost b_boss b_brain   b_charge
+  row b_paint b_line b_eggs    b_song
+  row b_dock  b_gate b_feather b_crumb
+  row b_duct  -      -         -
+  recolor slab=birdfloor brick=birdwall torch=steellamp
+
+room b_gate like=hall
+  put 2 2 3 2 "e"
+  put 11 2 3 2 "e"
+  put 2 8 2 2 "L"
+  put 12 8 2 2 "L"
+  warp 7 11 wide -> wires 7 4 down
+  lock 7 0 wide "ASSEMBLY. It takes a Paper Clip." id=linedoor
+  enemy pigeon 4 6
+  enemy pigeon 11 6
+  sign 5 4 "BIRD WORKS. 1,204 DAYS SINCE A PIGEON WAS ACCIDENTALLY RELEASED WITH THE WRONG HEAD."
+  sign 10 4 "LEFT: the loading dock. RIGHT: feathers. UP: assembly."
+  on enter once
+    checkpoint
+    narrate "BIRD WORKS. A conveyor belt goes 'coo' every four seconds."
+
+room b_dock like=hall doors=right
+  put 1 1 3 2 "L"
+  put 6 2 4 1 "L"
+  put 2 8 3 2 "L"
+  put 10 8 2 2 "L"
+  enemy beigeman 5 5
+  enemy goldpigeon 10 4
+  enemy goldpigeon 8 8
+  chest 7 5 smallclip appears=clear id=birdclip1
+  sign 7 2 "OUTGOING. 400 pigeons, city. 60 gulls, seaside, AGGRESSIVE setting. 1 owl, for effect."
+
+room b_feather like=hall doors=left,right
+  put 3 3 3 2 "E"
+  put 10 3 3 2 "E"
+  put 3 8 3 1 "E"
+  put 10 8 3 1 "E"
+  enemy pigeon 7 3
+  enemy pigeon 8 8
+  enemy intern 12 6
+  sign 7 1 sprite=letter palette=note
+    narrate "TEST SONG, played every morning at dawn: COO, CAW, TWEET, HONK."
+    clue songclue
+  sign 4 8 "FEATHERS. 90 percent plastic, 10 percent feather. The feather's from a pillow."
+
+room b_crumb like=hall doors=left
+  put 5 1 1 10 "v"
+  put 6 1 2 10 "v"
+  put 11 1 1 10 "v"
+  put 8 4 3 4 "v"
+  put 9 5 "-"
+  put 8 1 3 2 "v"
+  put 8 9 3 2 "v"
+  put 8 3 3 1 "v"
+  put 8 8 3 1 "v"
+  treasure 9 5 smallclip id=birdclip2
+  sign 3 3 "THE CRUMB ROOM. Quality control. If a bird doesn't come for a crumb, it goes back in the box."
+  sign 3 8 "Something's glinting out there. It's too far to walk, even on string."
+  enemy goldpigeon 3 5
+
+room b_line like=hall
+  put 2 3 5 1 "e"
+  put 9 3 5 1 "e"
+  put 2 8 5 1 "e"
+  put 9 8 5 1 "e"
+  lock 7 11 wide id=linedoor2
+  put 15 6 "X"
+  lock 15 5 "EGGS. It takes a Paper Clip." id=eggdoor
+  lock 7 0 wide needs=nestkey "THE BIG PIGEON. The lock is egg-shaped." id=bigdoor
+  enemy pigeon 4 5
+  enemy pigeon 11 5
+  enemy frogguard 8 7
+  sign 6 1 "ASSEMBLY. LEFT: paint. RIGHT: eggs. UP: The Big Pigeon. Do not feed The Big Pigeon. It isn't that kind of pigeon."
+  on enter once
+    checkpoint
+    set seen_bigdoor
+
+room b_paint like=hall doors=right,up
+  put 3 3 1 2 "p"
+  put 6 3 1 2 "p"
+  put 9 3 1 2 "p"
+  put 12 3 1 2 "p"
+  put 3 8 1 2 "p"
+  put 12 8 1 2 "p"
+  enemy pigeon 5 6
+  enemy goldpigeon 10 7
+  enemy blob 7 8
+  sign 3 4 "PIGEON GRAY."
+  sign 6 4 "PIGEON GRAY, but fancier."
+  sign 9 4 "FLAMINGO. Discontinued. People started asking questions."
+  sign 12 4 "ROBIN RED. December only."
+
+scene chorus_wrong
+  if chorus
+    sound deny
+    set chorus = 0
+    narrate "The perches go quiet. That wasn't the tune. It starts again from the beginning."
+
+room b_roost like=hall doors=down
+  put 3 3 "M"
+  put 12 3 "M"
+  put 3 8 "M"
+  put 12 8 "M"
+  sign 3 2 "HONK"
+  sign 12 2 "COO"
+  sign 3 9 "TWEET"
+  sign 12 9 "CAW"
+  sign 7 4 "THE MORNING CHORUS. Stand on the perches in the order of the test song. Don't improvise. Nobody likes jazz pigeons."
+  chest 7 6 smallclip appears=sung id=birdclip3
+  on enter
+    set chorus = 0
+  on step 12 3 when not sung_ok
+    sound coo
+    if chorus == 0
+      set chorus = 1
+    else if chorus > 1
+      run chorus_wrong
+      set chorus = 1
+  on step 12 8 when not sung_ok
+    sound caw
+    if chorus == 1
+      set chorus = 2
+    else if chorus != 2
+      run chorus_wrong
+  on step 3 8 when not sung_ok
+    sound tweet
+    if chorus == 2
+      set chorus = 3
+    else if chorus != 3
+      run chorus_wrong
+  on step 3 3 when not sung_ok
+    sound honk
+    if chorus == 3
+      set sung_ok
+      wait 20
+      sound secret
+      narrate "All four sing it back. It's nearly beautiful. A chest falls out of the goose."
+      signal sung
+    else
+      run chorus_wrong
+
+room b_eggs like=hall doors=left,right
+  put 0 6 "X"
+  put 15 6 "X"
+  put 3 2 2 3 "e"
+  put 7 2 2 3 "e"
+  put 11 2 2 3 "e"
+  put 3 8 2 2 "e"
+  put 7 8 2 2 "e"
+  put 11 8 2 2 "e"
+  lock 0 5 id=eggdoor2
+  lock 15 5 "SOUND TESTING. It takes a Paper Clip." id=songdoor
+  enemy goldpigeon 5 6
+  enemy frogguard 9 5
+  sign 7 4 "EGGS. They're where we keep the batteries."
+  sign 3 8 "So the chicken came first? No. The PAPERWORK came first."
+
+scene power_back
+  sound jingle
+  shake 20
+  change "z" "Z" in b_song
+  narrate "The lights come back on, and so do the fences. The breaker's upstairs from the sound room, if you'd like another go."
+
+room b_song like=hall doors=left,up
+  put 0 6 "X"
+  lock 0 5 id=songdoor2
+  put 7 0 "-"
+  put 8 0 "X"
+  crack 7 0
+  put 1 8 14 1 "Z"
+  put 10 9 1 2 "Z"
+  put 5 9 1 2 "Z"
+  stairs 13 10 -> b_duct 12 8 up
+  chest 2 10 compday id=birdheart
+  enemy pigeon 4 3
+  enemy frogguard 11 4
+  enemy goldpigeon 8 6
+  sign 9 1 "SOUND TESTING. The wall's cracked. The goose did it."
+  sign 4 6 "LIVE FENCE. The stairs behind it are private. The breaker's upstairs, but it only stays off for a minute, so THERE'S REALLY NO POINT."
+  on enter when power_dead
+    change "Z" "z"
+  on enter once
+    checkpoint
+
+room b_charge like=hall doors=down
+  put 7 11 "-"
+  put 8 11 "X"
+  crack 7 11
+  put 2 1 12 1 "w"
+  put 2 4 2 1 "w"
+  put 12 4 2 1 "w"
+  enemy pigeon 4 7
+  enemy pigeon 11 7
+  enemy goldpigeon 8 8
+  sign 7 4 sprite=valve palette=horn id=breaker
+    if power_dead
+      narrate "The breaker's off for good. The pigeons are having a lie-in."
+    else if countdown left
+      narrate "It's off! GO!"
+    else
+      ask "THE BREAKER. It trips back on after 40 seconds."
+        option "Pull it"
+          sound powerdown
+          change "Z" "z" in b_song
+          narrate "Everything goes dark, and every bird in the building says 'coo?' DOWN, and through the fence, to the stairs in the corner!"
+          countdown 40 "POWER" then power_back
+        option "Not yet"
+          narrate "You crack your knuckles. It isn't time."
+  sign 3 1 "CHARGING. This is why they sit on the wires. You KNEW it. You've always known it."
+
+room b_duct dark like=hall doors=none
+  put 5 1 1 8 "X"
+  put 9 3 1 8 "X"
+  enemy mothman 7 5
+  enemy intern 3 4
+  enemy intern 11 5
+  stairs 12 9 -> b_song 12 10 left
+  chest 2 3 airhorn id=hornchest
+    give nestkey
+    narrate "It was sitting on it. The Nest Egg opens the big door in the assembly hall."
+    if not power_dead
+      set power_dead
+      narrate "You also pull out every plug you can see. The fences won't be coming back."
+  sign 7 9 "THE DUCT. Property of the goose. He was a good goose."
+  on enter once
+    countdown stop
+    sound secret
+    narrate "You dive down the stairs. Behind you, the lights come back on."
+    if not power_dead
+      change "z" "Z" in b_song
+
+room b_boss like=hall doors=down,right
+  // A honk in the moment after the last blow doesn't count yet. This keeps it from being answered with "Nobody here needed that".
+  on flute
+    wait 1
+  put 1 1 3 1 "e"
+  put 12 1 3 1 "e"
+  shutter 7 11 wide opens=clear
+  shutter 15 5 opens=clear
+  shutter 15 6 opens=clear
+  on enter when not pigeon_down
+    checkpoint
+    if not pigeon_met
+      set pigeon_met
+      narrate "It's a pigeon. It's a very, very big pigeon. A label on its foot says MODEL 1. DO NOT WAKE. DO NOT NOT WAKE."
+      say "Big Pigeon" "COO."
+    music croakfight
+    spawn bigpigeon 7 2
+  on clear
+    set pigeon_down
+    music birdworks
+    sound coo
+    narrate "The horn echoes off every wall. The Big Pigeon wakes, blinks, and looks at you with real gratitude. Then its head falls off."
+    heal all
+
+room b_brain like=hall doors=left
+  put 1 1 14 1 "O"
+  put 11 4 2 5 "e"
+  chest 7 4 brain id=brainchest
+    narrate "Next to it, in a small glass case, is a worn old name tag from the THIRD NATIONAL BANK. The gold has rubbed off. All that's left is two letters: E E."
+    say "Clerk" "LEE! The Grand Croak is somebody called LEE! They must have worked at my window, years ago!"
+    narrate "Your own name tag glints helpfully. You button your jacket over it."
+    clue croakfour
+    quest birds done
+    run count_parts
+  stairs 4 8 -> wires 7 4 down
+  sign 4 1 "SETTINGS. 'Coo', 'Stare', 'Walk Like Late For Meeting', 'Ruin Car'."

@@ -1,0 +1,381 @@
+// The Outskirts: everything they'd rather you didn't see, all on one bus route.
+map outskirts "The Outskirts" music=outskirts outdoors
+  row clearing deepwood crop   mesa
+  row eastgate farm     desert area51
+  row shore    lake     isle   edge
+
+room eastgate like=country doors=right,down
+  put 0 5 1 2 ":"
+  put 3 2 2 2 "T"
+  put 11 8 2 2 "T"
+  warp 0 5 -> eastroad 13 5 left
+  warp 0 6 -> eastroad 13 6 left
+  sign 4 4 "WELCOME TO THE OUTSKIRTS. Please keep your windows up and your mind closed."
+  sign 10 4 "RIGHT: the farm, the desert, Area 51. DOWN: the lake."
+  npc 12 3 "Jogger" sprites=folk palette=folkRed roam=1
+    say "Watch the planes. They're writing something up there. I read a bit. It said 'terms apply'."
+  enemy contrail 10 9
+  on enter once
+    checkpoint
+    run phone_call
+
+room farm like=country doors=left,right,down
+  put 1 1 5 3 "Y"
+  put 9 1 3 3 "R"
+  put 9 3 3 1 "H"
+  put 10 3 "D"
+  put 1 8 4 3 "Y"
+  put 10 8 5 3 "Y"
+  warp 10 3 -> silo 7 10 up
+  sign 12 4 "MERLE'S FARM. NO TRESPASSING, NO SALESMEN, NO LANDING."
+  npc 6 8 "Merle" sprites=folk palette=folkGreen
+    if not merle_told
+      say "Crop circles? That's ME. I can't mow straight. Never could. I've got scientists out there WEEPING, and I don't have the heart."
+      set merle_told
+    else
+      say "Some gray fella dropped a ticket in my barn. Said he came for the gift shop. I said, son, don't we all."
+  stairs 13 2 -> tunnel 3 8 up
+  sign 14 4 "OLD WELL. DEFINITELY A WELL. (Tunnels go somewhere. Wells go down. This one goes somewhere.)"
+  enemy contrail 12 7
+
+room desert like=sands doors=left,right,up
+  put 3 2 "t"
+  put 12 3 "t"
+  put 3 8 "t"
+  put 11 9 "t"
+  sign 7 8
+    if area_found
+      signal nothinghere
+      narrate "The sign says NOTHING HERE. The stairs beside it say otherwise."
+    else
+      narrate "The sign says NOTHING HERE."
+      narrate "You read it again. NOTHING. HERE. Well, now you HAVE to look."
+      set area_found
+      sound secret
+      signal nothinghere
+      narrate "Somebody has put a rug over some stairs. It's sand-colored. It's fooled everybody for sixty years."
+  stairs 9 8 -> a_gate 7 9 up appears=nothinghere
+  enemy beigeman 4 4
+  enemy beigeman 11 7
+  npc 5 9 "Man in Beige" sprites=beige palette=beige when not area_found
+    say "Hi. I'm a cactus."
+  on enter once
+    checkpoint
+    run phone_call
+
+room area51 like=sands doors=left,up,down
+  put 9 1 5 2 "R"
+  put 9 3 5 1 "H"
+  put 11 3 "D"
+  put 10 3 "W"
+  put 12 3 "W"
+  put 3 2 "t"
+  put 13 8 "t"
+  put 1 8 1 2 "K"
+  put 2 8 1 2 "V"
+  warp 11 3 -> giftshop 7 10 up
+  sign 13 4 "AREA 51. Gift shop, cafe, and restrooms. There was only ever a gift shop."
+  npc 4 8 "Tour Guide" sprites=folk palette=folkPurple
+    say "On your left, the desert. On your right, more desert. Please don't ask about 52. There's no 52. I've got KIDS."
+  enemy contrail 11 6
+
+room crop like=country doors=left,down
+  put 1 1 14 10 "y"
+  put 1 1 3 3 "Y"
+  put 12 1 3 3 "Y"
+  put 1 8 3 3 "Y"
+  put 12 8 3 3 "Y"
+  put 6 4 4 4 "Y"
+  put 7 5 2 2 "y"
+  put 9 5 "y"
+  sign 10 9 "The circle, seen from the hill in town, says SEND PIE."
+  sign 3 5
+    narrate "A wooden sign, scratched by a very large, very polite hand: PLEASE DON'T FOLLOW ME. I'M SHY."
+    narrate "Below it, somebody with a camera has written: HE GOES LEFT INTO THE WOODS, THEN UP, UP, AND LEFT."
+    set saw_bigsign
+    clue bigfootclue
+  enemy contrail 5 9
+  enemy contrail 11 3
+  chest 8 5 coin 30 id=croppie
+    narrate "Somebody actually sent pie money."
+
+room deepwood like=country maze=left,up,up,left exit=right
+  put 3 2 2 2 "T"
+  put 11 2 2 2 "T"
+  put 3 8 2 2 "T"
+  put 11 8 2 2 "T"
+  sign 9 4 "BIGFOOT COUNTRY. If you see him, no you didn't."
+  enemy mothman 5 5
+  on loop 3
+    narrate "This tree again. It's starting to recognize you."
+
+room clearing like=country doors=right
+  put 4 1 4 2 "^"
+  put 5 2 "C"
+  put 10 2 2 1 "*"
+  put 3 8 3 1 "*"
+  put 11 8 2 2 "~"
+  warp 5 2 -> bigden 7 10 up
+  sign 7 4 "A mailbox. It says B. FOOT. All the letters inside are addressed to THE OCCUPANT, BLURRY."
+  on enter once
+    sound secret
+    narrate "A quiet clearing. There's a welcome mat. It's enormous."
+
+room shore like=country doors=up
+  put 9 1 6 10 "~"
+  put 8 6 "d"
+  put 8 5 "~"
+  put 8 7 "~"
+  put 15 1 1 10 "~"
+  sign 7 4 "THE JETTY. You'd need a boat, or a good attitude and a pool toy."
+  npc 3 8 "Fisherman" sprites=elder palette=elder
+    if not has swan
+      say "Bite? No. But something keeps handing the fish BACK."
+    else
+      say "Is that a SWAN? He looks nervous. Stand on the end of the jetty and walk at the water. He'll do the rest."
+
+room lake
+  art
+    TTTTTTT::TTTTTTT
+    ~~~~~..::..~~~~~
+    ~~~~~......~~~~~
+    ~~~~~~~..~~~~~~~
+    ~~~~~~~~~~~~~~~~
+    ~~~~~~~~~~~~~~~~
+    ~~~~~~~~~~~~~~~~
+    ~~~~~~~~~~~~~~~~
+    ~~~~~~~~~~~~~~~~
+    ~~~~~~~~~~~~~~~~
+    ~~~~~~~~~~~~~~~~
+    TTTTTTTTTTTTTTTT
+  npc 9 2 "Messie" sprites=messie palette=saucer
+    if tower_isle
+      say "You did it! I can hear myself splash!"
+    else
+      say "Hello! I'm the monster. I'm on my break. There's a big G on the island, and it hums all NIGHT. Nobody can get over there without a swan."
+
+room isle
+  art
+    ^^^^^^^^^^^^^^^^
+    ~~~~~~~~~~~~~~~^
+    ~~~....12.....~^
+    ~~.....34......^
+    ~~.....56......^
+    ~d.............^
+    ~d.............^
+    ~~.............^
+    ~~..T.....T....^
+    ~~~...........~^
+    ~~~~~~~~~~~~~~~^
+    ^^^^^^^^^^^^^^^^
+  put 1 5 "~"
+  sign 9 4 sprite=valve palette=screen id=islepanel
+    if tower_isle
+      narrate "Tower 5. Off. Messie waves a flipper. She can sleep now."
+    else
+      narrate "TOWER 5. A big red switch, and a sign: DO NOT. It doesn't say what."
+      narrate "You do."
+      sound powerdown
+      set tower_isle
+      run count_towers
+  sign 12 8 sprite=bpad palette=saucer id=levelisle
+    if not quest sheldon
+      narrate "A flat stone. It's very flat. Somebody ought to measure it."
+    else if flat_isle
+      narrate "Still flat."
+    else
+      narrate "You hold up Sheldon's spirit level. FLAT. Even the lake looks a bit embarrassed."
+      set flat_isle
+      sound secret
+  npc 5 7 "Messie" sprites=messie palette=saucer
+    say "I'm the monster! Hello! I do two shows a day. The rest is mostly admin."
+  enemy goldpigeon 11 3
+  on enter once
+    checkpoint
+    run phone_call
+
+room mesa like=sands doors=down
+  put 1 1 6 2 "R"
+  put 1 3 6 1 "H"
+  put 3 3 "D"
+  put 5 3 "W"
+  put 10 1 1 5 "v"
+  put 10 5 5 1 "v"
+  put 12 1 "1"
+  put 13 1 "2"
+  put 12 2 "3"
+  put 13 2 "4"
+  put 12 3 "5"
+  put 13 3 "6"
+  put 2 8 4 2 "S"
+  put 5 8 "K"
+  put 6 8 "V"
+  put 2 8 3 2 "H"
+  put 3 9 "D"
+  put 5 9 2 1 "s"
+  warp 3 3 -> m_lot 7 10 up
+  warp 3 9 -> trailer 7 10 up
+  sign 4 4 "STAGE 4: THE MOON. Quiet please. Filming since 1972."
+  sign 7 9 "The trailer says L. LIZARD, PERSON."
+  sign 11 3 sprite=valve palette=screen id=mesapanel
+    if tower_mesa
+      narrate "Tower 4. Off. The desert is very quiet without it."
+    else
+      narrate "TOWER 4. The switch says ON and MORE ON. You unplug it."
+      sound powerdown
+      set tower_mesa
+      run count_towers
+  sign 14 3 sprite=bpad palette=saucer id=levelmesa
+    if not quest sheldon
+      narrate "A flat bit of rock. You feel somebody ought to be told."
+    else if flat_mesa
+      narrate "You've done this one. FLAT."
+    else
+      narrate "You hold up Sheldon's spirit level. FLAT. It's in the name, really. It's a mesa."
+      set flat_mesa
+      sound secret
+  enemy goldpigeon 12 8
+  enemy contrail 9 9
+  on enter once
+    checkpoint
+    run phone_call
+
+room edge
+  art
+    ^^^^^^^ss^^^^^^^
+    ^ssssssssss%%%%%
+    ^ssssssssss%%%%%
+    ^ssssssssss%%%%%
+    ^ssssssssss%%%%%
+    ^ssssssssss%%%%%
+    ^ssssssssss%%%%%
+    ^ssssssssss%%%%%
+    ^ssssssssss%%%%%
+    ^ssssssssss%%%%%
+    ^ssssssssss%%%%%
+    ^^^^^^^^^^^^%%%%
+  put 3 3 "t"
+  npc 9 6 "Sheldon" sprites=sheldon palette=sheldon dir=right
+    run sheldon_talk
+  sign 11 4 "It's black. There's nothing there. Not space, not stars. It's as though somebody just stopped drawing."
+  sign 7 3 "THE EDGE OF THE WORLD. Please don't lean."
+  sign 3 9 "A pile of things people have dropped off the edge, and that came back in on the other side."
+
+scene sheldon_talk
+  if sheldon_done
+    say "Sheldon" "I've told everyone. The papers. The university. My sister. They all said, 'Obviously, Sheldon. Look at it.'"
+    say "Sheldon" "I was RIGHT. I thought it'd feel better than this."
+  else if flat_hill and flat_mesa and flat_isle
+    say "Sheldon" "Three readings? Three FLATS? I KNEW it! They laughed! They said it was round!"
+    say "Clerk" "Did they, though?"
+    say "Sheldon" "...Well. My sister did. Here. The hatter made it for me, but it catches the wind out here, and it's a long way down."
+    give widehat
+    set sheldon_done
+    quest sheldon done
+  else if quest sheldon
+    say "Sheldon" "Three readings. The hill in town, the mesa, and the island in the lake. High, higher, and wet. If they're all level, the world's FLAT."
+  else
+    say "Sheldon" "Careful! That's the EDGE. The world is flat, and it stops right behind me."
+    narrate "You look. It does. It stops in a perfectly straight line. There's just nothing there."
+    say "Clerk" "I... think you're right."
+    say "Sheldon" "Nobody ever says that. I had a whole SPEECH. Here, take my other spirit level. Three readings would settle it: the hill in town, the mesa up north, and the island in the lake."
+    quest sheldon
+
+// ======== indoors, out of town ========
+map outdoorsin "Somewhere Out There" music=outskirts
+  row giftshop bigden silo tunnel trailer
+
+room giftshop like=indoors
+  put 2 1 4 1 "B"
+  put 10 1 4 1 "B"
+  put 5 3 6 1 "n"
+  warp 7 11 wide -> area51 11 4 down
+  npc 7 2 "Gift Shop Clerk" sprites=folk palette=folkRed
+    say "Everything's authentic. Made right here on Earth, by people who've never seen one."
+  sign 7 3 "MUGS. MAGNETS. SNOW GLOBES WITH NO SNOW. They're just tiny domes of regular night."
+  npc 11 7 "Gleep" sprites=gleep palette=gleep
+    run gleep_talk
+  sale 3 6 casserole 15
+  sale 5 6 flystick 5
+  sale 3 8 truth 20 6 when has truth
+  sign 13 5 sprite=saucer palette=saucer "A T-shirt: MY PARENTS WERE ABDUCTED AND ALL I GOT WAS THIS T-SHIRT, AND A SENSE OF PERSPECTIVE."
+
+scene gleep_talk
+  if has gaslamp
+    say "Gleep" "I GOT THE MUG. THE BUS COMES IN 400 YEARS. THIS IS THE BEST VACATION."
+  else if has ticketstub
+    say "Gleep" "MY TICKET! YOU ARE A KIND AND SYMMETRICAL PERSON."
+    take ticketstub
+    say "Gleep" "TAKE MY READING LIGHT. YOUR NEWSPAPERS CALL IT 'SWAMP GAS'. IT IS A LAMP. I DO NOT KNOW WHY THEY SAY THIS."
+    give gaslamp
+  else
+    say "Gleep" "I CAME FOR THE GIFT SHOP. I HAVE LOST MY TICKET, AND MY TOUR GROUP, AND FOUR OF MY HOURS."
+    say "Gleep" "THE LAST PLACE I STOOD WAS A BARN. A MAN SAID HE COULD NOT MOW."
+
+room bigden like=indoors
+  put 2 1 5 1 "B"
+  put 11 1 3 1 "B"
+  put 2 7 2 2 "b"
+  put 11 7 2 1 "c"
+  warp 7 11 wide -> clearing 5 3 down
+  sign 3 1 "Photo albums. Every one is a landscape with a brown smudge at the side. The captions say ME."
+  sign 11 7 "A half-done jigsaw of himself. It's not helping."
+  npc 8 4 "Bigfoot" sprites=bigfoot palette=bigfoot
+    if has swan
+      say "Say hi to Gerald for me. He likes the shallow end."
+    else
+      say "Oh! Um. Hi. You found me. Nobody ever... would you like some tea? It's mostly pine."
+      say "Clerk" "You're very blurry."
+      say "I KNOW. It's not the cameras. It's ME. I've seen a doctor. He couldn't read his own notes."
+      say "You're off to the lake? Take Gerald. I can't use him any more. People kept taking PICTURES."
+      give swan
+
+room silo like=indoors
+  put 1 1 4 2 "L"
+  put 11 1 4 2 "L"
+  put 1 8 3 2 "L"
+  put 9 7 2 2 "Y"
+  warp 7 11 wide -> farm 10 4 down
+  chest 12 5 ticketstub id=gleepticket
+    narrate "There are four small, gray fingerprints on it."
+  sign 9 8 "Merle's plans for next year's circle. It's a rectangle. He's trying his best."
+  enemy intern 5 5
+  enemy pigeon 10 4
+
+room tunnel dark like=hall doors=none
+  put 5 3 1 6 "X"
+  put 10 3 1 6 "X"
+  put 6 5 4 1 "v"
+  enemy mothman 7 8
+  enemy mothman 12 3
+  stairs 3 9 -> farm 13 3 down
+  chest 7 3 compday id=tunnelheart
+  chest 12 8 truth 6 id=tunnelbombs when has truth
+  sign 3 3 "THE TUNNELS. They link everything to everything. This one links a well to a wall."
+  npc 12 9 "Mole Man" sprites=elder palette=folkPurple
+    say "They think we're a myth down here. Good. The rent's fixed as long as we're a myth."
+
+room trailer like=indoors
+  put 2 1 4 1 "B"
+  put 11 2 3 2 "b"
+  put 2 7 3 1 "c"
+  warp 7 11 wide -> mesa 3 10 down
+  npc 8 4 "Larry" sprites=larry palette=larry
+    run larry_talk
+  sign 3 1 "Forty-odd years of scripts. Every one says LARRY: HISSSS."
+  sign 2 7 "A pay slip from 1974. It says: SEE NEXT WEEK."
+
+scene larry_talk
+  if quest larry done
+    say "Larry" "Best sandwich of my career. If you ever meet the Grand Croak, watch the hands. Same tools as you. And he NAPS. Loud noises, that's the trick."
+  else if has sandwich
+    say "Larry" "Is that a BUG ON RYE? With LETTUCE? You beautiful warm-blooded person."
+    take sandwich
+    say "Larry" "Here. It's off the set. It's from when I played an executive. A lizard executive. They were all lizards."
+    give hardclip
+    quest larry done
+  else
+    say "Larry" "Hissss. I'm a lizard person. I control the... line?"
+    say "Clerk" "Your zip's showing."
+    say "Larry" "Oh, thank GOODNESS. I'm Larry. I'm an actor. They hired me in 1974 so folks'd look for lizards and not frogs. I've been in character for FIFTY YEARS, and nobody's brought me lunch."
+    quest larry
