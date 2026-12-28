@@ -192,7 +192,7 @@ room b_song like=hall doors=left,up
   enemy frogguard 11 4
   enemy goldpigeon 8 6
   sign 9 1 "SOUND TESTING. The wall's cracked. The goose did it."
-  sign 4 6 "LIVE FENCE. The stairs behind it are private. The breaker's upstairs, but it only stays off for a minute, so THERE'S REALLY NO POINT."
+  sign 4 6 "LIVE FENCE. The stairs behind it are private. The breaker's upstairs, but it only stays off for 40 seconds, so THERE'S REALLY NO POINT."
   on enter when power_dead
     change "Z" "z"
   on enter once
