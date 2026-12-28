@@ -6,6 +6,8 @@ Adventures in the style of the 8-bit consoles, made with [8bit-quest-engine](htt
 
 > **Spoilers.** The games are plain text, so every secret, answer and ending can be read in this repository. Play first.
 
+**Stuck?** Each game's folder has a walkthrough: [Dwell Time](dwell-time/WALKTHROUGH.md) and [The Conspiratorium](conspiratorium/WALKTHROUGH.md).
+
 | Game | What it is |
 |---|---|
 | [Dwell Time](https://stevejboyle.github.io/8bit-quest-games/dwell-time/) | Every screen in the hospital has gone red, and you're the only security engineer on duty. About 45 minutes |
@@ -73,7 +75,8 @@ Every pull request is tested. When a change reaches `main`, GitHub Actions rebui
 
 | Path | Holds |
 |---|---|
-| `dwell-time/` | Dwell Time's scripts. `main.quest` lists the rest |
+| `dwell-time/` | Dwell Time's scripts and walkthrough. `main.quest` lists the rest |
+| `conspiratorium/` | The Conspiratorium's scripts and walkthrough |
 | `games.json` | The games on the page |
 | `covers/` | Their pictures |
 | `site/` | The arcade's front page, and what a phone needs to keep it on its Home Screen |
