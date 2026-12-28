@@ -1,0 +1,229 @@
+// The Moon, also known as Stage 4. The way through: catering, the missing word, the painted wall, the props, the dark, the Director.
+map moon "The Moon (Stage 4)" music=moonwaltz dungeon goal=m_edit
+  row m_props  m_director m_edit     m_dark
+  row m_crater m_set      m_scaffold m_cheese
+  row m_makeup m_lot      m_catering m_lights
+  recolor slab=steelplate brick=steelwall torch=steellamp
+
+layout lunar
+  QQQQQQQqqQQQQQQQ
+  QqqqqqqqqqqqqqqQ
+  QqqqqqqqqqqqqqqQ
+  QqqqqqqqqqqqqqqQ
+  QqqqqqqqqqqqqqqQ
+  qqqqqqqqqqqqqqqq
+  qqqqqqqqqqqqqqqq
+  QqqqqqqqqqqqqqqQ
+  QqqqqqqqqqqqqqqQ
+  QqqqqqqqqqqqqqqQ
+  QqqqqqqqqqqqqqqQ
+  QQQQQQQqqQQQQQQQ
+
+room m_lot like=hall
+  put 2 2 2 2 "u"
+  put 12 2 2 2 "u"
+  put 2 8 2 2 "L"
+  warp 7 11 wide -> mesa 3 4 down
+  sign 5 3 "STAGE 4. NOW FILMING: 'WHY WE NEVER WENT BACK', PART 51."
+  sign 10 3 "LEFT: makeup. RIGHT: catering. UP: the Moon."
+  npc 11 8 "Stagehand" sprites=folk palette=folkGreen
+    say "Oh, people went, all right. It was REAL. This is what they shot AFTER, so nobody'd want to go again. 'It's dusty.' 'The food's bad.' That's all us."
+  on enter once
+    checkpoint
+
+room m_makeup like=hall doors=right
+  put 2 1 12 1 "O"
+  put 3 3 2 1 "c"
+  put 7 3 2 1 "c"
+  put 11 3 2 1 "c"
+  npc 4 5 "Writer" sprites=folk palette=folkPurple
+    say "I gave them 'one small STEP'. The boss struck it out. 'Frogs don't STEP,' he says. So now it's 'one small' whatever it is frogs DO."
+    set met_writer
+  sign 7 3 "A script, covered in green ink. THAT'S ONE SMALL (STEP) FOR A FROG, ONE GIANT LEAP FOR FROGKIND. A note says: WE'VE USED 'LEAP'. SHORTER!"
+  sign 11 3 "A tray of false noses. One's labelled ASTRONAUT, SERIOUS."
+  chest 12 8 casserole id=mooncasserole
+  sign 3 8 sprite=mega palette=megap "A blow-dryer. It says MOON WIND on it, and under that, THERE'S NO WIND ON THE MOON, KEVIN."
+
+room m_catering like=hall doors=left,right
+  put 4 3 3 1 "n"
+  put 9 3 3 1 "n"
+  put 4 8 3 1 "n"
+  put 9 8 3 1 "n"
+  enemy intern 5 5
+  enemy intern 10 6
+  enemy frogguard 7 9
+  chest 7 5 smallclip appears=clear id=moonclip1
+  sign 5 3 "CATERING. Flies, fly dip, dip with flies, and a vegetarian option: slower flies."
+  sign 10 8 "Moon cheese. It's just cheese. It's been out since 1972."
+
+room m_lights like=hall doors=left
+  put 3 2 2 1 "u"
+  put 11 2 2 1 "u"
+  put 6 5 "P"
+  put 9 5 "P"
+  enemy stagelight 4 3
+  enemy stagelight 12 3
+  enemy stagelight 13 8
+  block 5 7
+  block 10 7
+  switch 8 4
+  chest 12 5 smallclip appears=switch id=moonclip2
+  sign 3 9 "LIGHTING. The dimmer's a floor plate. Stand a crate on it. Don't stand an intern on it. Not after last time."
+  on switch
+    sound powerdown
+    narrate "The big lights dim. Something in the corner stops being invisible against the glare."
+
+room m_set like=lunar
+  put 3 2 2 2 "u"
+  put 11 2 2 2 "u"
+  put 3 9 1 1 "P"
+  put 12 9 1 1 "P"
+  shutter 0 5 opens=cueright
+  shutter 0 6 opens=cueright
+  lock 15 5 "SCAFFOLDING. Crew only. A Paper Clip counts as crew." id=scaffdoor
+  put 15 6 "Q"
+  lock 7 0 wide needs=megaphone "THE DIRECTOR'S SET. Nobody gets in without the Megaphone." id=directordoor
+  sign 5 5 sprite=computer palette=screen id=prompter
+    if cue_right
+      signal cueright
+      narrate "THAT'S ONE SMALL HOP FOR A FROG. There isn't a dry eye in the pond."
+      stop
+    repeat 3
+      code "THAT'S ONE SMALL ____ FOR A FROG." length=8
+        answer "HOP"
+          set cue_right
+          sound secret
+          narrate "The crew applauds. A painted crater rolls aside on the left."
+          signal cueright
+          stop
+        answer "STEP"
+          sound deny
+          narrate "Somebody off stage shouts: FROGS DON'T STEP!"
+        answer "LEAP"
+          sound deny
+          narrate "Somebody off stage shouts: THAT'S THE NEXT LINE!"
+        wrong
+          sound deny
+          narrate "Somebody off stage shouts: LINE!"
+        leave
+          stop
+    narrate "The writers would know. They're down in makeup, crying."
+  enemy moonrock 9 8
+  sign 9 4 "THE MOON. MIND THE CABLES. Earth is on a stick, on the left. Somebody's hung it upside down."
+  on enter once
+    checkpoint
+
+room m_crater like=lunar doors=right,up
+  put 0 0 16 1 "Q"
+  put 1 4 14 1 "Q"
+  put 1 1 1 3 "Q"
+  put 7 0 2 1 "q"
+  put 15 5 1 2 "q"
+  put 11 4 "q"
+  falsewall 11 4 tile=Q
+  shutter 15 5 opens=cueright
+  shutter 15 6 opens=cueright
+  enemy moonrock 4 8
+  enemy moonrock 9 9
+  sign 3 6 "SPACE. It's painted plywood. In one place it's just painted. The brush strokes go funny under the eleventh star from the left."
+  on enter once
+    signal cueright
+
+room m_props like=hall doors=down
+  put 2 1 12 1 "L"
+  put 2 3 2 2 "L"
+  put 12 3 2 2 "L"
+  put 12 8 2 2 "J"
+  enemy moonrock 5 5
+  enemy intern 10 5
+  chest 7 4 truth 6 appears=clear id=truthchest
+    narrate "The prop master has written on the lid: HANDLE WITH CARE. OPENS EYES, WALLS, FAMILY ARGUMENTS."
+    raise truth 4
+  sign 5 1 "PROPS. One flag (starched). One footprint (rubber). Six sizes of moon."
+  sign 11 1 "A cracked bit of scaffolding is drawn on a plan here, with a note: DON'T LET ANYONE BOMB THE TOP OF THE CHEESE ROOM."
+
+room m_scaffold like=hall doors=left,right
+  put 0 6 "X"
+  put 3 1 1 4 "u"
+  put 3 7 1 4 "u"
+  put 7 3 1 6 "u"
+  put 11 1 1 4 "u"
+  put 11 7 1 4 "u"
+  put 7 1 1 2 "v"
+  put 7 9 1 2 "v"
+  put 15 6 "X"
+  lock 0 5 id=scaffdoor2
+  lock 15 5 "THE CHEESE. It takes a Paper Clip." id=cheesedoor
+  enemy stagelight 5 3
+  enemy intern 9 5
+  enemy pigeon 13 8
+  sign 1 4 "SCAFFOLDING. From here you can see the back of the Moon. It says THIS SIDE BACK."
+
+room m_cheese like=hall doors=left,up
+  put 0 6 "X"
+  lock 0 5 id=cheesedoor2
+  put 7 0 "-"
+  put 8 0 "X"
+  crack 7 0
+  put 3 3 2 2 "e"
+  put 11 3 2 2 "e"
+  put 3 8 2 1 "e"
+  enemy moonrock 6 5
+  enemy moonrock 10 8
+  sign 9 1 "THE CHEESE. So THAT part was true. The wall over here is cracked. It'd take something explosive, like the truth."
+  chest 12 8 coin 40 id=cheesecoins
+  sign 5 1 sprite=letter palette=note when not has truth
+    narrate "A note: IF YOU NEED TRUTH BOMBS, THEY'RE IN PROPS. PAST THE PAINTED WALL, LEFT OF THE MOON."
+
+room m_dark dark like=hall doors=down
+  put 7 11 "-"
+  put 8 11 "X"
+  crack 7 11
+  put 4 3 1 6 "r"
+  put 11 3 1 6 "r"
+  put 5 4 5 1 "r"
+  enemy mothman 3 3
+  enemy mothman 13 4
+  enemy stagelight 9 7
+  chest 7 2 megaphone id=megachest
+    narrate "It's still warm. The Director will be furious. The Director's always furious. It's a style."
+    narrate "The Director's set is straight up from the middle of the Moon."
+  sign 2 9 "THE DARK SIDE. It isn't dark all the time. It's just that nobody will pay for the bulb."
+
+room m_director like=lunar doors=down
+  put 2 1 2 1 "u"
+  put 12 1 2 1 "u"
+  shutter 7 11 wide opens=clear
+  stairs 13 5 -> m_edit 3 9 right appears=clear
+  on enter when not director_down
+    checkpoint
+    if not director_met
+      set director_met
+      say "The Director" "WHO is in my SHOT? Is that a CLERK? In a HAT? On my MOON?"
+      say "Clerk" "I need one of your tapes. I'm waking up the world."
+      say "The Director" "Darling, I'm paid to put it to SLEEP. Part 51 is four hours of a man describing gravel! Places! ACTION!"
+    music croakfight
+    spawn directorboss 7 2
+  on clear
+    set director_down
+    music moonwaltz
+    say "The Director" "And... CUT. That was... that was HONEST. That was RAW. Nobody's been honest on this set since the seventies."
+    say "The Director" "Take whatever you want from the editing room. I'm going to make a musical."
+    heal all
+
+room m_edit like=hall doors=none
+  put 1 1 14 1 "O"
+  put 4 4 2 1 "c"
+  put 10 4 2 1 "c"
+  put 12 8 2 2 "L"
+  stairs 2 9 -> m_director 12 5 left
+  stairs 12 6 -> mesa 3 4 down
+  chest 7 4 reel id=reelchest
+    narrate "You play the first ten seconds. It isn't the Moon. It's a voice, saying: 'Please hold. Your call is important to us.'"
+    narrate "It's the Grand Croak. It's also, quite clearly, your voice."
+    say "Clerk" "That CAN'T be my voice. Everybody hates how they sound on tape, and I think this one's rather good."
+    clue croakthree
+    run count_parts
+  sign 4 4 "CUT SCENES. 'Astronaut has a nice time.' 'Astronaut would recommend it to a friend.'"
+  on enter once
+    checkpoint

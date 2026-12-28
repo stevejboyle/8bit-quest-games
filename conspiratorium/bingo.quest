@@ -1,0 +1,240 @@
+// Golden Lilypad Bingo. The way through: the daubers' clip, the raffle block, the Red String, five numbers, Mrs. Tadwell.
+// The numbers: B is 7 on the floor, I is 1 in the coats, N is free on the stand, G is 5 in the payouts, O is 2 backstage.
+map bingo "Golden Lilypad Bingo" music=bingotune dungeon goal=cashier
+  row backstage bossbingo cashier knit
+  row kitchenb  hallb     numbers raffle
+  row coats     lobbyb    floorb  daubers
+  recolor slab=bingofloor brick=bingowall torch=bingolamp
+
+room lobbyb like=hall
+  put 3 3 3 1 "n"
+  put 10 3 3 1 "n"
+  put 2 8 2 1 "b"
+  put 12 8 2 1 "b"
+  warp 7 11 wide -> bingofront 7 6 up
+  lock 7 0 wide "MEMBERS' LOUNGE. It's locked. A Paper Clip might do it." id=loungedoor
+  npc 11 2 "Hostess" sprites=tadwell palette=folkGreen
+    run hostess
+  sign 11 3
+    run hostess
+  sign 4 3 "TODAY'S JACKPOT: $100. YESTERDAY'S JACKPOT: $100. WINNER: MRS. T. ADWELL, EVERY WEEK, WHAT ARE THE ODDS."
+  sign 5 8 "RIGHT: the main floor. LEFT: coats. UP: members only, dear."
+  on enter once
+    checkpoint
+    narrate "GOLDEN LILYPAD BINGO. It smells of peppermint, felt-tip and secrets."
+
+scene hostess
+  if not seen_bingodoor
+    say "Hostess" "New, dear? You get a card, a dauber and a chair. Don't sit in Doris's chair. We've had to repaint."
+  else
+    say "Hostess" "The back room? It takes one number for each letter. B, I, N, G, O. Listen to the callers, dear. And the middle's always FREE."
+
+room floorb like=hall doors=left,right
+  put 3 2 2 1 "I"
+  put 7 2 2 1 "I"
+  put 11 2 2 1 "I"
+  put 3 8 2 1 "I"
+  put 7 8 2 1 "I"
+  put 11 8 2 1 "I"
+  enemy bingoball 6 4
+  enemy bingoball 10 7
+  sign 8 10 sprite=mega palette=megap
+    say "Caller" "And it's B... SEVEN! Lucky seven! B-seven!"
+    say "Bingo Lady" "HOUSE!"
+    say "Caller" "That's the first number, Ethel."
+    set num_b
+    clue bingonums
+  sign 7 2 "Eleven cards, eleven daubers, and one very cold cup of tea. She's a professional."
+
+room daubers like=hall doors=left,up
+  put 3 3 2 2 "I"
+  put 11 3 2 2 "I"
+  put 11 8 2 1 "L"
+  enemy bingoball 5 7
+  enemy bingoball 9 4
+  enemy intern 8 8
+  shutter 0 5 opens=clear
+  shutter 0 6 opens=clear
+  shutter 7 0 wide opens=clear
+  chest 7 5 smallclip appears=clear id=loungeclip
+  sign 2 9 "NO CASH ON THE FLOOR. NO FROGS ON THE FLOOR BEFORE 6 PM."
+
+room raffle like=hall doors=down,up
+  put 3 2 1 4 "I"
+  put 12 2 1 4 "I"
+  put 5 4 "I"
+  put 10 4 "I"
+  block 9 8
+  block 6 6
+  switch 8 3
+  shutter 7 0 wide opens=switch
+  sign 4 9 "RAFFLE! FIRST PRIZE: a tin of mixed biscuits. SECOND PRIZE: a tin of mixed biscuits, opened."
+  sign 11 9 "KNITTING CIRCLE, UP. The door's on a pressure plate, because Mavis kept nodding off against it."
+  on switch
+    narrate "Somewhere a tin of biscuits falls over, and the door goes up."
+
+room knit like=hall doors=down
+  put 2 2 2 2 "J"
+  put 12 2 2 2 "J"
+  put 5 7 1 2 "b"
+  put 10 7 1 2 "b"
+  enemy yarnball 4 5
+  enemy yarnball 11 5
+  enemy yarnball 8 7
+  chest 7 3 redstring appears=clear id=stringchest
+    narrate "It's what every cork board is made of. Narrow gaps won't stop you now."
+  chest 13 9 coin 25 id=knitcoins
+  sign 3 9 "KNIT ONE, PURL ONE, OVERTHROW ONE."
+  on clear
+    say "Mavis" "Take the red one, dear. We've miles of it. We don't even know what it's connected to any more."
+
+room hallb like=hall
+  put 3 3 2 1 "I"
+  put 11 3 2 1 "I"
+  put 3 8 2 1 "I"
+  put 11 8 2 1 "I"
+  lock 7 11 wide id=loungedoor2
+  shutter 7 0 wide opens=bingoopen
+  enemy intern 5 5
+  enemy intern 10 6
+  sign 6 1 sprite=keypad palette=screen id=bingopad
+    if bingo_open
+      signal bingoopen
+      narrate "The door says HOUSE."
+      stop
+    if not seen_bingodoor
+      set seen_bingodoor
+      clue bingonums
+      narrate "A door with five letters on it: B, I, N, G, O. There's a blank under each. The callers must be reading them out."
+    repeat 3
+      code "B I N G O. One number for each letter." digits=5
+        answer "71052"
+          set bingo_open
+          sound jingle
+          narrate "BINGO."
+          signal bingoopen
+          stop
+        wrong
+          sound deny
+          say "Door" "That's not a line, dear."
+        leave
+          stop
+    if num_b and num_i and num_n and num_g and num_o
+      narrate "You've all five numbers in your evidence. Put them in the order of the letters. FREE means nothing."
+    else
+      narrate "You haven't heard all five yet. Try the floor, the coats, the stand, the payouts and backstage."
+  sign 11 5 "LEFT: the kitchen. RIGHT: numbers. UP: Mrs. Tadwell. Please have your excuse ready."
+  on enter once
+    checkpoint
+
+room numbers like=hall doors=left
+  put 7 1 4 1 "O"
+  put 8 1 "-"
+  put 2 8 2 2 "L"
+  put 12 8 2 2 "L"
+  sign 4 3 sprite=letter palette=note
+    narrate "The caller's stand. A card is pinned up: THE N IN THE MIDDLE IS FREE, LADIES. FREE MEANS NOTHING. NOTHING! WRITE A NOTHING!"
+    set num_n
+    clue bingonums
+  sign 8 1 sprite=computer palette=screen id=payoutpc
+    if num_g
+      terminal payouts
+      stop
+    narrate "Who won what. One of these winners isn't here for the biscuits."
+    terminal payouts
+      pick hers
+        sound secret
+        narrate "T. ADWELL, $100, every single Thursday. And it goes straight back out again: TO THE CONSPIRATORIUM, CARE OF THE POND."
+        narrate "Next to it is her lucky number: G-5."
+        set num_g
+        clue bingonums
+      wrong
+        narrate "No, she just really likes biscuits."
+  enemy bingoball 9 7
+  enemy intern 5 7
+
+terminal payouts "WINNERS THIS WEEK"
+  "MON  E. PLUM      BISCUITS"
+  "TUE  M. ROOK      BISCUITS"
+  "WED  E. PLUM      BISCUITS"
+  "THU  T. ADWELL        $100" id=hers
+  "FRI  V. SNIPE     BISCUITS"
+  "SAT  E. PLUM      BISCUITS"
+  "SUN  M. ROOK        A HAM"
+
+room coats like=hall doors=right
+  put 6 1 1 10 "v"
+  put 1 1 5 1 "S"
+  put 2 8 3 1 "S"
+  put 9 2 2 1 "S"
+  put 12 8 2 2 "S"
+  sign 3 4 sprite=mega palette=megap
+    say "Coat Check" "Ticket I-1! I-ONE! It's a beige coat! They're ALL beige coats!"
+    set num_i
+    clue bingonums
+  sign 9 5 "COATS. Please mind the gap. The gap has been here since the coat incident."
+  chest 1 3 coin 30 id=coatcoins
+  enemy cart 12 3
+
+room kitchenb like=hall doors=right,up
+  put 1 4 14 1 "v"
+  put 2 7 3 1 "n"
+  put 9 7 3 1 "n"
+  put 14 1 1 3 "L"
+  enemy yarnball 5 9
+  enemy intern 11 9
+  sign 3 7 "THE KITCHEN. Tea, biscuits, and a vat marked FLIES (SEMI-SKIMMED)."
+  sign 10 7 "Somebody has dropped the floor. It's narrow, though. You'd just need something to hold on to."
+
+room backstage like=hall doors=down
+  put 2 1 12 1 "r"
+  put 2 3 2 2 "L"
+  put 12 3 2 2 "L"
+  enemy intern 5 5
+  enemy internblue 10 5
+  sign 7 4 sprite=mega palette=megap
+    say "Rehearsal Caller" "O-TWO! Two little ducks! No, that's twenty-two. O-two! ONE little duck, twice!"
+    set num_o
+    clue bingonums
+  chest 12 8 floorplan id=bingomap
+  chest 3 8 casserole id=bingocasserole
+  sign 9 1 "The curtain. Behind it are more curtains."
+
+room bossbingo like=hall doors=down,right
+  put 2 2 1 1 "P"
+  put 13 2 1 1 "P"
+  shutter 7 11 wide opens=clear
+  shutter 15 5 opens=clear
+  shutter 15 6 opens=clear
+  on enter when not tadwell_down
+    checkpoint
+    if not tadwell_met
+      set tadwell_met
+      say "Mrs. Tadwell" "Oh, it's you, dear! From the BANK! I did wonder if you'd ever look up."
+      say "Clerk" "Where does the money go, Mrs. Tadwell?"
+      say "Mrs. Tadwell" "To the FROGS, dear. It's a hundred dollars a week. That covers socks, weather, the hold music and all the birds. It's a very tight budget."
+      say "Clerk" "I have to stop you."
+      say "Mrs. Tadwell" "I know you do. I've my orders, too. I'm to go easy on you. I won't, though. I've never gone easy on anybody."
+    music croakfight
+    spawn tadwellboss 6 2
+  on clear
+    set tadwell_down
+    music bingotune
+    say "Mrs. Tadwell" "Oof. Well, that's my hip. And my other hip."
+    say "Mrs. Tadwell" "The Grand Croak said you'd be good. There's a photo of you on that desk, dear. It's the only one that gets smiled at."
+    narrate "She offers you a peppermint and drives slowly into a wall, and then, after a while, around it."
+    heal all
+
+room cashier like=hall doors=left,down
+  put 7 11 2 1 "X"
+  put 3 2 10 1 "n"
+  put 12 8 2 2 "L"
+  chest 7 5 hanger id=hangerchest
+    clue croakone
+    quest bingo done
+    narrate "Behind it is the bingo hall's account card. The signature starts with a T and an R, and it looks EXACTLY like your handwriting."
+    say "Clerk" "A forger! A brilliant forger, who practises MY handwriting! But why me?"
+    narrate "You're on your way to working it out. You take the other road."
+    run count_parts
+  stairs 12 5 -> bingofront 7 6 up
+  sign 5 2 "CASHIER. This window sends out $100 a week. The other nine windows have been painted on."

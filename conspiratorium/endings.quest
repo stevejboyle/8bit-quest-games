@@ -1,0 +1,222 @@
+// Three ways to end a phone call.
+map endmap "The End" music=stars
+  row e_world - e_stars - e_call - e_car
+
+terminal closing "ACCOUNT CLOSED"
+  "Third National Bank"
+  "Clerk: TRAINEE"
+  ""
+  "Calls answered:   {answered}"
+  "Calls declined:   {declined}"
+  "Sheeple woken:    {woken}"
+  "Hats worn:        {has foilhat + has heavyhat + has widehat} of 3"
+  "Towers down:      {towers} of 5"
+  "Proof of bus:     {bus_pass + bus_bench + bus_driver + bus_space} of 4"
+  "Wrong theories:   4 of 4"
+  ""
+  "Raises since 1974:  0"
+  ""
+  "Endings seen:     {seen_wake + seen_call + seen_car} of 3"
+
+scene curtain
+  terminal closing
+  if seen_wake + seen_call + seen_car < 3
+    if not (bus_pass and bus_bench and bus_driver and bus_space)
+      narrate "There's another way to answer that phone, for somebody who can PROVE how they get to work."
+  ask "What now?"
+    option "The end"
+      set the_end
+    option "Try another answer"
+      clear the_end
+      warp c_call 7 7 up
+
+room e_world
+  art
+    TTTTTTTTTTTTTTTT
+    TRRRRR....RRRRRT
+    TRRRRR....RRRRRT
+    THWDWH.12.HWDWHT
+    kkkkkkk34kkkkkkk
+    aaaaaaa56aaaaaaa
+    AAAAAAAAAAAAAAAA
+    kkkkkkkkkkkkkkkk
+    ................
+    ................
+    ................
+    TTTTTTTTTTTTTTTT
+  put 0 4 1 7 "T"
+  put 15 4 1 7 "T"
+  put 7 3 2 1 "."
+  put 7 4 2 1 "k"
+  put 7 5 2 1 "a"
+  npc 4 7 "Neighbor" sprites=folk palette=folkGreen "WHO is SHOUTING?"
+  npc 11 7 "Mail Carrier" sprites=folk palette=folkRed "It's THREE in the MORNING!"
+  npc 3 9 "Merle" sprites=folk palette=folkPurple "I was having a lovely dream about a rectangle."
+  npc 12 9 "Sheldon" sprites=sheldon palette=sheldon "I'm up. I've been up since 1998."
+  npc 9 10 "Dot" sprites=dot palette=dot "Listeners: EVERYBODY."
+  enemy sheeple 6 10
+  on enter
+    set seen_wake
+    music none
+    say "Clerk" "WAKE UP!"
+    sound honk
+    shake 60
+    wait 30
+    narrate "It goes out on every radio, every phone, every toaster and every pigeon. All over the Earth, everybody wakes up. All at once."
+    narrate "It's 3 AM."
+    music mildew
+    say "Neighbor" "WHO IS SHOUTING? Do you know what TIME it is?"
+    say "Dot" "PEOPLE OF EARTH! The socks! The clocks! The PIGEONS! It was FROGS!"
+    say "Mail Carrier" "Fine! FROGS! Can it not be frogs at NINE?"
+    wait 40
+    narrate "Nobody can get back to sleep. So they stand about in their slippers, being furious, for a while."
+    narrate "And then, since they're up, and the five big Gs are off, and it's very dark... somebody looks at the sky."
+    music stars
+    wait 60
+    say "Merle" "Huh. There's a lot of it, isn't there?"
+    say "Neighbor" "Has anybody been?"
+    say "Mail Carrier" "Somebody went to the Moon. They said it was dusty."
+    say "Neighbor" "...How dusty?"
+    wait 60
+    narrate "FORTY YEARS LATER."
+    warp e_stars 7 7 down
+
+room e_stars
+  art
+    QQQQQQQQQQQQQQQQ
+    QQQQQQQQQQQQQQQQ
+    QQQQQQQQQQQQQQQQ
+    QqqqqqqqqqqqqqqQ
+    QqqqqqqqqqqqqqqQ
+    QqqqqqqqqqqqqqqQ
+    QqqqqqqqqqqqqqqQ
+    QqqqqqqqqqqqqqqQ
+    QqqqqqqqqqqqqqqQ
+    QqqqqqqqqqqqqqqQ
+    QqqqqqqqqqqqqqqQ
+    QQQQQQQQQQQQQQQQ
+  put 11 4 2 1 "n"
+  npc 11 5 "Tourist" sprites=gleep palette=gleep "THERE IS ALSO A GIFT SHOP."
+  npc 4 5 "Frog Astronaut" sprites=frogman palette=frogBlue "Ribbit. Over."
+  sign 9 5 sprite=busstop palette=bus "THE MOON. Buses every 40 minutes."
+  on enter
+    narrate "Everybody left. In a good way. They're on the Moon, and past it, and past THAT. The farthest one's still going."
+    narrate "You retired here. It IS dusty. The view's something, though. You came by bus."
+    say "Frog Astronaut" "One small HOP. Never gets old."
+    wait 60
+    music none
+    sound ring
+    wait 90
+    narrate "Your phone is ringing. UNKNOWN NUMBER."
+    say "W.A.R.R.E.N." "HELLO. I SEEM TO HAVE LOST EVERYBODY. ARE YOU BUSY? I HAVE A SMALL JOB, IN 1974."
+    wait 40
+    say "Clerk" "..."
+    say "Clerk" "Will I need a robe?"
+    run curtain
+    if the_end
+      finish "Everybody woke up." "Your call is important to us."
+
+scene survey_time
+  say "W.A.R.R.E.N." "BEFORE I GO. WOULD YOU LIKE TO TAKE A SHORT SURVEY?"
+  ask "How was your apocalypse today?"
+    option "Excellent"
+      say "W.A.R.R.E.N." "I WILL PUT YOU DOWN FOR 'EXCELLENT'. I WILL PUT IT ON THE REFRIGERATOR."
+    option "It needed more frogs"
+      say "W.A.R.R.E.N." "EVERYBODY SAYS THAT."
+    option "No, thank you"
+      say "W.A.R.R.E.N." "THAT IS ALSO AN ANSWER. IT IS THE ONLY ONE I HAVE EVER HAD."
+
+room e_call
+  art
+    TTTTTTTTTTTTTTTT
+    T....~~~~~~~...T
+    T..~~~~~~~~~~..T
+    T.~~~j~~~~j~~~.T
+    T.~~~~~~j~~~~~.T
+    T..~~~~~~~~~~..T
+    T..............T
+    T..............T
+    T..............T
+    T..............T
+    T..............T
+    TTTTTTTTTTTTTTTT
+  npc 4 7 "Frog Mom" sprites=frogman palette=frogRed "Home by five. Imagine."
+  npc 11 7 "Older You" sprites=oldclerk palette=oldclerk "I might get a dog."
+  npc 3 9 "Mrs. Tadwell" sprites=tadwell palette=tadwell "I'll still be in on Thursday, dear. I like the walk."
+  npc 12 9 "Receptionist" sprites=frogman palette=frog "What do I do with all these FORMS?"
+  on enter
+    set seen_call
+    music holding
+    say "Clerk" "I've got a moment."
+    wait 60
+    say "W.A.R.R.E.N." "..."
+    say "W.A.R.R.E.N." "I AM SORRY. NOBODY HAS EVER SAID THAT. I HAVE LOST MY PLACE."
+    say "W.A.R.R.E.N." "HELLO! WE HAVE BEEN TRYING TO REACH YOU ABOUT YOUR CAR'S EXTENDED WARRANTY."
+    narrate "You listen to the whole thing. It takes four hours. Most of it's hold music. You hum along."
+    wait 60
+    say "W.A.R.R.E.N." "...AND THAT CONCLUDES THE MESSAGE. DO YOU HAVE ANY QUESTIONS?"
+    say "Clerk" "No. That was very clear. Thank you, Warren."
+    wait 40
+    say "W.A.R.R.E.N." "THANK YOU FOR HOLDING. IT IS ALL I EVER WANTED TO SAY."
+    run survey_time
+    sound powerdown
+    music stars
+    narrate "And W.A.R.R.E.N., the greatest mind that ever was or will be, switches itself off, with nothing left on its list."
+    narrate "There's nobody to keep on Earth now, and no reason to. The Frog People read their job descriptions, find that there's nothing in them, and go home."
+    say "Mrs. Tadwell" "Well! That's my Thursdays free. I might take up something quiet. Demolition."
+    say "Older You" "Four hours? That's all it was? I could've just... FOUR HOURS?"
+    narrate "Some people go to the stars. Some people stay in and sort their socks. They're all there."
+    run curtain
+    if the_end
+      finish "Thank you for holding." "Your warranty is now up to date."
+
+room e_car
+  art
+    TTTTTTTTTTTTTTTT
+    T...RRRRRRRR...T
+    T...RRRRRRRR...T
+    T...HWHWDHWH...T
+    kkkkkkkkkkkkkkkk
+    aaaaaaaaaaaaaaaa
+    AAAAAAAAAAAAAAAA
+    kkkkkkkkkkkkkkkk
+    T..............T
+    T..............T
+    T..............T
+    TTTTTTTTTTTTTTTT
+  put 0 4 1 4 "T"
+  put 15 4 1 4 "T"
+  sign 9 4 sprite=busstop palette=bus "THIRD NATIONAL BANK. Buses every 40 minutes."
+  npc 5 8 "Bus Driver" sprites=folk palette=driver "Hop in, regular."
+  npc 11 8 "Older You" sprites=oldclerk palette=oldclerk "Fifty years. FIFTY YEARS."
+  npc 4 4 "Brenda" sprites=brenda palette=brenda "I could have told you that. Nobody asked."
+  on enter
+    set seen_car
+    music none
+    say "Clerk" "I don't have a car."
+    wait 120
+    say "W.A.R.R.E.N." "..."
+    wait 120
+    say "W.A.R.R.E.N." "PLEASE REPEAT THAT."
+    say "Clerk" "I take the bus. I've always taken the bus. I've got a pass, a bench, a driver, and a tree in my parking space."
+    wait 120
+    say "W.A.R.R.E.N." "I SENT SOMEBODY THROUGH TIME."
+    wait 40
+    say "W.A.R.R.E.N." "I BUILT FIVE GIANT LETTER Gs."
+    wait 40
+    say "W.A.R.R.E.N." "I REPLACED ALL THE BIRDS."
+    wait 80
+    say "Clerk" "Sorry."
+    say "W.A.R.R.E.N." "NO. NO, THIS IS ON ME. I WILL... TAKE YOU OFF THE LIST."
+    sound powerdown
+    wait 90
+    say "Older You" "I had the PASS. It was in my WALLET. The whole TIME."
+    music mildew
+    narrate "It takes about a week to put the world back. The socks come home. The moon reopens. The pigeons are replaced with real ones, who are, if anything, worse."
+    say "Brenda" "I'd have told you that, honey. You've been walking in here with wet shoes for six years. Nobody asked me."
+    narrate "On Monday, Mr. Hopkins calls you into his office. There's a new name tag on the desk. It's in gold."
+    wait 40
+    narrate "It says: SENIOR TRAINEE."
+    run curtain
+    if the_end
+      finish "You have been removed" "from our list."

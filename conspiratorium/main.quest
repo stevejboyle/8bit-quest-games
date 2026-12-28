@@ -1,0 +1,40 @@
+// The Conspiratorium: one bank clerk, one little old lady, and the Frog People who run the world on $100 a week.
+// Version 1.0.0. It's all plain text, so every secret and ending can be read in here. Play first.
+// It never jokes about real tragedies, real living people, elections, illness, or anybody's religion or background. Keep it that way.
+// The story runs bank, town, bingo, outskirts, then area and moon in either order, birds, conspiratorium, endings.
+include "art.quest"
+include "audio.quest"
+include "things.quest"
+include "arsenal.quest"
+include "people.quest"
+include "looks.quest"
+include "tunes.quest"
+include "kit.quest"
+include "case.quest"
+include "calls.quest"
+include "shapes.quest"
+include "bank.quest"
+include "town.quest"
+include "indoors.quest"
+include "bingo.quest"
+include "outskirts.quest"
+include "area.quest"
+include "moon.quest"
+include "birds.quest"
+include "croak.quest"
+include "endings.quest"
+include "jumps.quest"
+
+game "The Conspiratorium"
+  engine 1.0
+  subtitle "They're in the pond"
+  music sneaky
+  autosave
+  start tellers 7 3 down
+  hero sprites=clerk palette=clerk weapon=pen weaponpalette=pen shield=0 wakes=all
+  fallen "The truth hurts."
+  begin
+    give vessel 2 quietly
+    narrate "THURSDAY, 10:14 AM. The Third National Bank of Mildew Falls. There's no First or Second. Nobody will say why."
+    narrate "You're the clerk at window 2. Your name tag says TRAINEE. You've worked here for six years."
+    run thursday

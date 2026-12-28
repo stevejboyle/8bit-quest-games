@@ -1,0 +1,243 @@
+// Area 52. The real one. The way through: the mess hall, the lockers, the password that was there all along, the cellar, the hangar.
+map area "Area 52" music=classified dungeon goal=a_tapes
+  row a_files a_tapes a_lab     a_crates
+  row a_mess  a_hub   a_conv    a_pens
+  row a_hangar a_gate a_lockers a_shaft
+  row a_cellar -     -         -
+  recolor slab=steelplate brick=steelwall torch=steellamp
+
+room a_gate like=hall doors=right,up
+  put 3 3 2 1 "n"
+  put 11 3 2 1 "n"
+  put 2 8 2 2 "L"
+  stairs 7 10 -> desert 9 9 down
+  lock 7 0 wide "AUTHORIZED PERSONNEL. A Paper Clip isn't authorized, but it fits." id=areadoor
+  sign 4 3 "WELCOME TO [REDACTED]. You're visitor number [REDACTED]. Please sign in under a false name."
+  sign 11 3 "SAFETY FIRST. DAYS SINCE LAST INCIDENT: [REDACTED]."
+  enemy beigeman 5 6
+  on enter once
+    checkpoint
+    narrate "AREA 52. It's bigger than 51 by one."
+
+room a_lockers like=hall doors=left,right
+  put 2 1 12 1 "S"
+  put 4 4 2 1 "S"
+  put 10 4 2 1 "S"
+  put 4 8 2 1 "S"
+  put 10 8 2 1 "S"
+  enemy beigeman 7 3
+  enemy beigeman 8 8
+  enemy specimen 12 6
+  chest 7 5 smallclip appears=clear id=areaclip1
+  sign 5 1 "Forty lockers, forty beige suits. One has a Hawaiian shirt at the back. You don't tell anyone."
+  sign 14 3 "RIGHT: the elevator shaft. The elevator is [REDACTED]. It fell down."
+
+room a_shaft like=hall doors=left
+  put 6 2 7 8 "v"
+  put 9 5 2 1 "-"
+  put 7 1 2 1 "-"
+  treasure 10 5 cratetag id=shafttag
+  sign 4 3 "THE ELEVATOR SHAFT. Something shiny landed on the elevator. It's too far to step, even with string. If only things came when you threw other things at them."
+  enemy specimen 3 8
+
+room a_hub like=hall doors=left,right,down
+  put 3 3 2 2 "O"
+  put 11 3 2 2 "O"
+  put 3 8 2 1 "n"
+  put 11 8 2 1 "n"
+  lock 7 11 wide id=areadoor2
+  enemy beigeman 5 6
+  enemy specimen 10 5
+  sign 6 1 "LEFT: the mess hall. RIGHT: conveyors. This sign has been [REDACTED] for your convenience."
+  sign 4 8 "A big map of the world. There's a pin in every pond."
+  on enter once
+    checkpoint
+
+room a_mess like=hall doors=right,up,down
+  put 3 3 3 1 "c"
+  put 10 3 3 1 "c"
+  put 3 8 3 1 "c"
+  put 10 8 3 1 "c"
+  lock 7 11 wide needs=hangarkey "THE HANGAR STAIRS. They want a Hangar Pass." id=hangardoor
+  enemy specimen 5 5
+  enemy specimen 10 6
+  npc 7 2 "Cook" sprites=folk palette=folkPurple
+    say "Thursday's meat is [REDACTED]. Friday's is the same, but fried."
+  sign 11 3 "The suggestion box. Every slip says the same thing: STOP TELLING PEOPLE THE PASSWORD."
+
+terminal memos "AREA 52: ALL STAFF"
+  "MONDAY"
+  "The laboratory password is"
+  "[REDACTED]."
+  ""
+  "TUESDAY"
+  "To everybody asking: we have"
+  "TOLD you the password. It is"
+  "[REDACTED]."
+  ""
+  "WEDNESDAY"
+  "Nothing has been crossed out."
+  "Read the memo. It is right"
+  "there. It is ten letters... no,"
+  "eight. It is eight letters."
+  ""
+  "THURSDAY"
+  "Oh, for crying out loud."
+
+room a_files like=hall doors=down
+  put 1 1 14 1 "S"
+  put 3 4 1 4 "S"
+  put 6 4 1 4 "S"
+  put 9 4 1 4 "S"
+  put 12 4 1 4 "S"
+  sign 7 2 sprite=computer palette=screen id=memopc
+    terminal memos
+    if not saw_memo
+      set saw_memo
+      narrate "How annoying. They've blacked out the password."
+  sign 3 5 "FILE 1: THE MOON. It's a receipt for foam."
+  sign 6 5 "FILE 2: ATLANTIS. It's under 'A'. Everybody always forgets to look under 'A'."
+  sign 9 5 "FILE 3: WHO BUILT THE PYRAMIDS. 'Egyptians. They were really good at it. Please stop asking.'"
+  sign 12 5 "FILE 4: YOU. It's empty, except for a sticky note: DO NOT LET THEM READ THIS. HI, ME."
+  chest 13 9 floorplan id=areamap
+  enemy pigeon 5 9
+
+room a_conv like=hall doors=left,right,up
+  put 4 1 1 10 "X"
+  put 7 1 1 10 "X"
+  put 10 1 1 4 "X"
+  put 10 7 1 4 "X"
+  put 4 2 "-"
+  put 4 9 "-"
+  put 7 5 "-"
+  put 7 9 "-"
+  oneway 4 2 right
+  oneway 4 9 left
+  oneway 7 5 right
+  oneway 7 9 left
+  shutter 7 0 wide opens=laboropen
+  enemy cart 8 3
+  enemy beigeman 12 8
+  sign 9 1 sprite=keypad palette=screen id=labpad
+    if lab_open
+      signal laboropen
+      narrate "The light is green. You still can't tell anybody the password."
+      stop
+    repeat 3
+      code "LABORATORY. What's the password?"
+        answer "REDACTED"
+          set lab_open
+          sound unlock
+          narrate "The door opens. The password was REDACTED. It was always REDACTED."
+          signal laboropen
+          stop
+        wrong
+          sound deny
+          narrate "ACCESS [DENIED]."
+        leave
+          stop
+    if saw_memo
+      narrate "The memo said the password is [REDACTED], and that nothing's been crossed out. Hmm."
+    else
+      narrate "There'd be a memo about it. There's always a memo. Files are up from the mess hall."
+  sign 2 9 "CONVEYORS. They only go one way. So do careers here."
+
+room a_pens like=hall doors=left,up
+  lock 7 0 wide needs=cratetag "SPECIAL CRATES. It wants a Crate Tag." id=cratesdoor
+  put 3 1 1 3 "x"
+  put 8 1 1 3 "x"
+  put 12 1 1 3 "x"
+  put 3 8 1 3 "x"
+  put 8 8 1 3 "x"
+  put 12 8 1 3 "x"
+  shutter 0 5 opens=clear
+  shutter 0 6 opens=clear
+  enemy specimen 5 3
+  enemy specimen 10 8
+  enemy beigeman 11 5
+  chest 7 5 saucer appears=clear id=saucerchest
+    narrate "The label says: WEATHER BALLOON, SMALL. It hums when you throw it, and it comes back when it's got something."
+    narrate "Something shiny was stuck in that elevator shaft, wasn't it?"
+  sign 5 2 "PEN 1: A GRAY. He just wanted directions."
+  sign 10 2 "PEN 2: ANOTHER GRAY. He'd given the first one directions."
+
+room a_crates like=hall doors=down
+  put 2 1 12 1 "L"
+  put 2 3 2 2 "L"
+  put 12 3 2 2 "L"
+  put 2 8 2 2 "L"
+  put 12 8 2 2 "L"
+  lock 7 11 wide needs=cratetag id=cratesdoor2
+  chest 5 4 compday id=areaheart
+  chest 10 4 coin 60 id=areacoins
+  chest 7 4 casserole id=areacasserole
+  sign 7 1 "A warehouse of crates, all the way back into the dark. One of them says THE GOOD STAPLER."
+
+room a_lab like=hall doors=down
+  put 2 2 3 1 "n"
+  put 11 2 3 1 "n"
+  put 2 5 1 3 "O"
+  put 13 5 1 3 "O"
+  enemy specimen 5 5
+  enemy specimen 10 5
+  enemy blob 7 3
+  stairs 7 2 -> a_cellar 7 8 up appears=clear
+  sign 3 2 "Something in a jar. It's labelled LUNCH. You choose to believe that."
+  sign 12 2 "THE LABORATORY. We've been back-engineering a toaster since 1961. We're nearly at toast."
+  on clear
+    narrate "The floor hatch pops open. It's dark down there. It's the kind of dark that wants a lamp."
+  on enter once
+    checkpoint
+
+room a_cellar dark like=hall doors=none
+  put 4 2 1 7 "L"
+  put 11 2 1 7 "L"
+  put 5 4 4 1 "L"
+  enemy mothman 8 3
+  enemy mothman 2 4
+  enemy specimen 13 7
+  stairs 7 9 -> a_lab 7 3 down
+  chest 6 2 hangarkey id=hangarpasschest
+    narrate "The Hangar's below the mess hall."
+  sign 9 9 "SUB-LEVEL [REDACTED]. Lights are [REDACTED]. Budget."
+
+room a_hangar like=hall doors=up
+  put 2 2 2 1 "L"
+  put 12 2 2 1 "L"
+  put 1 9 2 2 "K"
+  lock 7 0 wide needs=hangarkey id=hangardoor2
+  shutter 7 1 wide opens=clear
+  stairs 13 5 -> a_tapes 7 8 up appears=clear
+  on enter when not balloon_down
+    checkpoint
+    if not balloon_met
+      set balloon_met
+      say "Loudspeaker" "ATTENTION. THIS IS A WEATHER BALLOON."
+      say "Clerk" "It's got a face."
+      say "Loudspeaker" "IT IS A VERY ADVANCED WEATHER BALLOON."
+    music croakfight
+    spawn balloonboss 7 1
+  on clear
+    set balloon_down
+    sound pfft
+    music classified
+    narrate "It goes PFFFFFT, twice around the hangar, and out through the roof. A small tag flutters down: ACME WEATHER BALLOON. MADE OF BALLOON."
+    say "Clerk" "It really WAS a weather balloon."
+    say "Loudspeaker" "WE SAID SO. WE SAID SO THE WHOLE TIME."
+    heal all
+
+room a_tapes like=hall doors=none
+  put 1 1 14 1 "S"
+  put 3 4 2 2 "O"
+  put 11 4 2 2 "O"
+  stairs 7 9 -> a_hangar 12 5 left
+  stairs 12 8 -> desert 9 9 down
+  chest 7 4 dish id=dishchest
+    narrate "Behind it is a framed staff photo from 1974. In the middle, in a robe, is the Grand Croak."
+    narrate "They've got your nose. And your eyes, and your haircut, and your tie."
+    say "Clerk" "It's the haircut. That was a VERY popular haircut. That's what they WANT me to notice."
+    clue croaktwo
+    run count_parts
+  sign 5 1 "TAPES, A to Z. The one marked TRUTH is a recording of a man saying 'the truth', slowly, for an hour."
+  on enter once
+    checkpoint

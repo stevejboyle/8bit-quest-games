@@ -1,0 +1,150 @@
+// Music for The Conspiratorium. All of it was written for this game.
+
+// The title: a secret agent who has lost their keys.
+song sneaky bpm=112
+  lead    e4 - e4 f4 - f#4 - - | g4 . f#4 . d#4 . - - | e4 - e4 g4 - a4 - - | a#4 . a4 . f4 . - -
+  lead    e4 - e4 f4 - f#4 - - | b4 . a#4 . g4 . - - | a4 . g4 . f#4 . d#4 . | e4 . . . - - e5 -
+  harmony e3 - - b3 - - e3 - | e3 - - b3 - - a#3 - | e3 - - b3 - - e3 - | f3 - - c4 - - a#3 -
+  harmony e3 - - b3 - - e3 - | g3 - - d4 - - a#3 - | a3 - - e4 - - b3 - | e3 - - b3 - - - -
+  bass    e2 . g2 . a2 . a#2 . | b2 . a#2 . a2 . g2 . | e2 . g2 . a2 . a#2 . | f2 . a2 . c3 . a#2 .
+  bass    e2 . g2 . a2 . a#2 . | g2 . b2 . d3 . a#2 . | a2 . c3 . b2 . f#2 . | e2 . b2 . e2 . - -
+  drums   k - h h s - h -
+
+// The bank: elevator music for a building with one floor.
+song lobbymusic bpm=104
+  lead    g4 . b4 . d5 . . b4 | c5 . . . a4 . - - | f#4 . a4 . c5 . . a4 | b4 . . . g4 . - -
+  lead    e4 . g4 . b4 . . g4 | a4 . . . f#4 . - - | d4 . f#4 . a4 . c5 . | b4 . a4 . g4 . - -
+  harmony d4 - d4 - - d4 - - | e4 - e4 - - e4 - - | d4 - d4 - - d4 - - | d4 - d4 - - d4 - -
+  harmony b3 - b3 - - b3 - - | c4 - c4 - - c4 - - | c4 - c4 - - c4 - - | b3 - c4 - b3 - - -
+  bass    g2 . . d2 g2 . . . | c3 . . g2 c3 . . . | d3 . . a2 d3 . . . | g2 . . d2 g2 . . .
+  bass    e2 . . b2 e2 . . . | a2 . . e2 a2 . . . | d2 . . a2 d2 . . . | g2 . . d2 g2 . . .
+  drums   k - h - k h h -
+
+// Mildew Falls: a cheerful town that is hiding something, badly.
+song mildew bpm=132
+  lead    c5 . e5 . g5 . e5 . | d5 . c5 . a4 . . . | f4 . a4 . c5 . a4 . | g4 . . . e4 . g4 .
+  lead    c5 . e5 . g5 . a5 . | g5 . e5 . c5 . . . | d5 . f5 . e5 . d5 . | c5 . . . - - - -
+  lead    a4 . c5 . e5 . c5 . | g#4 . b4 . e5 . . . | a4 . c5 . d5 . c5 . | b4 . . . g4 . - -
+  lead    c5 . e5 . g5 . e5 . | f5 . a5 . g5 . e5 . | d5 . c5 . b4 . d5 . | c5 . . . - - - -
+  harmony e4 - g4 - e4 - g4 - | f4 - a4 - f4 - a4 - | a3 - c4 - a3 - c4 - | c4 - e4 - c4 - e4 -
+  harmony e4 - g4 - e4 - g4 - | c4 - e4 - c4 - e4 - | f4 - a4 - g4 - b3 - | e4 - g4 - e4 - - -
+  harmony c4 - e4 - c4 - e4 - | b3 - e4 - b3 - e4 - | c4 - e4 - f4 - a4 - | d4 - g4 - d4 - f4 -
+  harmony e4 - g4 - e4 - g4 - | f4 - a4 - e4 - g4 - | f4 - a4 - g4 - b3 - | e4 - g4 - e4 - - -
+  bass    c3 . . . g2 . . . | f2 . . . c3 . . . | f2 . . . a2 . . . | c3 . . . g2 . . .
+  bass    c3 . . . g2 . . . | a2 . . . e2 . . . | d3 . . . g2 . . . | c3 . g2 . c3 . . .
+  bass    a2 . . . e2 . . . | e2 . . . b2 . . . | a2 . . . d3 . . . | g2 . . . b2 . . .
+  bass    c3 . . . g2 . . . | f2 . . . c3 . . . | d3 . . . g2 . . . | c3 . g2 . c3 . . .
+  drums   k - h - s - h h
+
+// The Outskirts: long roads, odd lights.
+song outskirts bpm=120
+  lead    a4 . . e5 . . d5 . | c5 . . a4 . . - - | g4 . . d5 . . c5 . | b4 . . . . . - -
+  lead    a4 . . e5 . . g5 . | f#5 . . d5 . . a4 . | c5 . b4 . a4 . g#4 . | a4 . . . . . - -
+  harmony a3 e4 c4 e4 a3 e4 c4 e4 | a3 e4 c4 e4 a3 e4 c4 e4 | g3 d4 b3 d4 g3 d4 b3 d4 | g3 d4 b3 d4 g3 d4 b3 d4
+  harmony a3 e4 c4 e4 a3 e4 c4 e4 | d4 a4 f#4 a4 d4 a4 f#4 a4 | f3 c4 a3 c4 e3 b3 g#3 b3 | a3 e4 c4 e4 a3 - - -
+  bass    a2 . . a2 . . e2 . | a2 . . a2 . . e2 . | g2 . . g2 . . d2 . | g2 . . g2 . . b2 .
+  bass    a2 . . a2 . . e2 . | d3 . . d3 . . a2 . | f2 . . . e2 . . . | a2 . . e2 a2 . - -
+  drums   k - - h s - - h
+
+// Bingo: an organ, a haircut, a grudge.
+song bingotune bpm=152
+  lead    g5 . e5 . c5 . | g5 . e5 . c5 . | a5 . f5 . d5 . | a5 . f5 . d5 . | b4 . d5 . g5 . | f5 . d5 . b4 . | c5 . e5 . g5 . | c5 . . . - -
+  harmony - - e4 . e4 . | - - e4 . e4 . | - - f4 . f4 . | - - f4 . f4 . | - - d4 . d4 . | - - d4 . d4 . | - - e4 . e4 . | - - e4 . e4 .
+  bass    c3 . - - - - | g2 . - - - - | d3 . - - - - | a2 . - - - - | g2 . - - - - | b2 . - - - - | c3 . - - - - | c3 . - - - -
+  drums   k - h - h -
+
+// Area 52: humming, and somebody whistling to cover it.
+song classified bpm=126
+  lead    d5 - - c#5 - - d5 - | - - a4 - - - - - | f5 - - e5 - - f5 - | - - c5 - - - - -
+  lead    a#4 . a4 . a#4 . c5 . | d5 . c5 . a#4 . a4 . | g4 . . a4 . . a#4 . | a4 . . . - - - -
+  harmony d3 d3 a3 d3 d3 a3 d3 a3 | d3 d3 a3 d3 d3 a3 d3 a3 | f3 f3 c4 f3 f3 c4 f3 c4 | f3 f3 c4 f3 f3 c4 f3 c4
+  harmony a#3 a#3 f4 a#3 a#3 f4 a#3 f4 | a#3 a#3 f4 a#3 a#3 f4 a#3 f4 | g3 g3 d4 g3 g3 d4 g3 d4 | a3 a3 e4 a3 a3 e4 a3 e4
+  bass    d2 . . d2 . . d2 . | d2 . . d2 . . c2 . | f2 . . f2 . . f2 . | f2 . . f2 . . e2 .
+  bass    a#2 . . a#2 . . a#2 . | a#2 . . a#2 . . a#2 . | g2 . . g2 . . g2 . | a2 . . a2 . . a2 .
+  drums   k h h k s h h h
+
+// The Moon: a very slow waltz, on a very small budget.
+song moonwaltz bpm=116
+  lead    e5 . . . d5 . | c5 . . . b4 . | a4 . . . e5 . | e5 . . . . . | f5 . . . e5 . | d5 . . . c5 . | b4 . . . g#4 . | a4 . . . - -
+  harmony - - c5 . e5 . | - - e4 . g4 . | - - c4 . e4 . | - - c5 . b4 . | - - a4 . c5 . | - - f4 . a4 . | - - e4 . d4 . | - - c4 . e4 .
+  bass    a2 . - - - - | e2 . - - - - | a2 . - - - - | c3 . - - - - | f2 . - - - - | d2 . - - - - | e2 . - - - - | a2 . - - - -
+  drums   k - - - h -
+
+// Bird Works: a production line that tweets.
+song birdworks bpm=144
+  lead    b5 b5 - f#5 - - - - | b5 b5 - g5 - - - - | a5 a5 - e5 - - f#5 - | d5 . . . - - - -
+  lead    b4 . d5 . f#5 . d5 . | g5 . f#5 . e5 . d5 . | c#5 . e5 . a5 . e5 . | f#5 . . . - - - -
+  harmony b3 - f#4 - b3 - f#4 - | g3 - d4 - g3 - d4 - | a3 - e4 - a3 - e4 - | d4 - a4 - d4 - a4 -
+  harmony b3 - f#4 - b3 - f#4 - | g3 - d4 - g3 - d4 - | a3 - e4 - a3 - e4 - | f#3 - c#4 - f#3 - a#3 -
+  bass    b2 b2 . b2 b2 . b2 . | g2 g2 . g2 g2 . g2 . | a2 a2 . a2 a2 . a2 . | d3 d3 . d3 d3 . c#3 .
+  bass    b2 b2 . b2 b2 . b2 . | g2 g2 . g2 g2 . g2 . | a2 a2 . a2 a2 . a2 . | f#2 f#2 . f#2 f#2 . a#2 .
+  drums   k h s h k k s h
+
+// The Conspiratorium: an anthem for people who hold meetings.
+song anthem bpm=108
+  lead    c5 . . g4 c5 . d5 . | d#5 . . . d5 . c5 . | g#4 . . c5 d#5 . d5 . | b4 . . . g4 . - -
+  lead    c5 . . g4 c5 . d5 . | d#5 . f5 . g5 . . . | g#5 . g5 . f5 . d5 . | c5 . . . - - - -
+  harmony d#4 g4 d#4 g4 d#4 g4 d#4 g4 | c4 d#4 c4 d#4 c4 d#4 c4 d#4 | c4 d#4 c4 d#4 c4 d#4 c4 d#4 | b3 d4 b3 d4 b3 d4 f4 d4
+  harmony d#4 g4 d#4 g4 d#4 g4 d#4 g4 | c4 g4 c4 g4 d#4 a#4 d#4 a#4 | f4 g#4 f4 g#4 b3 d4 b3 d4 | c4 d#4 g4 d#4 c4 - - -
+  bass    c2 . . . c2 . g2 . | c3 . . . a#2 . . . | g#2 . . . g#2 . . . | g2 . . . f2 . d2 .
+  bass    c2 . . . c2 . g2 . | c3 . . . d#3 . . . | f2 . . . g2 . . . | c2 . g2 . c2 . . .
+  drums   k - - k s - h -
+
+song croakfight bpm=172
+  lead    c5 - c5 d#5 - f5 - f#5 | - f5 - d#5 c5 - - - | c5 - c5 d#5 - f5 - g5 | - a#5 - g5 f5 - d#5 -
+  lead    g#5 . g5 . f5 . d#5 . | g5 . f5 . d#5 . d5 . | c5 . d#5 . f#5 . a5 . | g5 . . . b4 . d5 .
+  harmony c4 g3 c4 g3 c4 g3 c4 g3 | c4 g3 c4 g3 c4 g3 c4 g3 | c4 g3 c4 g3 c4 g3 c4 g3 | a#3 f3 a#3 f3 a#3 f3 a#3 f3
+  harmony g#3 d#4 g#3 d#4 g#3 d#4 g#3 d#4 | d#4 a#3 d#4 a#3 g3 d4 g3 d4 | f#3 c4 f#3 c4 f#3 c4 f#3 c4 | g3 d4 g3 d4 g3 d4 f3 d4
+  bass    c2 c2 c3 c2 c2 c3 c2 c3 | c2 c2 c3 c2 c2 c3 c2 c3 | c2 c2 c3 c2 c2 c3 c2 c3 | a#2 a#2 f2 a#2 a#2 f2 a#2 f2
+  bass    g#2 . g#2 g#2 . g#2 . g#2 | d#2 . d#2 d#2 g2 . g2 g2 | f#2 . f#2 f#2 . f#2 . f#2 | g2 . g2 g2 . g2 b2 .
+  drums   k h s h k k s h
+
+// Hold music. It's four hours long. This is all of it.
+song holding bpm=96
+  lead    e5 . d5 . c5 . . . | a4 . c5 . d5 . . . | e5 . g5 . e5 . d5 . | c5 . . . . . - -
+  harmony g4 - - g4 - - g4 - | f4 - - f4 - - f4 - | g4 - - g4 - - f4 - | e4 - - e4 - - - -
+  bass    c3 . . . g2 . . . | f2 . . . g2 . . . | c3 . . . g2 . . . | c3 . . . . . - -
+  drums   k - h - - - h -
+
+song stars bpm=88
+  lead    g4 . c5 . e5 . . . | d5 . g4 . b4 . . . | a4 . c5 . f5 . e5 . | d5 . . . . . - -
+  lead    g4 . c5 . e5 . g5 . | a5 . g5 . e5 . c5 . | d5 . f5 . e5 . d5 . | c5 . . . . . - -
+  harmony c4 e4 g4 e4 c4 e4 g4 e4 | g3 b3 d4 b3 g3 b3 d4 b3 | f3 a3 c4 a3 f3 a3 c4 a3 | g3 b3 d4 b3 g3 b3 d4 f4
+  harmony c4 e4 g4 e4 c4 e4 g4 e4 | f3 a3 c4 a3 c4 e4 g4 e4 | d4 f4 a4 f4 g3 b3 d4 b3 | c4 e4 g4 e4 c4 . - -
+  bass    c3 . . . . . . . | g2 . . . . . . . | f2 . . . . . . . | g2 . . . . . . .
+  bass    c3 . . . . . . . | f2 . . . c3 . . . | d3 . . . g2 . . . | c3 . . . . . . .
+
+sound ring
+  pulse 880 for=0.09 volume=0.09
+  pulse 1108 at=0.1 for=0.09 volume=0.09
+  pulse 880 at=0.2 for=0.09 volume=0.09
+  pulse 1108 at=0.3 for=0.09 volume=0.09
+  pulse 880 at=0.7 for=0.09 volume=0.09
+  pulse 1108 at=0.8 for=0.09 volume=0.09
+  pulse 880 at=0.9 for=0.09 volume=0.09
+  pulse 1108 at=1.0 for=0.09 volume=0.09
+sound honk
+  pulse 311 294 for=0.5 volume=0.16
+  pulse 370 349 for=0.5 volume=0.12
+  noise 900 for=0.45 volume=0.06
+sound ribbit
+  pulse 140 210 for=0.08 volume=0.13
+  pulse 130 230 at=0.12 for=0.13 volume=0.13
+sound powerdown
+  pulse 660 70 for=0.7 volume=0.12
+  triangle 220 40 for=0.8 volume=0.2
+sound pfft
+  noise 3000 400 for=1.1 volume=0.12
+  pulse 700 120 for=1.1 volume=0.05
+sound coo
+  triangle 330 294 for=0.25 volume=0.2
+sound caw
+  pulse 520 380 for=0.22 volume=0.12
+sound tweet
+  pulse 1760 2093 for=0.12 volume=0.08
+  pulse 2093 1760 at=0.13 for=0.1 volume=0.08
+sound jingle
+  pulse 523 for=0.12 volume=0.1
+  pulse 659 at=0.12 for=0.12 volume=0.1
+  pulse 784 at=0.24 for=0.12 volume=0.1
+  pulse 1047 at=0.36 for=0.3 volume=0.1

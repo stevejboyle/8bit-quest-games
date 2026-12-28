@@ -1,0 +1,395 @@
+// Mildew Falls. A nice place to live, if you don't look at it for too long.
+map town "Mildew Falls" music=mildew outdoors
+  row pond hill      dotyard    park     wires
+  row elm  bankfront mainst     square   gas
+  row cul  golf      bingofront mallside eastroad
+
+// ======== the middle street ========
+room elm like=street doors=right,up,down
+  put 0 4 1 4 "T"
+  put 2 1 5 2 "R"
+  put 2 3 5 1 "H"
+  put 3 3 "W"
+  put 4 3 "D"
+  put 6 3 "W"
+  put 10 1 4 2 "h"
+  put 10 9 4 1 "f"
+  put 2 5 "K"
+  put 3 5 "V"
+  warp 4 3 -> apartment 7 10 up
+  sign 6 4 sprite=busstop palette=bus "ELM STREET. Buses every 40 minutes, or so they'd like you to think."
+  npc 12 8 "Neighbor" sprites=folk palette=folkGreen roam=1
+    if not has foilhat
+      say "I lost another sock. That's every wash for ten years. It's always the left one. Doesn't that seem ORGANIZED to you?"
+    else
+      say "Nice hat. My cousin wears one. He gets terrific reception."
+  sign 3 6 "Not your car. You've never been sure whose it is."
+
+room bankfront like=street doors=left,right,up,down
+  put 1 0 6 1 "T"
+  put 1 1 6 2 "R"
+  put 1 3 6 1 "H"
+  put 2 3 "W"
+  put 3 3 "W"
+  put 4 3 "D"
+  put 5 3 "W"
+  put 10 8 1 3 "T"
+  put 13 8 1 3 "T"
+  put 11 9 2 1 "a"
+  put 11 8 2 1 "a"
+  put 11 10 2 1 "a"
+  warp 4 3 -> banklobby 7 10 up
+  sign 6 4 "THIRD NATIONAL BANK. Please wipe your feet. Please wipe ALL your feet."
+  sign 11 10 sprite=plantpot palette=plant
+    if bus_space
+      narrate "Your parking space. The tree has a bird's nest in it now."
+      stop
+    narrate "RESERVED: TRAINEE. It's your very own parking space. There's a tree growing in it. It's about six years old."
+    set bus_space
+    run count_bus
+  npc 10 3 "Mail Carrier" sprites=folk palette=folkRed roam=1
+    if not has flyer
+      say "Morning! I deliver to a Mrs. Tadwell who has nine addresses. All of them are ponds."
+    else if not has hanger
+      say "Bingo? South end of Main Street. My gran went to bingo in 1986. She's still there. She's VERY high up."
+    else
+      say "I got a package for THE GRAND CROAK, CARE OF THE BANK. I figured it was a typo."
+
+room mainst like=street
+  put 1 1 5 2 "R"
+  put 1 3 5 1 "H"
+  put 2 3 "W"
+  put 3 3 "D"
+  put 4 3 "W"
+  put 10 1 5 2 "R"
+  put 10 3 5 1 "H"
+  put 11 3 "W"
+  put 12 3 "D"
+  put 13 3 "W"
+  put 2 9 2 1 "h"
+  put 12 9 2 1 "h"
+  put 6 3 "l"
+  put 9 3 "l"
+  warp 3 3 -> hats 7 10 up
+  warp 12 3 -> diner 7 10 up
+  sign 5 4 "FOIL & SONS, HATTERS. Fine headwear since they started listening."
+  sign 14 4 "THE GREASY SPOON. Everything comes with gravy. Including gravy."
+  sign 6 8 "MAIN STREET. Up: Dot's garage. Down: the bingo hall. Left: the bank. Right: the town square."
+  npc 11 8 "Street Preacher" sprites=elder palette=elder
+    say "THE END IS NEAR! It's just past the mini golf. You can see it from here."
+  on enter once
+    checkpoint
+    if has flyer
+      narrate "Dot's garage is straight up. The bingo hall is straight down."
+
+room square like=street doors=left,right
+  put 6 1 4 1 "~"
+  put 6 2 4 1 "~"
+  put 6 3 4 1 "~"
+  put 5 1 1 3 "h"
+  put 10 1 1 3 "h"
+  put 2 9 2 1 "b"
+  put 12 1 2 2 "T"
+  sign 7 3 "THE FOUNDERS' FOUNTAIN. Eleven founders and a frog. The plaque lists twelve founders."
+  sign 3 8 sprite=busstop palette=bus "TOWN SQUARE. Buses to: Elm Street, the bank, and back."
+  sign 2 9
+    if bus_bench
+      narrate "Your bench. It's got a dent the shape of you."
+      stop
+    narrate "A bench with a brass plaque: RESERVED FOR THE TRAINEE, WHO IS HERE EVERY SINGLE DAY. It was paid for by the bus company."
+    set bus_bench
+    run count_bus
+  npc 5 8 "Bus Driver" sprites=folk palette=driver
+    if not bus_driver
+      say "Hey, it's my regular! Six years, never missed one. You ever think about getting a car?"
+      say "Clerk" "I don't really have anywhere to go."
+      say "Bus Driver" "Ha! That's the spirit. That's sad, but that's the spirit."
+      set bus_driver
+      run count_bus
+    else
+      say "Not today, pal. There's sheep on the road. In TIES."
+  enemy sheeple 11 9
+  enemy sheeple 13 8
+  enemy sheeple 10 10
+  sign 12 9 "SHEEPLE CROSSING. They walk in lines. They queue for other queues. A pen won't wake them."
+  sign 3 2 "MILDEW FALLS. Twinned with nowhere. Nowhere has asked us to stop saying so."
+
+room gas like=street doors=left,up,down
+  put 15 4 1 4 "T"
+  put 2 1 5 2 "R"
+  put 2 3 5 1 "H"
+  put 3 3 "D"
+  put 5 3 "W"
+  put 12 1 "1"
+  put 13 1 "2"
+  put 12 2 "3"
+  put 13 2 "4"
+  put 12 3 "5"
+  put 13 3 "6"
+  put 10 9 "p"
+  put 12 9 "p"
+  warp 3 3 -> gasshop 7 10 up
+  sign 5 4 "GAS. That's the name of the gas station."
+  sign 11 3 sprite=keypad palette=screen id=gaspad
+    if tower_gas
+      narrate "Tower 3. It's dark. A pigeon is looking at it, waiting."
+      stop
+    repeat 3
+      code "TOWER 3. Enter the PIN." digits=4
+        answer "1977"
+          sound powerdown
+          set tower_gas
+          run count_towers
+          stop
+        wrong
+          sound deny
+        leave
+          stop
+    narrate "Whoever runs the gas station would know. He's got it written up somewhere. He's tired of being asked."
+  npc 8 9 "Tourist" sprites=folk palette=folkRed
+    say "Did you SEE him in there? The guy at the register? It's HIM! I took a picture! He said please don't!"
+  on enter once
+    run phone_call
+
+// ======== the north ========
+room pond
+  art
+    TTTTTTTTTTTTTTTT
+    T....~~~~~~~...T
+    T..~~~~~~~~~~..T
+    T.~~~j~~~~j~~~.T
+    T.~~~~~~j~~~~~..
+    T.~~j~~~~~~~~~..
+    T.~~~~~~~~j~~~..
+    T..~~~~~~~~~~...
+    T....~~~~~~~...T
+    T......==......T
+    T......::......T
+    TTTTTTT::TTTTTTT
+  put 15 4 1 4 "T"
+  npc 11 9 "Mr. Hopkins" sprites=hopkins palette=hopkins when has hanger and not pen_back
+    say "I'm on LUNCH. I'm allowed to stand in it up to the knees. It's in my contract."
+  sign 5 9 "MILDEW POND. NO SWIMMING, FISHING, OR EAVESDROPPING. By order of the Pond."
+  put 7 8 "="
+  npc 7 8 "Ordinary Frog" sprites=intern1 palette=frog
+    if croak_met
+      say "Ribbit."
+    else
+      sound ribbit
+      say "Ribbit."
+      narrate "It's just a frog. You're sure of it. It puts its briefcase behind its back."
+  chest 13 1 coin 30 id=pondchest
+
+room hill
+  art
+    TTTTTTTTTTTTTTTT
+    T......12......T
+    T.....:34:.....T
+    T.....:56:.....T
+    T..::::::::::..T
+    T..:........:..T
+    T..:.P....P.:..T
+    T..:........:..T
+    T..::::::::::..T
+    T......::......T
+    T......::......T
+    TTTTTTT::TTTTTTT
+  switch 7 5
+  block 9 7
+  block 5 7
+  sign 9 4 sprite=valve palette=screen
+    if tower_hill
+      narrate "Tower 1. Off. It hums a little, out of habit."
+    else
+      narrate "TOWER 1. TO SWITCH OFF: PLACE SOMETHING HEAVY ON THE BIG PLATE. DO NOT PLACE SOMETHING HEAVY ON THE BIG PLATE."
+  sign 13 9 sprite=bpad palette=saucer id=levelhill
+    if not quest sheldon
+      narrate "A good, high, level spot. You can see the whole town. It's very... flat."
+    else if flat_hill
+      narrate "You've measured this one. Flat as a pancake."
+    else
+      narrate "You hold up Sheldon's spirit level. The bubble is dead in the middle. FLAT."
+      set flat_hill
+      sound secret
+  on switch
+    sound powerdown
+    set tower_hill
+    run count_towers
+  npc 2 9 "Birdwatcher" sprites=folk palette=folkGreen
+    say "That pigeon's been on that wire since Tuesday. Same pigeon. Hasn't blinked. I think it's CHARGING."
+
+room dotyard like=street doors=right,down
+  put 0 0 16 1 "T"
+  put 0 4 1 4 "T"
+  put 4 1 6 2 "R"
+  put 4 3 6 1 "H"
+  put 7 3 "D"
+  put 5 3 "W"
+  put 12 2 "t"
+  put 13 1 1 3 "S"
+  put 2 1 "l"
+  warp 7 3 -> garage 7 10 up
+  sign 9 4 "DOT'S GARAGE. Home of WAKE UP, MILDEW FALLS. 3 AM to 3:15 AM, or until the neighbors call."
+  sign 12 2 "A cactus. It's got a microphone in it. It's DOT'S microphone. She likes to know what the cactus is thinking."
+  sign 3 9 "BEWARE OF THE TRUTH. And the dog. There's no dog. That's part of the truth."
+
+room park like=street doors=left,right
+  put 0 0 16 1 "T"
+  put 3 2 2 1 "*"
+  put 10 2 3 1 "*"
+  put 3 9 3 1 "*"
+  put 7 2 2 2 "P"
+  put 11 9 2 1 "b"
+  sign 7 3 "STATUE OF THE UNKNOWN COMMITTEE."
+  enemy pigeon 5 3
+  enemy pigeon 11 3
+  enemy pigeon 4 10
+  enemy sheeple 9 9
+  enemy sheeple 12 8
+  npc 13 3 "Birdwatcher's Wife" sprites=folk palette=folkPurple
+    if not has brain
+      say "He says birds aren't real. I said, Harold, what's on your SHOULDER? He said, 'That's what they want it to look like.'"
+    else
+      say "You had one APART? Oh, he'll be unbearable."
+
+room wires like=street doors=left,down
+  put 0 0 16 1 "T"
+  put 15 4 1 4 "T"
+  put 1 1 2 3 "w"
+  put 13 1 2 3 "w"
+  put 4 1 8 1 "n"
+  put 4 2 8 1 "n"
+  put 4 3 8 1 "Z"
+  put 7 2 2 1 "D"
+  warp 7 2 wide -> b_gate 7 10 up when fence_down
+  sign 3 4 "BIRD WORKS. Quality birds since 1959. FENCE IS LIVE. The birds are not."
+  sign 12 4 "Power supplied by the five 5G towers. Please do not switch off all five. It took ages."
+  enemy goldpigeon 4 9
+  enemy pigeon 11 9
+  on enter when towers == 5 and not fence_down
+    set fence_down
+    sound powerdown
+    change "Z" "z"
+    narrate "The fence fizzles, pops, and goes quiet."
+  on enter once
+    run phone_call
+
+// ======== the south ========
+room cul like=street doors=up,right
+  put 0 4 1 4 "T"
+  put 2 1 4 2 "R"
+  put 2 3 4 1 "H"
+  put 3 3 "W"
+  put 10 1 4 2 "R"
+  put 10 3 4 1 "H"
+  put 12 3 "W"
+  put 1 8 14 1 "f"
+  put 7 8 2 1 "."
+  put 11 8 "."
+  bush 4 10
+  stairs 13 10 -> socellar 12 8 up
+  sign 4 3 "Nobody's home. The curtains twitch anyway."
+  sign 10 9 "PRIVATE LAUNDRY. NOT A FRONT. IT'S AT THE BACK."
+  npc 6 4 "Kid on a Bike" sprites=folk palette=folkRed roam=1
+    say "There's stairs behind that house. I went down there once. It's ALL socks. My mom says I'm not allowed to have a podcast."
+
+room golf like=street doors=left,right,up
+  put 1 8 5 3 ","
+  put 10 8 5 3 ","
+  put 6 8 4 3 "f"
+  put 7 9 2 1 "."
+  put 2 1 "1"
+  put 3 1 "2"
+  put 2 2 "3"
+  put 3 2 "4"
+  put 2 3 "5"
+  put 3 3 "6"
+  put 11 1 2 2 "P"
+  sign 5 3 "MINI GOLF. Hole 19 is classified. Hole 18 is a windmill. The windmill is a tower."
+  enemy beigeman 3 9
+  enemy beigeman 12 9
+  enemy beigeman 11 4
+  sign 4 3 sprite=valve palette=screen id=golfpanel
+    if tower_golf
+      narrate "Tower 2. Off. The windmill has stopped too. You're through on par."
+    else
+      narrate "TOWER 2. AUTHORIZED PERSONNEL ONLY. You hold up your clipboard, or where a clipboard would go."
+  on clear
+    say "Man in Beige" "We were never here. We were putting. But we weren't here."
+    sound powerdown
+    set tower_golf
+    narrate "On the way out, one of them trips over the plug."
+    run count_towers
+  on enter once
+    say "Man in Beige" "Nothing to see here. This is a normal windmill. We're normal golfers. HOW ABOUT THOSE SPORTS."
+
+room bingofront like=street doors=left,right,up
+  put 2 8 12 1 "R"
+  put 2 9 12 1 "R"
+  put 2 10 12 1 "R"
+  put 0 11 16 1 "T"
+  put 6 9 4 1 "H"
+  put 6 10 4 1 "H"
+  put 3 1 4 2 "h"
+  put 10 1 4 2 "h"
+  put 6 8 4 1 "H"
+  put 7 8 2 1 "D"
+  put 4 8 "l"
+  put 11 8 "l"
+  warp 7 8 wide -> lobbyb 7 10 up when has flyer and met_dot
+  sign 5 4 "GOLDEN LILYPAD BINGO. Thursdays, and also all the other days. MEMBERS ONLY."
+  on step 7 7 2 1 when not has flyer or not met_dot
+    if not has flyer
+      narrate "A voice behind the door says, 'Flyer, dear?' You don't have a flyer. You don't have a perm, either."
+    else
+      narrate "You nearly go in alone. Then you think: this is exactly what Dot warns people about. You should talk to Dot first. Straight up Main Street."
+  npc 12 5 "Getaway Scooter" sprites=cart1 palette=scooter when not has hanger
+    narrate "Mrs. Tadwell's scooter. The engine is running. There's a sticker on it: MY OTHER CAR IS ALSO WATCHING YOU."
+  on enter when has hanger and not after_bingo
+    set after_bingo
+    checkpoint
+    run phone_call
+    narrate "The road out of town is to the right. Beyond it are the Outskirts, and everything they'd rather you didn't see."
+    narrate "Brenda also waved at you through the bank window. It might be important. It might be a fly."
+
+room mallside like=street doors=left,right
+  put 2 1 11 2 "R"
+  put 2 3 11 1 "H"
+  put 3 3 "W"
+  put 5 3 "W"
+  put 7 1 2 2 "R"
+  put 7 3 "D"
+  put 8 3 "H"
+  put 10 3 "W"
+  put 12 3 "W"
+  put 0 11 16 1 "T"
+  put 3 9 "K"
+  put 4 9 "V"
+  put 10 9 "K"
+  put 11 9 "V"
+  warp 7 3 -> market 7 10 up
+  sign 9 4 "SAVE-A-LOT-OF-QUESTIONS. Now with 40 self-checkouts and nobody."
+  enemy cart 13 8
+  enemy sheeple 6 9
+  enemy sheeple 7 10
+  enemy sheeple 8 9
+
+room eastroad like=street doors=left,right,up
+  put 0 11 16 1 "T"
+  put 2 1 3 2 "h"
+  put 11 2 "t"
+  put 12 8 1 2 "x"
+  put 3 9 2 1 "L"
+  warp 15 5 -> eastgate 1 5 right when has hanger
+  warp 15 6 -> eastgate 1 6 right when has hanger
+  warp 15 4 -> eastgate 1 5 right when has hanger
+  warp 15 7 -> eastgate 1 6 right when has hanger
+  npc 13 4 "Man in Beige" sprites=beige palette=beige when not has hanger
+    say "Road's closed. There's nothing out there. It's just fields, and no base."
+  npc 13 7 "Man in Beige" sprites=beige palette=beige when not has hanger
+    say "He said there's no base. I'd listen to him about the base."
+  on step 14 4 1 4 when not has hanger
+    narrate "ROAD CLOSED, says a sign. It's been drawn in crayon. The men behind it look very serious, though."
+  sign 11 4 "THE OUTSKIRTS, 1 mile. AREA 51, 4 miles. AREA 52, 0 miles because it isn't there."
+  npc 5 9 "Trucker" sprites=folk palette=folkGreen when has hanger
+    say "They opened the road as soon as you came out of that bingo hall. Said the boss told 'em to let you through. Who's your boss?"

@@ -1,0 +1,61 @@
+// The phone. An unknown number, all day long. Each call gets a little further, and never far enough.
+
+scene phone_call
+  sound ring
+  wait 45
+  set calls = calls + 1
+  narrate "Your phone is ringing. UNKNOWN NUMBER."
+  ask "Answer it?"
+    option "Answer"
+      set answered = answered + 1
+      run phone_words
+    option "Decline"
+      set declined = declined + 1
+      run phone_declined
+
+scene phone_words
+  if answered == 1
+    say "Phone" "Hello! We've been trying to reach you about y-"
+    narrate "Mr. Hopkins looks over. You hang up."
+  else if answered == 2
+    say "Phone" "Hello! We've been trying to reach you about your c-"
+    narrate "Something hoots. You drop the phone. When you pick it up, it's hold music."
+  else if answered == 3
+    say "Phone" "Please don't hang up. This is NOT a sales c-"
+    narrate "The line goes dead. You feel, somehow, that you've been rude."
+  else if answered == 4
+    say "Phone" "This is your FINAL courtesy call. It is about your ca-"
+    narrate "A train goes by. There's no railroad in Mildew Falls."
+  else if answered == 5
+    say "Phone" "This is your final FINAL courtesy call."
+    say "Clerk" "What's it about?"
+    say "Phone" "I'm so glad you asked! It's ab-"
+    narrate "Your battery dies. Then it comes back, embarrassed."
+  else if answered == 6
+    say "Phone" "To hear this message in frog, press two."
+    narrate "You press two. It ribbits for a minute and a half. It sounds sincere."
+  else if answered == 7
+    say "Phone" "Your call is important to us. You are the ONLY caller. You are the only caller there has ever b-"
+    narrate "You hang up and look behind you."
+  else if answered == 8
+    say "Phone" "You always answer. Did you know that? In every version. You always, always answ-"
+    narrate "Static. Then a small, polite cough."
+  else
+    say "Phone" "Not now. Soon. Please stay near a phone."
+    narrate "It hangs up on YOU."
+
+scene phone_declined
+  if declined == 1
+    narrate "You decline. It rings once more, quietly, as if it's hurt."
+  else if declined == 2
+    narrate "You decline. A text arrives: 'We understand you are busy saving the world.'"
+  else if declined == 3
+    narrate "You decline. A text arrives: 'No worries!' It feels like there are worries."
+  else if declined == 4
+    narrate "You decline. Somewhere a payphone starts to ring instead."
+  else if declined == 5
+    narrate "You decline. A text arrives: 'It expires SOON.' It doesn't say what does."
+  else if declined == 6
+    narrate "You decline. A bird lands near you and says 'ring ring'. You decline the bird."
+  else
+    narrate "You decline. You're getting good at it."

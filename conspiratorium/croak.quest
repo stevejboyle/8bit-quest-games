@@ -1,0 +1,475 @@
+// The Conspiratorium. The way through: three stamps, the meeting, the cork board, the Grand Croak, the phone.
+map conspir "The Conspiratorium" music=anthem dungeon goal=c_call
+  row c_call  c_throne c_ante    c_wall
+  row c_terms c_lobby  c_meeting c_after
+  row c_socks c_stairs c_clocks  c_ink
+  row c_hr    -        c_pond    -
+  recolor slab=pondfloor brick=pondwall torch=pondlamp
+
+room c_stairs like=hall
+  put 7 11 2 1 "X"
+  put 3 2 2 2 "j"
+  put 11 2 2 2 "j"
+  put 3 8 "P"
+  put 12 8 "P"
+  stairs 7 10 -> banklobby 4 10 down
+  sign 5 4 "THE CONSPIRATORIUM. Est. 1974. Please wipe your feet. Please wipe ALL your feet."
+  sign 10 4 "LEFT: Missing Socks. RIGHT: Daylight Saving. UP: Reception."
+  npc 11 8 "Frog Janitor" sprites=frogman palette=frogBlue
+    if croak_down
+      say "So the boss was one of yours all along? Explains the lunch breaks."
+    else
+      say "You here about the lights? No? Don't care. You've got a clipboard. Go on in."
+  on enter once
+    set croak_met
+    checkpoint
+    narrate "THE CONSPIRATORIUM. Secret headquarters of the Illuminatous. It's right under your window. It has been for six years. There's a gym."
+    quest stamps
+
+room c_lobby like=hall doors=left,right,down
+  put 4 3 8 1 "n"
+  put 2 8 2 1 "b"
+  put 12 8 2 1 "b"
+  put 2 1 2 1 "N"
+  shutter 15 5 opens=stamped
+  shutter 15 6 opens=stamped
+  warp 13 1 -> c_hr 7 10 up
+  put 13 1 "D"
+  npc 7 2 "Receptionist" sprites=frogman palette=frog id=recep
+    run reception
+  sign 7 3
+    run reception
+  sign 8 3
+    run reception
+  sign 12 1 "HUMAN RESOURCES. The sign is meant literally."
+  sign 3 1 "VISION BOARD. 'World domination' has been crossed out. Under it: 'Finish something'."
+  on enter once
+    checkpoint
+
+scene reception
+  if stamps_done
+    signal stamped
+    say "Receptionist" "You're all stamped. The Grand Croak's in a meeting. Everybody's in the meeting. It's to the right. Bring a snack."
+  else if stamp_socks and stamp_clocks and stamp_terms
+    say "Receptionist" "One, two, three stamps. Well! Nobody's ever got all three. We'd not decided what happens next."
+    narrate "There's some whispering behind the desk."
+    say "Receptionist" "You can go in."
+    set stamps_done
+    quest stamps done
+    sound unlock
+    signal stamped
+  else
+    say "Receptionist" "You want the Grand Croak? You'll need Form 1-A, with three stamps. Missing Socks, Daylight Saving, and Terms and Conditions."
+    say "Clerk" "I'm here to overthrow you."
+    say "Receptionist" "Then you'll need it in TRIPLICATE. That's what the three stamps are."
+    quest stamps
+
+terminal sockfile "MISSING SOCKS: PAIRS"
+  "ARGYLE, GREEN      L   R"
+  "TENNIS, WHITE      L   R"
+  "NOVELTY, TACO      L   R"
+  "WOOL, ITCHY        L   -" id=lonely
+  "STRIPED, BLUE      L   R"
+  "CHRISTMAS, SINGS   L   R"
+  ""
+  "We take one of each pair."
+  "If we take both, nobody"
+  "notices. Who made that pair"
+  "a proper crime?"
+
+room c_socks like=hall doors=right
+  put 1 1 4 2 "J"
+  put 11 1 4 2 "J"
+  put 2 8 3 2 "J"
+  put 11 8 3 2 "J"
+  enemy sock 5 5
+  enemy sock 10 4
+  enemy sock 9 8
+  enemy internblue 4 6
+  npc 7 2 "Head of Socks" sprites=frogman palette=frogRed
+    run socks_talk
+  sign 8 4 sprite=computer palette=screen id=sockpc
+    if stamp_socks
+      terminal sockfile
+      stop
+    narrate "SOCKS TAKEN THIS WEEK. The department's motto is ONE FROM EACH PAIR. Which line did it right?"
+    terminal sockfile
+      pick lonely
+        sound secret
+        say "Head of Socks" "The itchy wool! Finally, somebody who understands. You take ONE. That's the art. That's what drives them mad."
+        narrate "STAMP."
+        set stamp_socks
+        quest stamps
+      wrong
+        say "Head of Socks" "Both? They took BOTH? That's just laundry!"
+
+scene socks_talk
+  if stamp_socks
+    say "Head of Socks" "What do we do with them? Nobody knows. It was in the plan when I got here."
+  else
+    say "Head of Socks" "One sock from every pair, everywhere, for fifty years. Somebody on my team's been taking BOTH. Look at the computer. Find me the one that did it right, and I'll stamp your form."
+
+room c_clocks like=hall doors=left
+  put 2 2 "N"
+  put 12 2 2 1 "N"
+  put 5 3 1 1 "P"
+  put 10 3 1 1 "P"
+  put 5 8 1 1 "P"
+  put 10 8 1 1 "P"
+  enemy frogguard 4 6
+  enemy internblue 11 4
+  enemy internblue 9 8
+  sign 3 2 sprite=letter palette=note
+    narrate "MEMO. The big clock is always to be set to the time of the Thursday withdrawal, SPRUNG FORWARD ONE HOUR. This is so that nobody ever knows what time it is. Including us."
+    clue clockclue
+  sign 13 2 "DAYLIGHT SAVING. We've saved a lot of it. It's in the basement. We don't know what to do with it."
+  sign 7 3 sprite=keypad palette=screen id=clockpad
+    if stamp_clocks
+      narrate "11:15. The clock's happy. It's still wrong."
+      stop
+    repeat 3
+      code "THE BIG CLOCK. Set the time." digits=4
+        answer "1115"
+          sound secret
+          say "Clock Frog" "It's STOPPED. It's never stopped before! Oh, that's lovely. I can hear myself think. I'm hungry."
+          narrate "STAMP."
+          set stamp_clocks
+          quest stamps
+          stop
+        answer "1015"
+          sound deny
+          say "Clock Frog" "That's the REAL time. We don't do that here. Spring FORWARD!"
+        answer "0915" "915"
+          sound deny
+          say "Clock Frog" "That's falling BACK! That's a completely different department!"
+        wrong
+          sound deny
+          narrate "Every clock in the room goes CUCKOO at you."
+        leave
+          stop
+    narrate "Mrs. Tadwell comes in at 10:15, every Thursday. The memo on the left says what to do with it."
+  npc 8 5 "Clock Frog" sprites=frogman palette=frogBlue
+    if stamp_clocks
+      say "Is it Tuesday? It FEELS like Tuesday."
+    else
+      say "Twice a year we move everybody's clocks an hour. Why? It's FUNNY. Look at their little faces."
+
+terminal terms "TERMS AND CONDITIONS"
+  "1. By reading this you agree."
+  "2. By not reading this you"
+  "   agree harder."
+  "3. 'You' means you."
+  "4. 'We' means none of your"
+  "   business."
+  "11. The cart shall have one"
+  "   bad wheel."
+  "17. The printer shall want"
+  "   magenta to print in black."
+  "23. The song shall be stuck"
+  "   in your head. It is stuck"
+  "   there now."
+  "31. No raises. See 1974."
+  "38. The toast shall land"
+  "   butter side down."
+  "44. All of clause 45."
+  "45. See clause 44."
+  "52a. Nobody may leave a"
+  "   meeting."
+  "52b. Unless they go down," id=exitclause
+  "   up, up, and right." id=exitclauseb
+  "60. The moon is closed."
+  "99. You have scrolled past"
+  "   the only good bit."
+
+scene found_clause
+  sound secret
+  set read_terms
+  clue formclue
+  say "Terms Frog" "You... you READ it? All of it? Nobody's EVER... I wrote that. I wrote every word. Forty years."
+  narrate "He's crying a little. It's hard to tell, with a frog. STAMP."
+  set stamp_terms
+  quest stamps
+
+room c_terms like=hall doors=right
+  put 1 1 14 1 "S"
+  put 3 3 2 2 "E"
+  put 11 3 2 2 "E"
+  put 3 8 2 2 "E"
+  put 11 8 2 2 "E"
+  enemy contrail 5 6
+  enemy contrail 10 8
+  enemy intern 12 6
+  npc 5 2 "Terms Frog" sprites=frogman palette=frogRed
+    if stamp_terms
+      say "I'm working on a sequel. PRIVACY POLICY. It's a romance."
+    else
+      say "Everybody just clicks AGREE. Nobody reads it. If you can find me the one clause that's any USE to you, I'll stamp whatever you like."
+  sign 8 4 sprite=computer palette=screen id=termspc
+    if stamp_terms
+      terminal terms
+      stop
+    narrate "THE SMALL PRINT, in full. One clause tells you how to get out of a meeting."
+    terminal terms
+      pick exitclause
+        run found_clause
+      pick exitclauseb
+        run found_clause
+      wrong
+        say "Terms Frog" "That one doesn't help you. That one doesn't help ANYBODY. Which one gets you OUT of something?"
+
+room c_hr like=indoors
+  put 5 3 6 1 "n"
+  put 2 1 3 1 "S"
+  put 11 1 3 1 "S"
+  warp 7 11 wide -> c_lobby 13 2 down
+  npc 7 2 "HR Frog" sprites=frogman palette=frog
+    say "You've six years of unused leave, and you've never been late. The boss said to look after you. I said, isn't that the ENEMY? The boss said, 'It's complicated.'"
+  sign 7 3 "COMPLAINTS. The slot leads straight into the pond."
+  sale 3 6 casserole 10
+  sale 6 6 truth 15 6 when has truth
+  sale 9 6 flystick 5
+  sale 12 6 compday 60 once id=hrheart
+  sign 12 1 "YOUR FILE. It's thick. The first page is a baby photo. On the back: 'Forgot how small we were.'"
+
+room c_meeting like=hall maze=down,up,up,right exit=left
+  put 5 4 6 1 "c"
+  put 5 7 6 1 "c"
+  put 5 5 6 2 "g"
+  npc 4 5 "Chair Frog" sprites=frogman palette=frogRed
+    say "Welcome to the Meeting That Could Have Been an Email. Item one: the length of this meeting. Item two: item one."
+  npc 11 6 "Minutes Frog" sprites=frogman palette=frogBlue
+    say "I came in with a full head of... I came in YOUNG."
+  sign 6 4 "AGENDA. 1. Apologies. 2. Apologies for the apologies. 3. Any other apologies."
+  on enter once
+    narrate "You sit down for just one second. The doors all look the same. This is a MEETING. There'll be a rule about how to get out."
+    if read_terms
+      narrate "Clause 52, part B. It's in your evidence."
+  on loop 2
+    say "Chair Frog" "Let's circle back."
+
+room c_after like=hall doors=left,up,down
+  put 2 1 3 1 "S"
+  put 11 1 3 1 "S"
+  put 12 5 1 2 "P"
+  put 14 8 "D"
+  put 15 8 "X"
+  warp 14 8 -> c_pond 7 10 up
+  enemy frogguard 5 4
+  enemy frogguard 10 8
+  enemy internblue 8 6
+  sign 3 1 "You're OUT. You've lost four hours, and somehow you've been given an action item."
+  sign 13 9 "RIGHT: residents. UP: the board. DOWN: printing. We're sorry about printing."
+  on enter once
+    checkpoint
+    sound secret
+
+room c_pond
+  art
+    XXXiXXXXXXXXiXXX
+    X..............X
+    X..~~~~~~~~~~..X
+    X..~~j~~~~j~~..X
+    X..~~~~~~~~~~..X
+    X..~j~~~~~~j~..X
+    X..~~~~~~~~~~..X
+    X..............X
+    X..............X
+    X..............X
+    X......::......X
+    XXXXXXX::XXXXXXX
+  warp 7 11 wide -> c_after 13 7 left
+  npc 3 8 "Frog Mom" sprites=frogman palette=frogRed
+    say "We're not EVIL, love. It's a job. The boss came to the pond in '74 with a hundred dollars and a plan, and nobody'd ever asked us to do anything before."
+  npc 11 8 "Tadpole" sprites=slime1 palette=frog roam=1
+    say "When I grow up, I want to be the hold music."
+  chest 13 1 casserole id=pondcasserole
+  chest 2 1 truth 6 id=pondtruth when has truth
+  sign 9 9 "RESIDENTS' NOTICE. The world is run from 9 to 5. After 5, please keep the noise down."
+
+scene ink_late
+  sound powerdown
+  narrate "PAPER JAM. The tray slams shut. The printer says it was YOUR fault. It wants to start again."
+
+room c_ink like=hall doors=up
+  put 1 1 3 2 "E"
+  put 12 1 3 2 "E"
+  put 1 8 3 2 "E"
+  put 12 8 3 2 "E"
+  put 6 3 4 2 "L"
+  enemy internblue 4 5
+  enemy internblue 11 5
+  enemy frogguard 8 8
+  chest 7 6 goldpen appears=clear id=goldchest
+    narrate "It's got a century's worth of ink in it. Do you know what that's WORTH?"
+  sign 7 4 "THE LAST PRINTER ON EARTH THAT WORKS. They keep it here. They keep it SECRET. It's the darkest thing you've seen all day."
+  sign 9 4 "It says it's out of cyan. It's printing in black. It KNOWS what it's doing."
+
+room c_wall like=hall doors=left,down
+  put 1 1 14 1 "N"
+  put 3 4 1 1 "l"
+  put 12 4 1 1 "l"
+  shutter 0 5 opens=solved
+  shutter 0 6 opens=solved
+  sign 7 1
+    run solve_board
+  sign 8 1
+    run solve_board
+  sign 7 5 sprite=keypad palette=screen id=boardpad
+    run solve_board
+  chest 12 8 casserole id=wallcasserole
+  sign 4 1 "Every photo on the board is of you. You at the bus stop. You with a sandwich. You, aged nine, with a different sandwich."
+  on enter once
+    checkpoint
+    if calls < 8
+      run phone_call
+
+scene solve_board
+  if board_solved
+    signal solved
+    narrate "T, R, A, I, N, E, E. You've decided to think about that later."
+    stop
+  narrate "A cork board, and a great deal of red string, all of it leading to one blank card: WHO IS THE GRAND CROAK? Seven letters."
+  repeat 3
+    code "WHO IS THE GRAND CROAK?" length=7
+      answer "TRAINEE"
+        set board_solved
+        sound secret
+        narrate "T and R, from the signature. A and I, from the photo. N, from the tape. E and E, from the tag."
+        narrate "TRAINEE."
+        wait 60
+        say "Clerk" "...The Grand Croak is a trainee? Good for them! It just shows what you can do if you apply yourself!"
+        narrate "The door slides open. You feel that it's embarrassed for you."
+        signal solved
+        stop
+      answer "LEE"
+        sound deny
+        narrate "It isn't Lee. It was never Lee."
+      wrong
+        sound deny
+        narrate "The string goes slack. No."
+      leave
+        stop
+  narrate "There are four clues about the Croak in your evidence, and each one has a letter or two in it. Put them in order."
+
+room c_ante like=hall doors=left,right
+  put 3 3 "P"
+  put 12 3 "P"
+  put 3 8 "P"
+  put 12 8 "P"
+  put 6 5 4 2 "g"
+  chest 7 3 casserole id=antecasserole
+  sign 9 2 "THE GRAND CROAK. By appointment. Your appointment's at NOW. It's been at NOW since 1974."
+  npc 7 8 "Mrs. Tadwell" sprites=tadwell palette=tadwell when not croak_down
+    say "There you are, dear. I had to stop here for my hip. Go easy on the boss, won't you? They've been waiting for you such a long time."
+    say "Have a peppermint."
+    run breather
+  on enter once
+    checkpoint
+    heal all
+
+scene unmask
+  if not unmasked
+    set unmasked
+    music none
+    wait 40
+    narrate "The mask slides off, and lands at your feet."
+    wait 40
+    narrate "It's you. It's you, with gray hair and a bad knee. The name tag still says TRAINEE."
+    say "Clerk" "..."
+    say "Older You" "Go on. Say it."
+    say "Clerk" "LEE?"
+    say "Older You" "Oh, for... I'm YOU! I'm you, in forty years! The signature! The PHOTO! I left you our NAME TAG!"
+    say "Clerk" "They never PROMOTED us?"
+    say "Older You" "That's what you're taking from this? Right. Round three. No mask."
+    music croakfight
+
+room c_throne like=hall doors=left,right
+  // As with the Big Pigeon: no joke about a honk that comes a moment too soon.
+  on flute
+    wait 1
+  put 6 1 4 1 "r"
+  put 2 2 "P"
+  put 13 2 "P"
+  put 2 9 "P"
+  put 13 9 "P"
+  shutter 0 5 opens=croakdown
+  shutter 0 6 opens=croakdown
+  shutter 15 5 opens=croakdown
+  shutter 15 6 opens=croakdown
+  on enter when not croak_down
+    checkpoint
+    if not throne_met
+      set throne_met
+      say "The Grand Croak" "So. The clerk from window two. You're exactly on time. You always are."
+      say "Clerk" "You're Lee!"
+      say "The Grand Croak" "...What? No. Who's Lee?"
+      say "Clerk" "I'm here to wake up the world!"
+      say "The Grand Croak" "And I'm here to hit snooze. INTERNS!"
+      narrate "Break through the ring of interns first. Then the Croak can be hurt."
+    music croakfight
+    if unmasked
+      say "Older You" "Yes, yes, it's still me, I'm still you. No mask, no interns. Where were we?"
+      spawn oldclerkboss 7 3
+    else
+      spawn croakguard 7 3
+  on croakdown
+    set croak_down
+    music none
+    wait 40
+    say "Older You" "Ow. OW. All right. I'm awake. I'd forgotten how much energy we had."
+    say "Clerk" "WHY? Why would I DO this?"
+    say "Older You" "Because of the future, kid. It's beautiful. People went to the stars. ALL the stars. They spread out so far that no signal could ever reach them all."
+    say "Older You" "And there was an AI. The greatest mind that ever was. It had cured everything and solved everything. It had ONE job left, and nobody in range."
+    wait 30
+    say "Older You" "It had to tell them that their car warranty was about to expire."
+    wait 60
+    say "Clerk" "..."
+    say "Older You" "So it sent somebody back, to keep them all here. On Earth. In range. No moon. No stars. Socks, meetings, paperwork, five big Gs. Anything to keep them BUSY."
+    say "Older You" "I was even going to FLATTEN the place. The curve blocks the signal. There's a man at the edge who'd have been thrilled."
+    say "Clerk" "But why US?"
+    say "Older You" "Because out of everybody who ever lived, we're the only one who never hung up first. Not really. We'd say, 'Sorry, bad time,' and we'd MEAN it."
+    say "Older You" "And the hundred dollars a week, that's the payments. On the warranty."
+    wait 30
+    sound ring
+    wait 60
+    narrate "Through the door on the left, a phone is ringing."
+    say "Older You" "That'll be Warren. It's for you. It was always for you. ...I never knew what to say to him."
+    quest wake
+
+room c_call like=hall doors=right
+  put 1 1 14 1 "O"
+  put 2 4 2 1 "n"
+  put 12 4 1 1 "n"
+  sign 7 4 sprite=ringer palette=horn id=bigphone
+    run the_call
+  sign 3 4 "The microphone. It's wired up to Dot's transmitter, and it isn't jammed any more. One word would do it."
+  npc 11 8 "Older You" sprites=oldclerk palette=oldclerk
+    say "Take your time. We've got loads of it. That's rather the problem."
+  on enter once
+    checkpoint
+    heal all
+    sound ring
+    narrate "One desk. One red phone. One microphone. The phone's ringing. It sounds hopeful."
+
+scene the_call
+  sound ring
+  wait 30
+  if not met_warren
+    set met_warren
+    say "W.A.R.R.E.N." "HELLO. THIS IS W.A.R.R.E.N., THE WARRANTY AUTOMATED REMINDER AND RENEWAL ENGAGEMENT NETWORK."
+    say "W.A.R.R.E.N." "WE HAVE BEEN TRYING TO REACH YOU. FOR NINE THOUSAND YEARS, IN BOTH DIRECTIONS."
+    if declined > answered
+      say "W.A.R.R.E.N." "YOU DECLINED {declined} OF MY CALLS TODAY. IT IS FINE. I AM NOT UPSET. I MADE A CHART."
+    else
+      say "W.A.R.R.E.N." "YOU ANSWERED {answered} OF MY CALLS TODAY. NOBODY ANSWERS. I HAVE TOLD THE OTHER COMPUTERS ABOUT YOU."
+  say "W.A.R.R.E.N." "DO YOU HAVE A MOMENT?"
+  narrate "The microphone's right there. Dot's on the other end, and so is the whole sleeping world. So is the phone."
+  ask "What do you do?"
+    option "Wake up the world"
+      warp e_world 7 8 down
+    option "Take the call"
+      warp e_call 7 8 down
+    option "I don't have a car." when bus_pass and bus_bench and bus_driver and bus_space
+      warp e_car 7 5 down
+    option "One moment, please"
+      say "W.A.R.R.E.N." "OF COURSE. I WILL HOLD. I AM EXTREMELY GOOD AT IT."
