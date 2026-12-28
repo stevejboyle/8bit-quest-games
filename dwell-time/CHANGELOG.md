@@ -2,6 +2,17 @@
 
 Spoilers.
 
+## 1.0.2
+
+Made and tested on engine 1.0.1, which has a fix of its own: the socks in the Smart Home get back up after a rest. Before, each one lay still for good after a few seconds. Progress saved in 1.0 and 1.0.1 carries on.
+
+**Fixed**
+
+- If you went to Gary before reading the ransom note, your own computer still sent you to Accounting, even on a later night.
+- After the escape, your own computer no longer shows the ransom note as if it were new.
+- A false Vera who "turns into a cloud of spam" is now really gone.
+- In developer mode, jumping to "The four Veras" or "Ledger" left you locked in until the trace ran out. Now you have keys. After "Monday", going back out through the closet no longer shuts you out: used again, the keypad and the computers open what they had opened.
+
 ## 1.0.1
 
 Made and tested on engine 0.4.0. Progress saved in 1.0 carries on.

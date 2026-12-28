@@ -7,7 +7,8 @@
 //   The four Veras: the missing number, as evidence
 //   The Smart Home: the Patch, and the missing hop as evidence
 // They leave out the four memos, Gary's report, the hidden rooms (kill -9, the Next-Gen Firewall, two hearts), training (one heart), Root, and the floor plans.
-// Chests and doors along the way are shut again. A jump doesn't remember opening them.
+// Chests and doors along the way are shut again. A jump doesn't remember opening them. So one that lands behind a locked door
+// brings keys to get out with, and a keypad or computer that has had its answer opens its door again when it's used.
 jump "Onto the Wire" loopback 7 6 down
   if not chapter
     time stop
@@ -35,6 +36,7 @@ jump "Dead Letter Office" counter 7 8 up
 jump "The four Veras" returns 7 2 up
   give sniffer quietly
   give postkey quietly
+  give creds 2 quietly
   set gary_lobby
   set resets = 2
   clue missing quietly
@@ -87,6 +89,7 @@ jump "The Counting House" lobby3 7 8 up
 jump "Ledger" hall3 7 2 up
   give restore quietly
   give vaultkey quietly
+  give creds 2 quietly
   set saw_beat
   set saw_rice
   set knows_beatrice

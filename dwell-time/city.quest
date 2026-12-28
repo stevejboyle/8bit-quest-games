@@ -224,12 +224,14 @@ room flat
 scene home_computer
   if core_done
     narrate "A reminder is blinking: INCIDENT REPORT DUE. It has to be written at the hospital, on the computer in the server room."
-  if not read_note
+  else if not read_note
     terminal ransomnote
     set read_note
     narrate "LONG WEEKEND. You've heard of them. They always strike on a holiday Friday."
-    narrate "You can start where it started: Accounting, at the hospital. East along the street."
-    stop
+    // Anyone who went to see Gary first has already started.
+    if not clue sender
+      narrate "You can start where it started: Accounting, at the hospital. East along the street."
+      stop
   if chapter >= 2 and not read_alert
     terminal archive
     set read_alert
