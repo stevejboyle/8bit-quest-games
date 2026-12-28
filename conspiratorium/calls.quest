@@ -16,7 +16,10 @@ scene phone_call
 scene phone_words
   if answered == 1
     say "Phone" "Hello! We've been trying to reach you about y-"
-    narrate "Mr. Hopkins looks over. You hang up."
+    if calls == 1
+      narrate "Mr. Hopkins looks over. You hang up."
+    else
+      narrate "Somebody looks over. You hang up."
   else if answered == 2
     say "Phone" "Hello! We've been trying to reach you about your c-"
     narrate "Something hoots. You drop the phone. When you pick it up, it's hold music."

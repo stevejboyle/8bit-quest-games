@@ -1,4 +1,5 @@
 // What there is to do, and what the clerk knows. Spoilers from top to bottom.
+// The journal shows only the last note that is true, so what to do first is written last.
 
 quest account "The $100 account"
   note "Mrs. Tadwell takes out $100 a week, and her balance never drops. Look her up in Records, left of your window. The door has a code." when not saw_ledger
@@ -11,18 +12,19 @@ quest bingo "Golden Lilypad Bingo"
   note "The back room has a five-letter door: B, I, N, G, O. One number for each. Listen to the callers." when seen_bingodoor
 
 quest parts "Four parts for Dot"
-  note "Dot can reach the whole world with four parts. You have {has hanger + has dish + has reel + has brain}."
-  note "* A dish, from Area 52. It's under the sand, next door to the gift shop in the Outskirts." when not has dish
-  note "* A tape, from the Moon. It's on the mesa in the Outskirts, on Stage 4." when not has reel
-  note "* A pigeon's brain, from Bird Works, in the north-east of town." when not has brain
+  note "You have all four. Take them to Dot's garage, on the north side of town."
+  note "You have {parts} of 4. Next: a pigeon's brain, from Bird Works, in the north-east of town." when not has brain
+  note "You have {parts} of 4. Next: a tape, from the Moon. It's on the mesa in the Outskirts, on Stage 4." when not has reel
+  note "You have {parts} of 4. Next: a dish, from Area 52. It's under the sand, near the gift shop in the Outskirts." when not has dish
+  note "You have {parts} of 4. Next: an antenna. Try the bingo hall, at the south end of town." when not has hanger
 
 quest towers "5G"
-  note "Five giant letter Gs. Switch them all off to cut the power at Bird Works. Off so far: {towers}."
-  note "* The hill, north of the bank" when not tower_hill
-  note "* The mini golf, south side of town" when not tower_golf
-  note "* The gas station, east side of town" when not tower_gas
-  note "* The mesa, in the Outskirts" when not tower_mesa
-  note "* The island, across the lake" when not tower_isle
+  note "Five giant letter Gs power Bird Works. They're all off."
+  note "Five giant letter Gs power Bird Works. Off: {towers}. Next: the island, across the lake." when not tower_isle
+  note "Five giant letter Gs power Bird Works. Off: {towers}. Next: the mesa, in the Outskirts." when not tower_mesa
+  note "Five giant letter Gs power Bird Works. Off: {towers}. Next: the gas station, east side of town." when not tower_gas
+  note "Five giant letter Gs power Bird Works. Off: {towers}. Next: the mini golf, south side of town." when not tower_golf
+  note "Five giant letter Gs power Bird Works. Off: {towers}. Next: the hill, north of the bank." when not tower_hill
 
 quest birds "Birds aren't real"
   note "The fence at Bird Works is down. It's in the north-east corner of Mildew Falls."
@@ -36,14 +38,16 @@ quest wake "Wake up the world"
   note "The phone is ringing." when croak_down
 
 quest stamps "Form 1-A"
-  note "Nobody sees the Grand Croak without three stamps. You have {stamp_socks + stamp_clocks + stamp_terms}."
-  note "* Missing Socks, left of the stairs" when not stamp_socks
-  note "* Daylight Saving, right of the stairs" when not stamp_clocks
-  note "* Terms and Conditions, left of the lobby" when not stamp_terms
+  note "You have all three stamps. Show them at Reception, up from the stairs."
+  note "You need three stamps. You have {stamp_socks + stamp_clocks + stamp_terms}. Next: Terms and Conditions, left of Reception." when not stamp_terms
+  note "You need three stamps. You have {stamp_socks + stamp_clocks + stamp_terms}. Next: Daylight Saving, right of the stairs." when not stamp_clocks
+  note "You need three stamps. You have {stamp_socks + stamp_clocks + stamp_terms}. Next: Missing Socks, left of the stairs." when not stamp_socks
 
 quest sheldon "The edge of the world"
-  note "Sheldon says the world is flat. Measure the hill in town, the mesa and the island in the lake. Taken: {flat_hill + flat_mesa + flat_isle}."
-  note "You have all three readings. Take them back to Sheldon, at the far south-east of the Outskirts." when flat_hill and flat_mesa and flat_isle
+  note "You have all three readings. Take them back to Sheldon, at the far south-east of the Outskirts."
+  note "Is the world flat? Readings: {flat_hill + flat_mesa + flat_isle} of 3. Next: the island in the lake." when not flat_isle
+  note "Is the world flat? Readings: {flat_hill + flat_mesa + flat_isle} of 3. Next: the mesa, up north in the Outskirts." when not flat_mesa
+  note "Is the world flat? Readings: {flat_hill + flat_mesa + flat_isle} of 3. Next: the hill in town, north of the bank." when not flat_hill
 
 quest larry "Larry's sandwich"
   note "Larry has been a lizard person since 1974 and hasn't been fed. He'd like a sandwich. The diner is on the main street." when not has sandwich

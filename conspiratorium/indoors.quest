@@ -14,16 +14,25 @@ room apartment like=indoors
     heal all
     sound heal
   sign 12 5
-    if bus_pass
-      narrate "A space on the table where your bus pass used to be."
-      stop
-    narrate "Your bus pass! Six years of stamps. The photo's from your first day. You look so hopeful."
-    set bus_pass
-    run count_bus
+    run pass_table
+  sign 13 5
+    run pass_table
+  sign 12 6
+    run pass_table
+  sign 13 6
+    run pass_table
   sign 5 2 sprite=ringer palette=phonep
     narrate "Your answering machine: YOU HAVE 4,016 NEW MESSAGES. They're all from the same number. You've been meaning to get to them."
   chest 12 8 casserole id=homecasserole
     narrate "Your mother sent it. In 2019."
+
+scene pass_table
+  if bus_pass
+    narrate "A space on the table where your bus pass used to be."
+    stop
+  narrate "Your bus pass! Six years of stamps. The photo's from your first day. You look so hopeful."
+  set bus_pass
+  run count_bus
 
 room garage like=indoors
   put 1 1 5 1 "N"
@@ -66,6 +75,8 @@ scene dot_talk
     run broadcast
   else if broadcast_failed and not pen_back
     say "Dot" "Under the BANK, listener! Where did you get that pen? Put the chain BACK!"
+  else if croak_down
+    say "Dot" "It was YOU? The whole time? I had your HAIRCUT on my BOARD! Listener, that is the best episode I've ever had."
   else if pen_back
     say "Dot" "What are you doing here? Go DOWN there! And if there's a snack table, take a photo."
   else if not has hanger

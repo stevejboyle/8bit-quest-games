@@ -93,12 +93,9 @@ room square like=street doors=left,right
   sign 7 3 "THE FOUNDERS' FOUNTAIN. Eleven founders and a frog. The plaque lists twelve founders."
   sign 3 8 sprite=busstop palette=bus "TOWN SQUARE. Buses to: Elm Street, the bank, and back."
   sign 2 9
-    if bus_bench
-      narrate "Your bench. It's got a dent the shape of you."
-      stop
-    narrate "A bench with a brass plaque: RESERVED FOR THE TRAINEE, WHO IS HERE EVERY SINGLE DAY. It was paid for by the bus company."
-    set bus_bench
-    run count_bus
+    run your_bench
+  sign 3 9
+    run your_bench
   npc 5 8 "Bus Driver" sprites=folk palette=driver
     if not bus_driver
       say "Hey, it's my regular! Six years, never missed one. You ever think about getting a car?"
@@ -113,6 +110,14 @@ room square like=street doors=left,right
   enemy sheeple 10 10
   sign 12 9 "SHEEPLE CROSSING. They walk in lines. They queue for other queues. A pen won't wake them."
   sign 3 2 "MILDEW FALLS. Twinned with nowhere. Nowhere has asked us to stop saying so."
+
+scene your_bench
+  if bus_bench
+    narrate "Your bench. It's got a dent the shape of you."
+    stop
+  narrate "A bench with a brass plaque: RESERVED FOR THE TRAINEE, WHO IS HERE EVERY SINGLE DAY. It was paid for by the bus company."
+  set bus_bench
+  run count_bus
 
 room gas like=street doors=left,up,down
   put 15 4 1 4 "T"
