@@ -445,6 +445,9 @@ room c_call like=hall doors=right
   sign 3 4 "The microphone. It's wired up to Dot's transmitter, and it isn't jammed any more. One word would do it."
   npc 11 8 "Older You" sprites=oldclerk palette=oldclerk
     say "Take your time. We've got loads of it. That's rather the problem."
+  // For a game finished in 1.0.1 or before, which left this open.
+  on enter when seen_wake or seen_call or seen_car
+    quest wake done quietly
   on enter once
     checkpoint
     heal all

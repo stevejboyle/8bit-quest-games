@@ -163,6 +163,16 @@ scene power_back
   change "z" "Z" in b_song
   narrate "The lights come back on, and so do the fences. The breaker's upstairs from the sound room, if you'd like another go."
 
+// The way out for anybody still behind the fence when the power comes back.
+scene fence_release
+  if power_dead or countdown left
+    narrate "EMERGENCY RELEASE. For staff who are slow. The fence is off already."
+  else
+    sound powerdown
+    change "Z" "z" in b_song
+    narrate "EMERGENCY RELEASE. For staff who are slow. The fence goes off, and something starts to tick."
+    countdown 40 "POWER" then power_back
+
 room b_song like=hall doors=left,up
   put 0 6 "X"
   lock 0 5 id=songdoor2
@@ -172,6 +182,10 @@ room b_song like=hall doors=left,up
   put 1 8 14 1 "Z"
   put 10 9 1 2 "Z"
   put 5 9 1 2 "Z"
+  sign 4 9 sprite=valve palette=horn id=release1
+    run fence_release
+  sign 6 9 sprite=valve palette=horn id=release2
+    run fence_release
   stairs 13 10 -> b_duct 12 8 up
   chest 2 10 compday id=birdheart
   enemy pigeon 4 3
@@ -222,6 +236,8 @@ room b_duct dark like=hall doors=none
     narrate "It was sitting on it. The Nest Egg opens the big door in the assembly hall."
     if not power_dead
       set power_dead
+      countdown stop
+      change "Z" "z" in b_song
       narrate "You also pull out every plug you can see. The fences won't be coming back."
   sign 7 9 "THE DUCT. Property of the goose. He was a good goose."
   on enter once

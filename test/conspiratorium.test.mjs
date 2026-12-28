@@ -3,6 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { compile } from '8bit-quest-engine/quest/compile.js';
 import { addScreens } from '8bit-quest-engine/engine/screens.js';
+import { entries } from '8bit-quest-engine/engine/journal.js';
+import { play } from '8bit-quest-engine/test/play/harness.mjs';
 import { files, run } from './routes/clerk.mjs';
 
 const all = Object.values(files).join('\n'), copy = (v) => JSON.parse(JSON.stringify(v));
@@ -64,8 +66,52 @@ test('it can be played to the end, with every answer to the last phone call', as
   const o = await played(1, { extras: true, endings: ['wake', 'call', 'car'] });
   assert.equal(o.t.w.state.vars.seen_wake + o.t.w.state.vars.seen_call + o.t.w.state.vars.seen_car, 3);
   for (const words of ['Will I need a robe?', 'THANK YOU FOR HOLDING. IT IS ALL I EVER WANTED TO SAY.', "I don't have a car.", 'SENIOR TRAINEE']) assert.ok([...o.said].some((s) => s.includes(words)), words);
+  assert.equal(o.t.slot.read().journal.wake, 'done');
   // The horn that finishes the last two bosses is never told that nobody needed it.
   assert.ok(![...o.said].some((s) => s.includes('HOOOONK')));
+});
+
+test('a game finished before 1.0.2 marks "Wake up the world" done when it is opened', async () => {
+  for (const [seen, room] of [['seen_wake', 'e_world'], ['seen_wake', 'e_stars'], ['seen_call', 'e_call'], ['seen_car', 'e_car'], ['seen_wake', 'c_call']]) {
+    const t = await play({ files, record: false, start: { room, x: 7, y: 8, vars: { croak_down: 1, met_warren: 1, [seen]: 1 }, journal: { wake: 'open' } } });
+    await t.step(60);
+    assert.equal(t.w.state.journal.wake, 'done', room);
+  }
+});
+
+test('the journal says what to do next, and how far along it is', () => {
+  const { game } = compile(files), note = (id, vars, ...items) => entries(game, { vars, items: Object.fromEntries(items.map((i) => [i, 1])), journal: { [id]: 'open' } })[0].lines.join(' ');
+  assert.match(note('parts', { parts: 0 }), /0 of 4.*bingo hall/);
+  assert.match(note('parts', { parts: 1 }, 'hanger'), /1 of 4.*Area 52/);
+  assert.match(note('parts', { parts: 3 }, 'hanger', 'dish', 'reel'), /3 of 4.*Bird Works/);
+  assert.match(note('parts', { parts: 4 }, 'hanger', 'dish', 'reel', 'brain'), /Dot's garage/);
+  assert.match(note('towers', {}), /hill/);
+  assert.match(note('towers', { towers: 4, tower_hill: 1, tower_golf: 1, tower_gas: 1, tower_isle: 1 }), /Off: 4.*mesa/);
+  assert.match(note('stamps', { stamp_socks: 1 }), /have 1.*Daylight/);
+  assert.match(note('stamps', { stamp_socks: 1, stamp_clocks: 1, stamp_terms: 1 }), /Reception/);
+  assert.match(note('sheldon', { flat_mesa: 1, flat_isle: 1 }), /2 of 3.*hill in town/);
+  assert.match(note('sheldon', { flat_hill: 1, flat_mesa: 1, flat_isle: 1 }), /back to Sheldon/);
+});
+
+test('nobody is shut in behind the live fence at Bird Works', async () => {
+  const items = { goldpen: 1, gaslamp: 1, redstring: 1 }, live = (t) => t.w.artOf(t.w.room)[8].includes('Z');
+  for (const [x, y] of [[4, 10], [6, 10]]) {
+    const { t, hand } = await run(1, { start: { room: 'b_song', x, y, dir: 'up', hp: 20, maxHp: 20, items }, until: () => true });
+    await hand.settle();
+    assert.ok(live(t));
+    assert.ok(!hand.plan((n) => n.y === 7), 'the fence is shut');
+    await hand.use('b_song', x, 9);
+    assert.ok(!live(t));
+    assert.ok(t.w.state.countdown);
+    assert.ok(hand.plan((n) => n.y === 7), 'the fence is open');
+  }
+  // The breaker's minute can still be running when the plugs are pulled, on a second trip down the stairs.
+  const { t, hand } = await run(1, { start: { room: 'b_duct', x: 3, y: 4, hp: 20, maxHp: 20, items, flags: { '@b_duct/on enter once': true }, countdown: { left: 1200, full: 2400, label: 'POWER', then: 'power_back' } }, until: () => true });
+  await hand.use('b_duct', 2, 3);
+  assert.equal(t.w.state.vars.power_dead, 1);
+  assert.equal(t.w.state.countdown, undefined);
+  await hand.room('b_song');
+  assert.ok(!live(t));
 });
 
 // What is left to do first after each jump.

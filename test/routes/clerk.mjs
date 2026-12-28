@@ -180,11 +180,13 @@ export async function run(seed, { endings = ['wake'], first = 'area', extras = f
   async function go(goal, what) {
     for (let tries = 0; ; tries++) {
       if (!t.free) { await settle(); if (t.ended) return; }
-      const path = plan(goal);
+      const path = plan(goal), shutIn = (id) => game.rooms[id].actors.some((a) => a.type === 'shutter' && a.opens === 'clear') && !F(`${id}/clear`);
+      // Came in to look at something, and the doors shut: have the fight, then carry on.
+      if (!path && shutIn(here()) && foes().length) { await clear(here()); continue; }
       if (!path) throw new Error(`no way from ${here()} ${mid()} to ${what}`);
       if (path.length === 1) { only(null); return; }
       // Going round in circles past a fight that shuts the doors: have the fight.
-      if (tries % 60 === 59) for (const id of [here(), path[Math.min(path.length - 1, 12)].room]) if (game.rooms[id].actors.some((a) => a.type === 'shutter' && a.opens === 'clear') && !F(`${id}/clear`)) { await clear(id); break; }
+      if (tries % 60 === 59) for (const id of [here(), path[Math.min(path.length - 1, 12)].room]) if (shutIn(id)) { await clear(id); break; }
       if (tries > 700) throw new Error(`never got from ${here()} ${mid()} to ${what}`);
       const id = here();
       for (let i = 1; i < path.length && i < 12; i++) {

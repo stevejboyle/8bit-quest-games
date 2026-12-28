@@ -57,6 +57,7 @@ room e_world
   enemy sheeple 6 10
   on enter
     set seen_wake
+    quest wake done quietly
     music none
     say "Clerk" "WAKE UP!"
     sound honk
@@ -100,6 +101,7 @@ room e_stars
   npc 4 5 "Frog Astronaut" sprites=frogman palette=frogBlue "Ribbit. Over."
   sign 9 5 sprite=busstop palette=bus "THE MOON. Buses every 40 minutes."
   on enter
+    quest wake done quietly
     narrate "Everybody left. In a good way. They're on the Moon, and past it, and past THAT. The farthest one's still going."
     narrate "You retired here. It IS dusty. The view's something, though. You came by bus."
     say "Frog Astronaut" "One small HOP. Never gets old."
@@ -114,6 +116,7 @@ room e_stars
     say "Clerk" "Will I need a robe?"
     run curtain
     if the_end
+      save
       finish "Everybody woke up." "Your call is important to us."
 
 scene survey_time
@@ -146,6 +149,7 @@ room e_call
   npc 12 9 "Receptionist" sprites=frogman palette=frog "What do I do with all these FORMS?"
   on enter
     set seen_call
+    quest wake done quietly
     music holding
     say "Clerk" "I've got a moment."
     wait 60
@@ -168,6 +172,7 @@ room e_call
     narrate "Some people go to the stars. Some people stay in and sort their socks. They're all there."
     run curtain
     if the_end
+      save
       finish "Thank you for holding." "Your warranty is now up to date."
 
 room e_car
@@ -192,6 +197,7 @@ room e_car
   npc 4 4 "Brenda" sprites=brenda palette=brenda "I could have told you that. Nobody asked."
   on enter
     set seen_car
+    quest wake done quietly
     music none
     say "Clerk" "I don't have a car."
     wait 120
@@ -219,4 +225,5 @@ room e_car
     narrate "It says: SENIOR TRAINEE."
     run curtain
     if the_end
+      save
       finish "You have been removed" "from our list."
