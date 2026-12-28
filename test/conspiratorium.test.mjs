@@ -42,6 +42,15 @@ test('every puzzle still adds up to its answer', () => {
   assert.deepEqual(['COO', 'CAW', 'TWEET', 'HONK'].map((w) => perch[w]), order);
 });
 
+test('no puzzle shows more or fewer blanks than its answer has', () => {
+  const asked = [...all.matchAll(/^( *)code "([^"]*)"(.*)\n((?:\1 .*\n)*)/gm)];
+  assert.equal(asked.length, 7);
+  for (const [, , text, options, body] of asked) {
+    const right = body.match(/answer "([^"]*)"/)[1], shown = [options.match(/(?:length|digits)=(\d+)/)?.[1], text.match(/_+/)?.[0].length];
+    for (const n of shown) if (n !== undefined) assert.equal(+n, right.length, text);
+  }
+});
+
 test('each dungeon has a Paper Clip for each of its plain locks', () => {
   const { game } = compile(files);
   for (const [id, file] of [['bingo', 'bingo'], ['area', 'area'], ['moon', 'moon'], ['birds', 'birds']]) {

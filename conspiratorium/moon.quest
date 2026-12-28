@@ -89,7 +89,7 @@ room m_set like=lunar
       narrate "THAT'S ONE SMALL HOP FOR A FROG. There isn't a dry eye in the pond."
       stop
     repeat 3
-      code "THAT'S ONE SMALL ____ FOR A FROG." length=8
+      code "THAT'S ONE SMALL (BLANK) FOR A FROG."
         answer "HOP"
           set cue_right
           sound secret
