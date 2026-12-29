@@ -12,6 +12,12 @@
     "color": "#4a2f6b"
   },
   {
+    "folder": "carluccis",
+    "blurb": "Don Carlucci dropped dead at his own birthday dinner, and he owed you forty bucks. It's 1934, the street is snowed shut, and you have until sunrise to find out which of the family is lying. All of them, for a start.",
+    "facts": ["Six endings", "Detective story", "Saves by itself"],
+    "color": "#3a3f4a"
+  },
+  {
     "folder": "lantern-hollow",
     "engine": "game",
     "blurb": "The village lantern has gone out, and the wilds are creeping closer. A tiny first adventure, with a sword, a cave and a boss.",

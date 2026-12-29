@@ -1,0 +1,516 @@
+// Act Two: the speakeasy, the wine cellar, and what the Don kept behind it. SPOILERS throughout.
+map club "The Blue Canary" music=swing
+  row c_booth c_bar   c_cards
+  row c_books c_floor c_dress
+map vault "The Wine Cellar" music=deep
+  row v_office v_racks
+  row v_casks  v_press
+  recolor torch=pitlamp
+
+song swing bpm=168
+  lead    a4 . c5 . d5 . e5 . | g5 . e5 . d5 . c5 . | d5 . . a4 . . c5 . | a4 . . . - - - -
+  lead    a4 . c5 . d5 . e5 . | a5 . g5 . e5 . d5 . | e5 . d5 c5 a4 . g4 . | a4 . . . - - e4 -
+  harmony - - e4 - - - e4 - | - - e4 - - - e4 - | - - f4 - - - f4 - | - - c4 - - - c4 -
+  bass    a2 . c3 . e3 . c3 . | a2 . c3 . e3 . g3 . | d3 . f3 . a3 . f3 . | a2 . g2 . e2 . g2 .
+  drums   k - h s k - h s
+song deep bpm=80
+  lead    - - - - a3 . c4 . | d#4 . . . d4 . . . | - - - - a3 . c4 . | g#3 . . . . . - -
+  bass    a1 . . . . . . . | f1 . . . . . . . | a1 . . . . . . . | e1 . . . . . . .
+  drums   h - - - - - s -
+song showdown bpm=160
+  lead    a4 . a4 c5 - a4 d5 - | d#5 . d5 . c5 . a4 . | a4 . a4 c5 - a4 e5 - | f5 . e5 . d#5 . e5 .
+  harmony e4 - - e4 - e4 - - | f#4 - - f#4 - f#4 - - | e4 - - e4 - e4 - - | a4 - g#4 - g4 - g#4 -
+  bass    a2 a2 - a2 c3 - a2 - | d3 d3 - d3 f3 - d3 - | a2 a2 - a2 c3 - a2 - | f3 . e3 . d#3 . e3 .
+  drums   k h s h k k s h
+
+item slugger "The Slugger" sprite=bat3 palette=slugger use=sword power=2
+  found "You got the Slugger! It lives under Flo's bar. It hits twice as hard as an umbrella, and it's no use at all in the rain."
+item boothkey "Booth Key" sprite=key palette=steel
+  found "You got the Booth Key! It opens the Don's private booth."
+item winekey "Wine Cellar Key" sprite=key palette=gold
+  found "You got the Wine Cellar Key! The door is at the end of the bar."
+shot corkshot sprite=pellet palette=slugger speed=1.6
+enemy rollkeg sprites=keg palette=kegp behavior=tumble speed=1 touch=1
+enemy frankie sprites=frankie1,frankie2 palette=frankie health=12 touch=2 behavior=pace speed=0.6 shoots=120 shot=corkshot spread=3
+  phase 6 speed=0.9 palette=frankieHot summons=rat:2
+    say "Frankie the Cork" "Okay. Now I'm sore."
+
+quest below "Under the floor"
+  note "Something played the Don's own record, lower down than the speakeasy. Ask Flo, at the bar, how to get there."
+  note "Flo wants two things first: who had the booth key, and how Lucky wins at cards. The booth is left of the bar. Lucky is right of it." when met_flo
+  note "I know how Lucky wins. Flo still wants to know who had the booth key. Hear all three men, then tell her." when cards_done and not booth_named
+  note "I have the booth key. Look in the Don's booth, left of the bar." when has boothkey and not clue record_gone
+  note "I've seen the booth. Flo still wants Lucky's trick. Play him, and watch where he looks." when clue record_gone and not cards_done
+  note "That's both of Flo's favors. Go and tell her." when clue record_gone and cards_done
+  note "Flo gave me her key. The wine cellar door is at the right end of the bar room." when has winekey
+  note "The Don's office is behind the wine racks. Pull the bottle from the year she said yes." when frankie_down
+  note "I'm in his office. There's a safe. The number is on the desk, if I read it right." when saw_office
+quest admirer "An admirer"
+  note "Somebody is leaving poems for Vivian, and not signing them. Found: {poems} of 3. The spelling is all his own."
+  note "Three poems, one speller. He's big, he's shy, and he guards a door. Go and see Big Paulie, upstairs." when poems >= 3
+
+clue bkey "Who had the booth key?"
+  note "Flo says only ONE of the three tells the truth."
+  note "MICKEY: I haven't got it." when heard_mickey
+  note "LENNY: I haven't got it." when heard_lenny
+  note "LUCKY: Lenny's got it." when heard_lucky
+  note "It was MICKEY. If he has it, only Lenny told the truth." when booth_named
+clue record_gone "An empty turntable"
+  note "The Don's phonograph and his record are gone from his booth.\nA slip in the dust:\nTAKEN DOWN BELOW, 4 PM.\nSIGNED, D.C."
+clue marker "Sal's marker"
+  note "I OWE LUCKY $4,000.\nS. CARLUCCI.\nThat's what the docks were for."
+clue roofbook "The church roof"
+  note "Lenny's books: the Don paid for the church roof six times. It's one roof."
+clue draught "A druggist's bill"
+  note "ONE TIN, SLEEPING DRAUGHT.\nFOR MY BAD NIGHTS. D.C.\nIt matches what was in the glass."
+clue letter "The Don's letter"
+  note "He staged it. He wanted to hear who'd talk over his body."
+  note "SOMEBODY AT MY TABLE IS SELLING ME. I'LL BE IN THE ICE HOUSE, UNDER THE CELLAR. COME AT FOUR. BRING A HAT."
+clue contract "A torn contract"
+  note "Vivian's. He tore it up himself, yesterday. He never told her."
+
+scene into_club
+  set act1_done
+  music none
+  narrate "ACT TWO. DOWNSTAIRS."
+  warp c_floor 7 9 up
+
+layout den
+  wwwLwwwffwwwLwww
+  wffffffffffffffw
+  wffffffffffffffw
+  wffffffffffffffw
+  wffffffffffffffw
+  ffffffffffffffff
+  ffffffffffffffff
+  wffffffffffffffw
+  wffffffffffffffw
+  wffffffffffffffw
+  wffffffffffffffw
+  wwwwwwwffwwwwwww
+layout pit
+  zzzizzzyyzzzizzz
+  zyyyyyyyyyyyyyyz
+  zyyyyyyyyyyyyyyz
+  zyyyyyyyyyyyyyyz
+  zyyyyyyyyyyyyyyz
+  yyyyyyyyyyyyyyyy
+  yyyyyyyyyyyyyyyy
+  zyyyyyyyyyyyyyyz
+  zyyyyyyyyyyyyyyz
+  zyyyyyyyyyyyyyyz
+  zyyyyyyyyyyyyyyz
+  zzzzzzzyyzzzzzzz
+
+room c_floor like=den
+  put 7 11 2 1 "Q"
+  put 4 3 8 5 "F"
+  put 1 9 2 1 "t"
+  put 13 9 2 1 "t"
+  put 1 2 1 1 "t"
+  warp 7 11 wide -> landing 7 2 down
+  npc 10 9 "Mickey" sprites=mickey palette=mickey id=mickey
+    if quest below and met_flo and not heard_mickey
+      set heard_mickey
+      clue bkey quietly
+      say "The booth key? I haven't got it."
+      narrate "I wrote that down."
+    else if booth_named
+      say "All right, all right. He told me: Mickey, forget you ever saw it. I'm no good at forgetting. It's the eyes."
+    else if heard_mickey
+      say "I told you. I haven't got it."
+    else
+      say "That record's coming from under US. I didn't know there was an under us. Ask Flo, at the bar. She knows everything. Straight up."
+  npc 5 4 "A Dancer" sprites=folk palette=patronA roam=1
+    "Is there something going on upstairs? Somebody said somebody fell over."
+  npc 10 5 "A Dancer" sprites=folk palette=patronB roam=1
+    "I come for the music. I stay because I can't find the door."
+  sign 1 2 "A brass plate on the table: CARLUCCI'S. OPENED 1909, THE SAME DAY SHE SAID YES."
+  sign 2 9 "Two gin glasses, one with lipstick. Nobody I knew. That made a nice change."
+  on enter once
+    narrate "Smoke, brass and bad gin. Forty people who hadn't heard the news."
+    say "Mickey" "You're Malloy, right? Do me a favor. Find out who's playing the boss's record. It's giving me the creeps."
+    quest below
+    save
+
+room c_bar like=den doors=left,right,down
+  put 1 1 10 1 "J"
+  put 3 4 7 1 "u"
+  put 11 1 "w"
+  put 11 2 "w"
+  put 13 1 2 2 "w"
+  put 11 3 "w"
+  put 13 3 2 1 "w"
+  put 12 1 "w"
+  npc 6 3 "Flo" sprites=flo palette=flo id=flo
+    run talk_flo
+  sign 6 4
+    run talk_flo
+  npc 3 8 "A Regular" sprites=folk palette=patronB
+    "Nonna Rosa sends a covered tray down for the Don every night, regular as church. You could set your watch by the meatballs."
+  lock 12 3 needs=winekey "The wine cellar door. It's locked. Flo wears the key round her neck."
+  stairs 12 2 -> v_casks 2 9 up
+  sign 13 9 sprite=poem palette=poemp id=poem_bar_paper when not poem_bar
+    set poem_bar
+    remove poem_bar_paper
+    run found_poem
+    narrate "Under a bar stool: VIVIAN, YOUR VOYCE IS LIKE A BELL. NOT A LOUD ONE. A NICE BELL."
+
+scene talk_flo
+  if has winekey
+    say "Flo" "End of the bar, mind the step. And Malloy? Moretti's had a man down there since ten. Bring my bat back."
+    stop
+  if clue record_gone and cards_done
+    say "Flo" "So the boss had it moved himself, and Lucky's been reading backwards all year. You're all right, Malloy."
+    say "Flo" "Here. This is the wine cellar. If there's an under under us, that's where it starts."
+    give winekey
+    say "Flo" "And take this. There's somebody down there, and he isn't here for the wine."
+    give slugger
+    stop
+  if not met_flo
+    set met_flo
+    say "Flo" "You want down to the wine cellar. Everybody wants something. I want two things."
+    say "Flo" "ONE. Somebody's been in the boss's booth. Mickey, Lenny or Lucky has the key. I'll tell you this much: only one of those three is telling the truth."
+    say "Flo" "TWO. Lucky, in the card room, hasn't lost a hand in a year. That's not luck. Find out how."
+    say "Flo" "Mickey's on the dance floor. Lenny's in the counting room, down and left. Lucky's right through there."
+    clue bkey quietly
+    stop
+  if booth_named
+    if not clue record_gone
+      say "Flo" "You've got the key. The booth's just there, on the left. Go and look."
+    else
+      say "Flo" "That's the booth. Now Lucky. Play him. Don't watch his hands, watch his eyes."
+    stop
+  if not (heard_mickey and heard_lenny and heard_lucky)
+    say "Flo" "Hear all three out about the booth key first: Mickey, Lenny and Lucky. It's in your EVIDENCE as you go."
+    stop
+  say "Flo" "You've heard all three. One's honest, two aren't. So who's got my key?"
+  ask "Who has the booth key?"
+    option "Mickey"
+      sound secret
+      set booth_named
+      say "Flo" "Sure. If it's Mickey, he's lying, Lucky's lying, and Lenny's the honest one. It's the only way it comes out."
+      say "Flo" "MICKEY! Give the man the key."
+      give boothkey
+    option "Lenny"
+      sound deny
+      say "Flo" "Then Mickey told the truth, and so did Lucky. That's two honest men. In here? Try again."
+    option "Lucky"
+      sound deny
+      say "Flo" "Then Mickey AND Lenny both told the truth. That's one too many. Try again."
+    option "Let me think"
+      say "Flo" "Take your time. The gin's not going anywhere. Nobody'll drink it."
+
+room c_booth like=den doors=right
+  put 9 1 1 10 "w"
+  put 9 5 1 2 "f"
+  put 3 4 4 4 "g"
+  put 4 2 "V"
+  put 6 2 2 1 "e"
+  lock 9 5 needs=boothkey "The Don's private booth. Locked."
+  put 9 6 "w"
+  sign 4 2
+    if clue record_gone
+      narrate "A clean square in the dust, where a phonograph used to be."
+    else
+      narrate "The Don's record table, and no phonograph on it. Just a clean square in the dust, and a slip of paper."
+      narrate "TAKEN DOWN BELOW, 4 PM. SIGNED, D.C. He'd moved it himself, eight hours before he died."
+      clue record_gone
+      narrate "A man packs his favorite record, and then drops dead? I'd known fellas pack for less of a trip."
+  sign 6 2 "A red velvet cushion with a dent in it the size of a Don."
+  sign 7 2 "A red velvet cushion with a dent in it the size of a Don."
+
+room c_cards like=den doors=left
+  put 5 3 7 6 "g"
+  put 7 5 2 1 "h"
+  put 12 5 "A"
+  npc 6 5 "Lucky" sprites=lucky palette=lucky dir=right id=lucky
+    run talk_lucky
+  sign 7 5
+    run talk_lucky
+  sign 8 5
+    run talk_lucky
+  npc 7 3 "A Loser" sprites=folk palette=patronA
+    "I sat right there, with my back to that big mirror, and he took me for eleven bucks. It's like he can see right through me."
+  sign 12 5
+    if mirror_covered
+      narrate "My coat, on Lucky's mirror. It never looked better."
+      stop
+    narrate "A big gilt mirror, on a stand. It was tilted down, at the back of the empty chair. It gave a lovely view of whatever you were holding."
+    ask "Hang your coat over it?"
+      option "Hang it up"
+        sound shut
+        change 12 5 "E"
+        set mirror_covered
+        narrate "Across the table, Lucky stopped smiling."
+      option "Leave it"
+        narrate "I left it. I looked tired in it, anyway."
+  sign 2 9 sprite=poem palette=poemp id=poem_cards_paper when not poem_cards
+    set poem_cards
+    remove poem_cards_paper
+    run found_poem
+    narrate "Folded in a hat: VIVIAN, IF YOU WAS A SANWICH I WOULD NOT EAT YOU. I WOULD JUST LOOK."
+
+scene talk_lucky
+  if quest below and met_flo and not heard_lucky
+    set heard_lucky
+    clue bkey quietly
+    say "Lucky" "Booth key? Lenny's got it. Everybody knows Lenny's got it."
+    narrate "I wrote that down."
+  if cards_done
+    say "Lucky" "No hard feelings. I'm taking up checkers."
+    stop
+  ask "Play a hand with Lucky?"
+    option "Deal me in"
+      if mirror_covered
+        say "Lucky" "I, uh. Sure. You got... it's a good hand. Or it's a bad hand. Is it?"
+        narrate "I had a pair of threes. I put on my best face. He looked past my shoulder, at my coat, and folded two kings."
+        sound secret
+        shake 10
+        set cards_done
+        say "Lucky" "Okay! Okay. It's the mirror. Don't tell the room. Take something. Take this, it's worth four thousand."
+        narrate "It was a marker. I OWE LUCKY $4,000. S. CARLUCCI. So that's what the docks were for."
+        clue marker
+        narrate "Now Flo could have her answer."
+      else
+        set hands = hands + 1
+        narrate "I had two aces and an honest face. He folded. The next hand I had nothing at all, and he raised me out of my chair."
+        if hands >= 2
+          narrate "He never once looked at his cards. He looked over my shoulder, at that big gold mirror."
+        else
+          narrate "Funny thing. He hardly looked at his own cards."
+    option "Not tonight"
+      say "Lucky" "Smart. Nobody's smart twice."
+
+room c_books like=den doors=right
+  put 1 1 6 1 "K"
+  put 5 4 4 1 "U"
+  npc 6 3 "Lenny" sprites=lenny palette=lenny id=lenny
+    run talk_lenny
+  sign 6 4
+    run talk_lenny
+  sign 1 1 "Ledgers, 1909 to now. The first says ONE RESTAURANT, ONE WIFE, ONE STOVE. ALL PAID FOR."
+
+scene talk_lenny
+  if quest below and met_flo and not heard_lenny
+    set heard_lenny
+    clue bkey quietly
+    say "Lenny" "The booth key? I haven't got it. I don't get out of this chair."
+    narrate "I wrote that down."
+    stop
+  ask "Ask Lenny about..."
+    option "The Don's money"
+      say "Lenny" "It comes in dirty and it goes out holy. That church roof's been paid for six times. It's ONE roof."
+      narrate "So that was what the good Father didn't want to do the arithmetic on."
+      clue roofbook
+    option "Sal"
+      if clue marker
+        say "Lenny" "Four thousand to Lucky? He told ME it was for a boat."
+      else
+        say "Lenny" "He's got expenses. I write 'expenses'. I don't ask."
+    option "The Don"
+      say "Lenny" "He's got an office somewhere under the wine. I never saw it. He told me once, the way in is the year she said yes. He gets soft around the holidays."
+    option "Nothing"
+      say "Lenny" "Then you're costing me eleven cents a minute."
+
+room c_dress like=den doors=left
+  put 3 2 2 1 "k"
+  put 7 2 "A"
+  put 11 2 3 1 "e"
+  put 5 5 6 3 "g"
+  sign 7 2 "Vivian's dressing table. There's a list tucked in the frame. THINGS TO PACK: 1, EVERYTHING."
+  sign 12 8 sprite=poem palette=poemp id=poem_dress_paper when not poem_dress
+    set poem_dress
+    remove poem_dress_paper
+    run found_poem
+    narrate "Under the door: VIVIAN, I LIKE WHEN YOU SING. I STAND BY THE DOOR SO I CAN HEER IT. I DONT EVEN MIND THE STANDING."
+  sign 3 2 "Costumes. Feathers, sequins, one sensible traveling coat."
+  sign 4 2 "Costumes. Feathers, sequins, one sensible traveling coat."
+
+scene found_poem
+  set poems = poem_bar + poem_cards + poem_dress
+  sound coin
+  quest admirer
+  narrate "A poem, on butcher's paper, with a heart on it. Not signed."
+
+room v_casks like=pit doors=right
+  put 1 1 14 1 "G"
+  put 5 3 1 3 "G"
+  put 10 6 1 4 "G"
+  put 5 8 1 3 "G"
+  stairs 2 10 -> c_bar 12 5 down
+  enemy rollkeg 7 2
+  enemy rollkeg 12 3
+  enemy rat 8 8
+  enemy rat 12 8
+  sign 1 7 "Chalked on the wall: MIND THE BARRELS. Under it, in another hand: THEY WON'T MIND YOU."
+  on enter once
+    narrate "Something heavy was rolling in the dark. Then something else. Somebody had been kicking the wedges out."
+
+room v_press like=pit doors=left,up
+  put 1 1 3 1 "G"
+  put 12 1 3 1 "G"
+  put 1 10 3 1 "G"
+  put 12 10 3 1 "G"
+  shutter 0 5 opens=clear
+  shutter 0 6 opens=clear
+  shutter 7 0 wide opens=clear
+  enemy frankie 7 3
+  on enter when not frankie_down
+    checkpoint
+    music showdown
+    if not met_frankie
+      set met_frankie
+      say "Frankie the Cork" "You ain't Sal."
+      narrate "I said people kept telling me that."
+      say "Frankie the Cork" "He owes Mr. Moretti some papers for some docks. You got the papers?"
+      narrate "I had an umbrella, a borrowed bat, and forty bucks coming."
+      say "Frankie the Cork" "Wrong answer."
+  on clear
+    set frankie_down
+    music deep
+    say "Frankie the Cork" "Okay... okay. I never seen the boss dead. I never seen him alive. I been down here since ten, and all I heard was MUSIC."
+    narrate "I asked him from where. He pointed at the floor."
+    heal all
+    narrate "I got my wind back. The way north was open."
+    save
+
+room v_racks like=pit doors=down,left
+  put 0 5 1 2 "z"
+  put 2 3 "I"
+  put 5 3 "I"
+  put 9 3 "I"
+  put 12 3 "I"
+  sign 7 5 "A brass plate, set in the floor: I NEVER SELL THE BOTTLE FROM THE YEAR SHE SAID YES. IT OPENS MORE THAN A GOOD EVENING."
+  sign 2 3
+    set pulled = 1899
+    run pull_bottle
+  sign 5 3
+    set pulled = 1909
+    run pull_bottle
+  sign 9 3
+    set pulled = 1919
+    run pull_bottle
+  sign 12 3
+    set pulled = 1929
+    run pull_bottle
+
+scene pull_bottle
+  if panel_open
+    narrate "A rack of {pulled}. The way in was open, on the left."
+    stop
+  narrate "A rack of {pulled}."
+  ask "Pull a bottle out?"
+    option "Pull it"
+      if pulled == 1909
+        sound unlock
+        shake 40
+        change 0 5 1 2 "y"
+        change 15 5 1 2 "f" in v_office
+        set panel_open
+        sound secret
+        narrate "It didn't come out. It leaned, like a lever, and something in the wall went CLUNK. The left wall slid back."
+      else
+        sound deny
+        narrate "It was just a bottle. Something small and furry didn't like being disturbed."
+        spawn rat 7 9
+        narrate "The year she said yes. There was a brass plate about that on the dance floor, and a sign out in the snow."
+    option "Leave it"
+      narrate "I put my hand back in my pocket, where I could keep an eye on it."
+
+room v_office like=den doors=none
+  put 1 1 4 1 "K"
+  put 5 4 6 4 "g"
+  put 7 4 2 1 "U"
+  put 11 1 "M"
+  put 13 2 "O"
+  sign 7 4
+    run dons_desk
+  sign 8 4
+    run dons_desk
+  sign 13 2 "A house telephone, next to an old phonograph horn. No record. The line goes up to the dining room, and somewhere else besides."
+  sign 1 1 "Forty years of birthday cards. All kept. All from the same four people."
+  sign 11 1
+    run dons_safe
+  stairs 6 6 -> u_shaft 4 4 down appears=hatch
+  on enter once when act2_done and not quest halfpast
+    run into_tunnels
+  on enter once
+    set saw_office
+    narrate "A desk, a carpet, a safe. No windows. It smelled of cigars and lemon cookies."
+    narrate "Under my feet the record was still playing, clearer now."
+
+scene dons_desk
+  set saw_desk
+  narrate "A note, taped to the blotter: SAFE. FOUR NUMBERS. SAME AS WHAT I OWE THE GUMSHOE, DOWN TO THE PENNY."
+  narrate "SO I'LL NEVER FORGET IT. AND I'LL NEVER PAY IT."
+
+scene dons_safe
+  if safe_open
+    narrate "Empty now, apart from the note that said NICE TRY."
+    stop
+  code "Four numbers. What the Don owes me, to the penny." digits=4
+    answer "4000" "0040"
+      set safe_open
+      sound unlock
+      run act_two_end
+    wrong
+      sound deny
+      narrate "No good. He owed me forty dollars, and no cents."
+    leave
+      narrate "It wasn't in a hurry. I was."
+
+scene act_two_end
+  narrate "Forty dollars and no cents. 4000. It clicked open like it was laughing at me."
+  narrate "On top, an envelope with my name on it. I thought: at last. Inside was a note. It said NICE TRY."
+  narrate "Under it, a contract, torn in half. VIVIAN VALE. He'd let her go yesterday. He just hadn't told her."
+  clue contract
+  narrate "Under that, a druggist's bill. ONE TIN, SLEEPING DRAUGHT. FOR MY BAD NIGHTS. D.C."
+  clue draught
+  narrate "And at the bottom, a letter."
+  say "The Letter" "MALLOY. IF YOU'RE READING THIS, YOU'RE AS GOOD AS THEY SAY, AND I'M NOT AS DEAD AS THEY SAY."
+  say "The Letter" "SOMEBODY AT MY TABLE IS SELLING ME. SO I'LL LIE DOWN A WHILE, AND HEAR WHAT GETS SAID OVER ME. THEN I'LL KNOW WHO."
+  say "The Letter" "I'LL BE IN THE ICE HOUSE, UNDER THE CELLAR. COME AT FOUR. BRING A HAT. IT'S COLD."
+  clue letter
+  narrate "Chalk in the glass. A priest shooing everybody off. A body that was still warm. The old goat had thrown his own funeral to see who'd cry."
+  wait 40
+  sound ring
+  wait 30
+  sound ring
+  narrate "The house telephone rang. I picked it up."
+  say "Sal" "Malloy? He's gone. Pop. The body. There's nothing here but the tablecloth."
+  narrate "I nearly told him. I nearly said, relax, kid, your father's downstairs, playing records."
+  music record
+  wait 200
+  narrate "I could hear it through the floor. That slow, sad waltz."
+  music none
+  sound thud
+  wait 120
+  narrate "And then I couldn't."
+  narrate "It stopped in the middle of a note."
+  set act2_done
+  run into_tunnels
+
+jump "The speakeasy" c_floor 7 9 up
+  set act1_done
+  quest below quietly
+jump "Flo's favors" c_bar 7 8 up
+  set met_flo
+  clue bkey quietly
+jump "The wine cellar" v_casks 2 9 right
+  set heard_mickey
+  set heard_lenny
+  set heard_lucky
+  set booth_named
+  give boothkey quietly
+  clue record_gone quietly
+  set mirror_covered
+  set cards_done
+  clue marker quietly
+  give winekey quietly
+  give slugger quietly
+jump "The wine racks" v_racks 7 9 up
+  set met_frankie
+  set frankie_down
+jump "The Don's office" v_office 12 6 left
+  set panel_open

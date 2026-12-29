@@ -1,0 +1,460 @@
+// Act One: the street, the ground floor, the alley, and the top of the stairs.
+map outside "Mulberry Street" music=noir snow
+  row street
+map ground "Carlucci's" music=supper
+  row -      kitchen pantry
+  row lounge dining  stage
+  row coats  foyer   hall
+map back "The Alley" music=trouble snow
+  row alley
+map cellar "The Cellar Stairs" music=hush
+  row landing
+
+layout salon
+  wwwLwwwffwwwLwww
+  wffffffffffffffw
+  wffffffffffffffw
+  wffffffffffffffw
+  wffffffffffffffw
+  ffffffffffffffff
+  ffffffffffffffff
+  wffffffffffffffw
+  wffffffffffffffw
+  wffffffffffffffw
+  wffffffffffffffw
+  wwwwwwwffwwwwwww
+layout scullery
+  wwwLwwwccwwwLwww
+  wccccccccccccccw
+  wccccccccccccccw
+  wccccccccccccccw
+  wccccccccccccccw
+  cccccccccccccccc
+  cccccccccccccccc
+  wccccccccccccccw
+  wccccccccccccccw
+  wccccccccccccccw
+  wccccccccccccccw
+  wwwwwwwccwwwwwww
+
+room street
+  art
+    NNNNNNNNNNNNNNNN
+    NNvNNvNNNNvNNvNN
+    NNNNNNNNNNNNNNNN
+    NNvNNvNNNNvNNvNN
+    NNNNNNNQQNNNNNNN
+    nnnlnnnnnnnnlnnn
+    nnnnnnnnnnnnnnnn
+    nnnnnnnnnnnnnnnn
+    aaaaaaaaaaaaaaaa
+    aaaaaaaaaaaaaaaa
+    aaaaaaaaaaaaaaaa
+    NNNNNNNNNNNNNNNN
+  sign 5 5 "CARLUCCI'S. 214 Mulberry Street. Fine dining since 1909. Under that, in chalk: CLOSED, PRIVATE PARTY."
+  sign 10 5 "Tonight: MISS VIVIAN VALE sings. All season long."
+  warp 7 4 wide -> foyer 7 9 up
+
+room foyer like=salon doors=up,left,right
+  put 7 11 2 1 "q"
+  put 6 7 4 3 "g"
+  put 1 1 2 1 "e"
+  sign 4 4 sprite=openbook palette=paper
+    if clue book
+      narrate "Nine o'clock. FR. D., alone with the boss. One hour. No calls."
+      stop
+    narrate "The reservation book, open to tonight. 6:00, RICCI, PARTY OF 4. 9:00, FR. D., ALONE WITH THE BOSS, 1 HR, NO CALLS. 11:00, FAMILY."
+    if not don_dead
+      narrate "None of my business. Yet."
+      stop
+    ask "Which line stands out?"
+      option "6:00, Ricci, for 4"
+        narrate "Four Riccis walked in, and four Riccis walked out. I looked again."
+      option "9:00, Fr. D., alone"
+        narrate "An hour alone with the Don, three hours before he died. Somebody wrote it down so they wouldn't forget. I wouldn't, either."
+        clue book
+      option "11:00, the family"
+        narrate "That one I'd seen for myself. I looked again."
+      option "Nothing"
+        narrate "Maybe later."
+  sign 12 2 sprite=phone palette=phonep
+    if don_dead
+      narrate "Dead. It was that kind of night."
+    else
+      narrate "A pay telephone. I had nobody to call, and no nickel."
+  put 11 8 "u"
+  on enter when act2_done and quest below
+    quest below done quietly
+  sign 11 8 "A bowl of matchbooks. CARLUCCI'S, 214 MULBERRY STREET."
+  sign 7 11 "Snow had drifted up to the handle. Nobody was coming in. Nobody was getting out."
+  sign 8 11 "Snow had drifted up to the handle. Nobody was coming in. Nobody was getting out."
+  on enter once
+    sound shut
+    narrate "The door blew shut behind me. Music, garlic, forty people pretending not to look at me."
+    narrate "The party was straight ahead."
+  on step 0 5 1 2 when not don_dead
+    narrate "The coat check girl had gone home. I kept my coat. I keep it even at the beach."
+    walk hero right 1
+  on step 15 5 1 2 when not don_dead
+    narrate "A very large man shook his head at me, very slowly. The party was the other way."
+    walk hero left 1
+
+room coats like=salon doors=right
+  put 1 1 14 1 "k"
+  put 2 1 "7"
+  put 2 2 "8"
+  put 6 2 1 9 "x"
+  put 6 5 1 2 "f"
+  put 1 9 2 1 "k"
+  shutter 6 5 opens=cageopen
+  shutter 6 6 opens=cageopen
+  sign 7 4 sprite=lock palette=steelobj
+    if cage_open
+      signal cageopen
+      narrate "The lock hung open."
+      stop
+    quest cage
+    narrate "A note: GONE HOME, SNOW'S BAD. IF YOU NEED YOUR COAT, THE LOCK IS THE NUMBER ON THE FRONT OF THE BUILDING. XO, DOLORES."
+    code "Dolores's lock." digits=3
+      answer "214"
+        set cage_open
+        sound unlock
+        signal cageopen
+        quest cage done
+        narrate "214 Mulberry Street. Dolores, you're a peach."
+      wrong
+        sound deny
+        narrate "It didn't budge. The number on the front of the building. I'd walked right past it."
+      leave
+        narrate "It wasn't going anywhere. Neither was I."
+  treasure 2 7 umbrella
+  on step 5 5 1 2 once when cage_open and not clue coat
+    narrate "Drip. Drip. One of the coats on the back wall was making a puddle."
+  sign 2 1
+    narrate "Tag 12. A camel coat, S. CARLUCCI. It was wet right through, with snow still melting in the cuffs."
+    if not clue coat
+      narrate "Funny coat, for a fella who never left the table."
+      clue coat
+  sign 4 1 "Tag 7. A black coat, FR. DOMINIC. Dry as a sermon. There's a peppermint in the pocket."
+  sign 5 3 sprite=suitcase palette=suitred
+    narrate "Tag 31. A red suitcase, V. VALE. Packed in a hurry, by somebody with a lot of shoes."
+    if not clue ticket
+      narrate "Tucked in the lid: one ticket to Chicago, one way, on the 6:15 this morning."
+      clue ticket
+  sign 9 1 "Forty coats, forty hats. Four of them have a gun in the pocket. I didn't touch those."
+
+room dining like=salon
+  put 4 4 8 3 "t"
+  put 6 1 4 2 "g"
+  npc 7 3 "Don Carlucci" sprites=don palette=don id=don when not don_dead
+    "Eat! Drink!"
+  sign 7 3 sprite=body palette=shroud when act2_done and not act3_done
+    "A tablecloth, with nobody under it."
+  sign 7 3 sprite=body palette=shroud id=thebody when don_dead and not act2_done
+    narrate "Don Carlucci, under his own tablecloth."
+    if not clue glass
+      narrate "I reached for the cloth. Sal cleared his throat. I reached for the glass instead."
+      narrate "One swallow of red left, and something chalky at the bottom. I sniffed it. Nothing. No almonds, no nothing."
+      clue glass
+    else
+      say "Sal" "I said leave him be."
+  npc 5 3 "Sal" sprites=sal palette=sal id=sal when not act3_done
+    run talk_sal
+  npc 5 3 "Sal" sprites=sal palette=sal id=sal4 when act3_done
+    run last_sal
+  npc 10 3 "Father Dominic" sprites=dominic palette=dom id=dominic4 when act3_done
+    run last_dominic
+  npc 12 4 "Vivian" sprites=vivian palette=viv dir=left id=vivian4 when act3_done
+    run last_vivian
+  npc 12 7 "Big Paulie" sprites=paulie palette=paulie dir=left id=paulie4 when act3_done
+    run last_paulie
+  npc 3 4 "Nonna Rosa" sprites=nonna palette=nonna dir=right id=nonna4 when act3_done
+    run last_nonna
+  sign 7 3 sprite=bigchair palette=chairp id=thechair when act3_done
+    run take_chair
+  on enter when act3_done and not quest sunrise
+    run into_sunrise
+  npc 10 3 "Father Dominic" sprites=dominic palette=dom id=domtable when not don_dead
+    "Bless you."
+  npc 13 4 "Vivian" sprites=vivian palette=viv id=vivtable when not don_dead
+    "Shh, sugar."
+  npc 2 3 "Nonna Rosa" sprites=nonna palette=nonna id=nonnatable when not don_dead
+    "Sit."
+  put 5 6 "3"
+  put 9 6 "6"
+  sign 5 6 "Veal, half eaten. Soup, not touched. Somebody will hear about that soup."
+  sign 9 6 "A birthday cake with sixty candles. Nobody ever blew them out. They burned down by themselves."
+  on enter when act2_done and quest below
+    quest below done quietly
+  on enter when not don_dead
+    run last_toast
+  on enter once when don_dead
+    run hired
+
+scene last_toast
+  walk hero up 2
+  say "Don Carlucci" "Malloy! You came for your forty bucks. On my BIRTHDAY!"
+  narrate "The whole table laughed. That's how you knew he was the Don."
+  say "Don Carlucci" "You'll get it. First, a toast. Everybody up!"
+  music none
+  say "Don Carlucci" "To family. You find out who they are when the wine runs out."
+  wait 40
+  sound chime
+  narrate "Somewhere a clock struck midnight. He drank it down."
+  wait 50
+  say "Don Carlucci" "Huh."
+  shake 30
+  sound thud
+  narrate "He went over like a tree that had made up its mind."
+  say "Vivian" "Is this part of it? Is he... somebody tell me this is part of it."
+  say "Father Dominic" "Stand back! Everyone, stand back. Give the man his peace."
+  narrate "Carlucci owed me forty bucks. Now he was dead, and I still wanted my forty bucks."
+  set don_dead
+  warp dining 7 9 up
+
+scene hired
+  music supper
+  narrate "An hour later. The guests had been shut in the ballroom. The family stayed."
+  walk hero up 1
+  say "Sal" "Phone's out. Street's shut. Nobody leaves until sunrise, and that includes you."
+  say "Sal" "My father said you find things out. So find out. Somebody in this building killed him, and I want a name when the sun comes up."
+  narrate "I said that would be forty bucks."
+  say "Sal" "..."
+  say "Sal" "Another forty."
+  narrate "I like a man who grieves in round numbers."
+  quest killer
+  clue s_nonna quietly
+  clue s_paulie quietly
+  clue s_dominic quietly
+  clue s_vivian quietly
+  clue s_sal quietly
+  narrate "Five people stood close enough to that glass. I wrote them down with the EVIDENCE. Press START, then UP, and keep going, to look at it."
+  save
+
+room stage like=salon doors=left,down
+  put 1 1 14 1 "r"
+  put 5 2 6 2 "g"
+  put 10 3 "1"
+  put 11 3 "2"
+  put 2 8 2 1 "t"
+  put 12 8 2 1 "t"
+  npc 7 3 "Vivian" sprites=vivian palette=viv id=vivian when not act3_done
+    run talk_vivian
+  npc 5 4 "Big Paulie" sprites=paulie palette=paulie id=paulielate when act2_done and not act3_done
+    if not don_found
+      say "Miss Vivian asked me to turn the pages. I don't know when. I just turn 'em."
+    else
+      run late_paulie
+  sign 8 3 sprite=micstand palette=steelobj "A microphone. It was still on. I said something smart into it. Nobody laughed."
+  sign 10 3 "The sheet music says MOONLIGHT ON MULBERRY. It stops in the middle, at a wine stain."
+  sign 11 3 "The sheet music says MOONLIGHT ON MULBERRY. It stops in the middle, at a wine stain."
+
+room lounge like=salon doors=right
+  put 1 1 3 1 "e"
+  put 12 1 2 1 "K"
+  put 5 4 6 4 "g"
+  put 7 5 2 1 "t"
+  npc 4 7 "Father Dominic" sprites=dominic palette=dom id=dominic when not act3_done
+    run talk_dominic
+  sign 7 1 sprite=portrait palette=portraitp
+    narrate "A painting of a woman with kind eyes and a baby on her knee. LUCIA CARLUCCI, WITH SALVATORE. 1910."
+    narrate "Under it, smaller: ROSA'S ONLY DAUGHTER. HIS ONLY WIFE. They say hers was the only word the Don ever kept."
+    set saw_portrait
+  sign 12 1 "Forty bottles, and a sign: FOR MEDICINAL USE. Prohibition's been over a year. Some habits are hard to break."
+  sign 13 1 "Forty bottles, and a sign: FOR MEDICINAL USE. Prohibition's been over a year. Some habits are hard to break."
+  sign 7 5 "An ashtray, with one cigar, half smoked. Two chairs, pulled close. Somebody had a long talk here."
+
+room kitchen like=scullery doors=down,right
+  put 1 1 2 1 "K"
+  put 3 0 "Q"
+  put 4 1 1 1 "K"
+  put 9 1 4 1 "S"
+  put 4 5 7 1 "u"
+  npc 10 2 "Nonna Rosa" sprites=nonna palette=nonna id=nonna when not act3_done
+    run talk_nonna
+  put 5 5 "4"
+  sign 5 5
+    if not fed
+      say "Nonna Rosa" "Hands! You touch nothing in my kitchen until you eat."
+      stop
+    narrate "Tonight's slips, on a spike. TABLE ONE, VEAL. TABLE ONE, SOUP, AGAIN. PAULIE, LASAGNA, 11:40. PAULIE, SECOND PLATE, 11:45."
+    if not clue slip
+      narrate "Quite an appetite, for a man who never left his door."
+      clue slip
+  put 8 5 "5"
+  sign 8 5
+    if don_found
+      narrate "There'd been a covered tray here, for later. Now there was a clean ring on the counter, and no tray."
+      clue tray
+      stop
+    narrate "A supper tray, covered, laid for one. It was still warm."
+    say "Nonna Rosa" "For later. Leave it."
+  put 10 5 "$"
+  on enter once when act3_done and not clue cookies
+    narrate "Lemon. The whole kitchen smelled of it. There was a plate of cookies on the end of the counter, still warm."
+  sign 10 5
+    if act3_done
+      narrate "Lemon cookies, still warm. I ate one. Then I looked at the crumbs on my coat for a long time. I'd seen those before. On a blanket."
+      clue cookies
+    else if fed
+      narrate "Nonna Rosa's lemon cookies. I had one. For the case."
+    else
+      say "Nonna Rosa" "Not until you eat a real meal."
+  sign 12 1 "Pots, drying. She'd washed everything. She'd washed things that weren't dirty."
+  warp 3 0 -> alley 7 4 down
+  on enter when act2_done and quest below
+    quest below done quietly
+  on enter once when don_found and not clue tray
+    narrate "Something was different about that counter. Something was missing from it."
+
+room pantry like=scullery doors=left
+  put 1 1 14 1 "K"
+  put 4 4 2 1 "K"
+  put 10 4 2 1 "K"
+  put 4 8 2 1 "K"
+  put 10 8 2 1 "K"
+  enemy rat 8 3 when has umbrella
+  enemy rat 12 6 when has umbrella
+  enemy rat 8 8 when has umbrella
+  enemy bigrat 12 9 when has umbrella
+  put 5 1 "j"
+  chest 13 2 tomatoes appears=clear
+  sign 5 1
+    if don_found
+      narrate "Flour, sugar, salt. And the tin marked NOT SUGAR. It was half full at one o'clock. Now it was empty, and washed."
+      clue tin
+    else
+      narrate "Flour, sugar, salt. And a tin marked NOT SUGAR, half empty. I decided against finding out."
+  on enter when not has umbrella
+    narrate "Something moved behind the flour. Then something else. They sounded big, and they sounded organized."
+    narrate "Not without something long to hit them with."
+    warp kitchen 14 6 left
+  on enter once when has umbrella
+    narrate "Rats. I've worked with worse."
+    music trouble
+  on enter once when don_found and not clue tin
+    narrate "Same shelves, same flour. I had another look at that red tin on the wall."
+  on clear
+    music supper
+    narrate "Quiet. They'd been guarding a crate marked GOOD."
+
+room hall like=salon doors=left,up
+  put 10 1 5 2 "w"
+  put 13 2 "f"
+  put 12 3 "w"
+  put 14 3 "w"
+  put 1 9 2 1 "e"
+  npc 13 4 "Big Paulie" sprites=paulie palette=paulie id=paulie when not paulie_moved
+    run talk_paulie
+  npc 10 5 "Big Paulie" sprites=paulie palette=paulie when paulie_moved and not act2_done
+    if quest admirer done
+      say "She said it was a NICE bell. She said that to my face."
+      stop
+    if quest admirer and poems >= 3
+      run poet_found
+      stop
+    if not has cellarkey
+      say "It's locked. The boss gave the key to somebody. He was funny today."
+    else
+      say "I'm not standing here. I'm standing over there. Tell anybody who asks."
+  lock 13 3 needs=cellarkey "The cellar door. Locked, and cold to the touch."
+  stairs 13 2 -> landing 7 9 up
+  sign 4 1 sprite=tallclock palette=clockp
+    if act1_done
+      narrate "Past two. It had stopped counting money, and started counting me."
+    else if broke >= 4
+      narrate "Ten to two. The pendulum sounded like somebody counting money."
+    else if broke >= 2
+      narrate "Twenty-five past one. Sunrise was a long way off, and coming fast."
+    else
+      narrate "Ten past one. The clock was the only honest face in the building."
+  sign 7 1 "Photographs. The Don with the mayor. The Don with a bishop. The Don with a very large fish. The fish looks the most relaxed."
+
+room alley
+  art
+    NNNNNNNNNNNNNNNN
+    NNvNNNNNNNNNvNNN
+    NNNNNNNQNNNNNNNN
+    Nnnnnnnnnnnnnnnl
+    Nnnnnnnnnnnnnnnn
+    Nnnnnnnnnnnnnnnn
+    NnnNNnnnnnnNNnnn
+    Nnnnnnnnnnnnnnnn
+    Nnnnnnnnnnnnnnnn
+    lnnnnnnnnnnnnnnn
+    Nnnnnnnnnnnnnnnn
+    NNNNNNNNNNNNNNNN
+  warp 7 2 -> kitchen 3 1 down
+  enemy goon 4 8
+  enemy goon 11 8
+  chest 2 4 flask appears=clear
+  stairs 12 9 -> i_house 4 3 down sprite=rungs palette=rung when don_found
+  sign 13 4 sprite=ashcan palette=grayobj "An ash can. Fish heads, coffee grounds, and a birthday card nobody had the nerve to give him."
+  on enter once
+    narrate "Two fellas in the snow, stamping their feet. They were expecting somebody in a camel coat. They got me."
+    if not has umbrella
+      narrate "I had nothing to hit them with but my personality. Better come back later."
+  on clear
+    narrate "They left in a hurry, by which I mean unconscious. One had dropped a matchbook. MORETTI BROS. GARAGE."
+    narrate "One set of footprints ran from the kitchen door out to the lamp, and back. Good shoes. Expensive."
+    clue matches
+
+room landing dark
+  art
+    zzzzzzzqqzzzzzzz
+    zzzzzzzyyzzzzzzz
+    zyyyyyyyyyyyyyyz
+    zyyyyyyyyyyyyyyz
+    zyyyyyyyyyyyyyyz
+    zyyzzyyyyyyzzyyz
+    zyyzzyyyyyyzzyyz
+    zyyyyyyyyyyyyyyz
+    zyyyyyyyyyyyyyyz
+    zyyyyyyyyyyyyyyz
+    zyyyyyyyyyyyyyyz
+    zzzzzzzzzzzzzzzz
+  stairs 7 10 -> hall 13 5 down
+  on enter once
+    narrate "Black as a boot, like the man said. I felt in my pocket for Vivian's lighter."
+  on enter once when act1_done
+    narrate "The steel door was straight ahead. This time, they knew my face."
+  sign 7 0
+    run speakeasy
+  sign 8 0
+    run speakeasy
+
+scene speakeasy
+  if act1_done
+    say "The Eyes" "It's you. Go on in."
+    warp c_floor 7 9 up
+  narrate "A steel door. I knocked. A slot slid open, and a pair of eyes looked out."
+  say "The Eyes" "Password."
+  code "The password. Whose word did the Don keep?"
+    answer "LUCIA" "LUCIA CARLUCCI"
+      sound unlock
+      run act_end
+    answer "ROSA" "NONNA" "NONNA ROSA"
+      say "The Eyes" "Close. Right family."
+    answer "SWORDFISH"
+      say "The Eyes" "Everybody tries that one."
+    wrong
+      sound deny
+      say "The Eyes" "Nope. It's a lady. He's got her picture up in the smoking lounge."
+    leave
+      say "The Eyes" "Take your time. I'm on till six."
+
+scene act_end
+  say "The Eyes" "...Yeah. Okay. Been a while since anybody but him said that."
+  narrate "The bolt went back. Behind the door somebody was laughing, and somebody was shuffling cards. They hadn't heard about upstairs."
+  wait 40
+  sound chime
+  narrate "Over my head, the hall clock struck two."
+  wait 40
+  music record
+  wait 160
+  narrate "And then, from somewhere under the floor, lower down than there ought to be a floor, a record began to play."
+  say "The Eyes" "That's the Don's record. Nobody touches that record."
+  narrate "I asked who'd have the nerve."
+  say "The Eyes" "Him."
+  wait 60
+  run into_club

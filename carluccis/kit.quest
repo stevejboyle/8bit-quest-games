@@ -1,0 +1,28 @@
+// What Jack carries, and what gets in the way.
+item umbrella "The Umbrella" sprite=umbrella palette=umbrella
+  found "You got an Umbrella! Press A to make your point. My gun was at the pawn shop. We both missed each other. At full health, it throws a gust."
+item cannoli "Cannoli" sprite=cannoli palette=cannoli max=3
+  found "You got # Cannoli! Press B to eat one and fill every heart. There's nothing it can't fix, apart from the obvious."
+  on use
+    if health >= max_health
+      narrate "I was full. Nonna Rosa would call that quitter's talk."
+    else
+      take cannoli
+      sound heal
+      heal all
+item flask "Flask" sprite=flask palette=flask use=heart
+  found "You got a Flask! Purely medicinal. You can hold one more heart."
+item tomatoes "The Good Tomatoes" sprite=tin palette=tomato
+  found "You got the Good Tomatoes! Not the other tomatoes. There'd been words about the other tomatoes."
+item cellarkey "Cellar Key" sprite=key palette=gold
+  found "You got the Cellar Key! It was warm from being held too tight."
+item lighter "Vivian's Lighter" sprite=lighter palette=lighter use=lamp
+  found "You got Vivian's Lighter! Press B in a dark room. It says TO V., FOREVER, D.C. Forever ran out at midnight."
+  on use
+    narrate "I flicked it open, and shut. It made me look like a man with a plan."
+
+shot slug sprite=pellet palette=slug speed=1.6
+
+enemy rat sprites=rat1,rat2 palette=rat health=1 behavior=charge speed=0.7 drops=heart:30
+enemy bigrat sprites=rat1,rat2 palette=ratBig health=3 behavior=hop speed=1.1 drops=heart:60
+enemy goon sprites=goon1,goon2 palette=goon health=3 behavior=walk speed=0.6 shoots=110 shot=slug drops=heart:50

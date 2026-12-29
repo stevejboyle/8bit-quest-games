@@ -6,12 +6,13 @@ Adventures in the style of the 8-bit consoles, made with [8bit-quest-engine](htt
 
 > **Spoilers.** The games are plain text, so every secret, answer and ending can be read in this repository. Play first.
 
-**Stuck?** Each game's folder has a walkthrough: [Dwell Time](dwell-time/WALKTHROUGH.md) and [The Conspiratorium](conspiratorium/WALKTHROUGH.md).
+**Stuck?** Each game's folder has a walkthrough: [Dwell Time](dwell-time/WALKTHROUGH.md), [The Conspiratorium](conspiratorium/WALKTHROUGH.md) and [Carlucci's](carluccis/WALKTHROUGH.md).
 
 | Game | What it is |
 |---|---|
 | [Dwell Time](https://stevejboyle.github.io/8bit-quest-games/dwell-time/) | Every screen in the hospital has gone red, and you're the only security engineer on duty. About 45 minutes |
 | [The Conspiratorium](https://stevejboyle.github.io/8bit-quest-games/conspiratorium/) | A little old lady's $100 a week is funding the Frog People. Put on a tin foil hat and wake up the world. About an hour, with three endings |
+| [Carlucci's](https://stevejboyle.github.io/8bit-quest-games/carluccis/) | It's 1934, the Don is dead at his own birthday dinner, and he owed you forty bucks. A detective story in four acts, with six endings |
 | [Lantern Hollow](https://stevejboyle.github.io/8bit-quest-games/lantern-hollow/) | The engine's short sample game. Its scripts are in the engine's repository |
 
 The arcade page also has each game as a `.qpkg` file. To play one on your own copy of the engine, press **Games** there and open the file.
@@ -77,6 +78,7 @@ Every pull request is tested. When a change reaches `main`, GitHub Actions rebui
 |---|---|
 | `dwell-time/` | Dwell Time's scripts and walkthrough. `main.quest` lists the rest |
 | `conspiratorium/` | The Conspiratorium's scripts and walkthrough |
+| `carluccis/` | Carlucci's scripts and walkthrough |
 | `games.json` | The games on the page |
 | `covers/` | Their pictures |
 | `site/` | The arcade's front page, and what a phone needs to keep it on its Home Screen |

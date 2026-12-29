@@ -1,0 +1,306 @@
+// The questioning. SPOILERS: what breaks each lie.
+// Each suspect has one lie and one thing that breaks it. Two wrong guesses, and they still give up the lie, but nothing extra.
+scene strike
+  set wrongs = wrongs + 1
+  sound deny
+scene broken
+  sound secret
+  shake 12
+  set broke = broke + 1
+
+// ======== Sal ========
+scene talk_sal
+  if don_found
+    run late_sal
+    stop
+  if broke_sal
+    if clue marker
+      say "Sal" "Four thousand. Lucky told you. Fine. I was going to win it back. That's the whole trouble with four thousand."
+    else if extra_sal
+      say "Sal" "You've got until sunrise, Malloy. So does somebody else."
+    else
+      say "Sal" "We're done talking. Bring me a name."
+    stop
+  say "Sal" "Well? You find who did this to my father?"
+  ask "Ask Sal about..."
+    option "Tonight"
+      say "Sal" "I sat down at eleven. I never left this table. I had the veal. Ask anybody."
+      say "Sal" "Pop stood up, he made his toast, he fell down. Sixty years old for about a minute."
+    option "The others"
+      say "Sal" "Vivian sings. Paulie stands. The priest sweats. Nonna Rosa raised me, so watch your mouth."
+    option "The glass" when clue glass
+      say "Sal" "He poured from the same bottle as the rest of us. I had two glasses. I'm still here."
+      narrate "He said it like he'd already practiced it."
+    option "Show him something"
+      run show_sal
+    option "Nothing"
+      say "Sal" "Then go find something."
+scene show_sal
+  ask "Show Sal..."
+    option "Reservation book" when clue book
+      say "Sal" "So he saw a priest. He was turning sixty."
+      run strike_sal
+    option "Wet camel coat" when clue coat
+      narrate "I told him what tag 12 looked like. I told him it was still dripping."
+      run broken
+      set broke_sal
+      say "Sal" "...Keep your voice down."
+      say "Sal" "I went out. Five minutes, by the kitchen way. I met a fella of Moretti's. It was business. Pop wouldn't have understood the business."
+      narrate "So he'd been selling the family's docks out from under the family. It's a wise father that knows his own son. This one maybe did."
+      if strikes_sal < 2
+        set extra_sal
+        say "Sal" "You asked straight, so here it is straight. Pop had his lawyer coming at sunrise. He was changing the will. He wouldn't tell me how."
+      say "Sal" "You want the cellar? Tell Paulie it's fine by me. He'll still say he never leaves that door. Now get away from me."
+      set sal_ok
+    option "Train ticket" when clue ticket
+      say "Sal" "Vivian? Leaving? Huh. Good for her."
+      run strike_sal
+    option "Kitchen slip" when clue slip
+      say "Sal" "Paulie eats. Stop the presses."
+      run strike_sal
+    option "Moretti matchbook" when clue matches
+      narrate "He looked at the matchbook a second too long."
+      say "Sal" "Never seen it. I was sitting right here. You can't prove I wasn't."
+      narrate "That's not what a man says when he was sitting right there."
+    option "Never mind"
+      say "Sal" "That's what I thought."
+scene strike_sal
+  run strike
+  set strikes_sal = strikes_sal + 1
+  if strikes_sal == 2
+    say "Sal" "You're guessing. I don't pay for guessing, and I don't do favors for it."
+
+// ======== Vivian ========
+scene talk_vivian
+  if don_found
+    run late_vivian
+    stop
+  if broke_vivian
+    if quest admirer done
+      say "Vivian" "PAULIE wrote those? The bell one? Well. How about that."
+      stop
+    say "Vivian" "If you ever get to Chicago, look me up. If I ever get to Chicago."
+    stop
+  say "Vivian" "You're the detective? You look like the 'before' picture."
+  ask "Ask Vivian about..."
+    option "Tonight"
+      say "Vivian" "I was right here, at the piano, halfway through 'Moonlight on Mulberry'. He hit the floor in the wrong key."
+      say "Vivian" "And I'll be right here tomorrow. I'm booked all season. I love it here."
+      narrate "She said 'love' the way other people say 'dentist'."
+    option "The Don"
+      say "Vivian" "He discovered me. He told everybody so. He told me so every single night."
+    option "The glass" when clue glass
+      say "Vivian" "I don't drink the red. It stains, and so did he."
+    option "Show her something"
+      run show_vivian
+    option "Nothing"
+      say "Vivian" "Mind the cord on your way out."
+scene show_vivian
+  ask "Show Vivian..."
+    option "Reservation book" when clue book
+      say "Vivian" "The Father had an hour alone with him? And I thought MY act was long."
+      run strike_vivian
+    option "Wet camel coat" when clue coat
+      say "Vivian" "Camel isn't my color, sugar."
+      run strike_vivian
+    option "Train ticket" when clue ticket
+      narrate "I read it to her. One way. The 6:15. Chicago."
+      run broken
+      set broke_vivian
+      say "Vivian" "...You went through my suitcase."
+      say "Vivian" "All right. Three years I asked him to tear up my contract. He'd laugh. So tonight I was going to finish the set, blow him a kiss, and run. I wanted to leave him, not bury him."
+      if strikes_vivian < 2
+        set extra_vivian
+        say "Vivian" "Here's one for free, since you were a gentleman about it. Right before the toast, he looked over at me and winked."
+        say "Vivian" "I've been winked at by plenty of men. Never by one with a minute to live."
+      say "Vivian" "Here. He gave me this. It works, which is more than I can say for the rest of it."
+      give lighter
+    option "Kitchen slip" when clue slip
+      say "Vivian" "Two plates in five minutes? That's not a clue, that's a cry for help."
+      run strike_vivian
+    option "Moretti matchbook" when clue matches
+      say "Vivian" "I don't sing for the Morettis. They clap on one and three."
+      run strike_vivian
+    option "Never mind"
+      say "Vivian" "Story of my life."
+scene strike_vivian
+  run strike
+  set strikes_vivian = strikes_vivian + 1
+  if strikes_vivian == 2
+    say "Vivian" "You're fishing. I've been fished for by better."
+
+// ======== Father Dominic ========
+scene talk_dominic
+  if don_found
+    run late_dominic
+    stop
+  if broke_dominic
+    if clue roofbook
+      say "Father Dominic" "Six times? Goodness. It's... it's a very good roof."
+      stop
+    say "Father Dominic" "I'll pray for you, Mr. Malloy. I'm praying for everyone tonight. It saves time."
+    stop
+  say "Father Dominic" "A terrible night, my son. Terrible. Is it hot in here?"
+  narrate "There was ice on the inside of the window."
+  ask "Ask Father Dominic about..."
+    option "Tonight"
+      say "Father Dominic" "I gave him the last rites. I sent everyone back from the body. A man deserves his peace."
+      say "Father Dominic" "Before that? We hadn't spoken in weeks. Not a word. Weeks and weeks."
+      narrate "That was one more 'weeks' than the job needed."
+    option "The Don"
+      say "Father Dominic" "He paid for the church roof. And the bells. And the school. I try not to do the arithmetic."
+    option "A doctor"
+      say "Father Dominic" "In this snow? The telephone's out. There's nothing a doctor could do. I'm sure of it. Quite sure."
+    option "Show him something"
+      run show_dominic
+    option "Nothing"
+      say "Father Dominic" "Bless you. Goodbye."
+scene show_dominic
+  ask "Show Father Dominic..."
+    option "Reservation book" when clue book
+      narrate "I read him the line. FR. D. Nine o'clock. One hour. No calls."
+      run broken
+      set broke_dominic
+      say "Father Dominic" "...He made his confession. That's between him and heaven. Please don't ask me what he said."
+      narrate "I didn't. I asked what he gave him."
+      say "Father Dominic" "A key. To the cellar door. He told me to hold on to it until morning, and to speak to nobody. Take it. I never wanted it."
+      if strikes_dominic < 2
+        set extra_dominic
+        say "Father Dominic" "There was one thing he asked before the confession, so perhaps it doesn't count. He asked me: can a man confess to a thing before he's done it?"
+        say "Father Dominic" "I told him that isn't how it works. He laughed. He said he'd take his chances."
+      give cellarkey
+    option "Wet camel coat" when clue coat
+      say "Father Dominic" "I have one coat. It's black. It's the uniform."
+      run strike_dominic
+    option "Train ticket" when clue ticket
+      say "Father Dominic" "Chicago? I couldn't possibly. They have gangsters."
+      run strike_dominic
+    option "Kitchen slip" when clue slip
+      say "Father Dominic" "Gluttony. But she does use the good cheese."
+      run strike_dominic
+    option "Moretti matchbook" when clue matches
+      say "Father Dominic" "I don't smoke. I don't know any Morettis. I do their weddings."
+      run strike_dominic
+    option "Never mind"
+      say "Father Dominic" "Yes. Good. Never mind."
+scene strike_dominic
+  run strike
+  set strikes_dominic = strikes_dominic + 1
+  if strikes_dominic == 2
+    say "Father Dominic" "I think, my son, that you're only trying doors. I'd better say less."
+
+// ======== Big Paulie ========
+scene talk_paulie
+  if broke_paulie
+    if not sal_ok
+      say "Big Paulie" "Sure, I had a plate. But I still can't let you down there. Not without Sal says so."
+      stop
+    if not has lighter
+      say "Big Paulie" "Sal says okay? Okay. But the bulb's out, and it's black as a boot. You'll break your neck, and they'll say I did it. Come back with a light."
+      stop
+    say "Big Paulie" "Sal says okay? And you got a light? Okay."
+    set paulie_moved
+    walk paulie down 1
+    walk paulie left 3
+    face paulie right
+    if not has cellarkey
+      say "Big Paulie" "It's locked, though. The boss gave the key to somebody. He was funny today."
+    else
+      say "Big Paulie" "Watch the third step. It's not there."
+    stop
+  if sal_ok
+    say "Big Paulie" "Sal says okay? Sal don't know what the boss told me. The boss said, Paulie, you never leave that door. And I never did. Not once. So I ain't moving now."
+    narrate "He was proud of that. It was a shame about the tomato sauce on his tie. Somebody had fed him, and a kitchen keeps records."
+  else
+    say "Big Paulie" "Nobody goes down. Boss's orders. He's dead, but nobody told me different."
+  ask "Ask Big Paulie about..."
+    option "Tonight"
+      say "Big Paulie" "I stood here. In front of this door. From eleven. I never left. Not for nothing."
+      narrate "There was tomato sauce on his tie."
+    option "The door"
+      say "Big Paulie" "It's a door. It goes to the cellar. There's nothing down there. Specially not a speakeasy."
+    option "The glass" when clue glass
+      say "Big Paulie" "I don't drink on the job. I don't drink off the job. It makes me sad."
+    option "Show him something"
+      run show_paulie
+    option "Nothing"
+      say "Big Paulie" "Okay. I like that one."
+scene show_paulie
+  ask "Show Big Paulie..."
+    option "Reservation book" when clue book
+      say "Big Paulie" "I can't read that guy's writing. Or, you know. Other writing."
+      run strike_paulie
+    option "Wet camel coat" when clue coat
+      say "Big Paulie" "That'd fit one of my arms."
+      run strike_paulie
+    option "Train ticket" when clue ticket
+      say "Big Paulie" "Miss Vivian's going? Aw. Aw, no."
+      run strike_paulie
+    option "Kitchen slip" when clue slip
+      narrate "I read it out. Lasagna. 11:40. And again, 11:45."
+      run broken
+      set broke_paulie
+      say "Big Paulie" "...You gonna tell Sal?"
+      say "Big Paulie" "It was ten minutes. She called me in. She says, Paulie, you look pale, come and eat. You don't say no to Nonna Rosa. Nobody ever has."
+      narrate "Ten minutes with nobody on the cellar door. You could move a lot through a door in ten minutes."
+      if strikes_paulie < 2
+        set extra_paulie
+        say "Big Paulie" "You're nice, so I'll tell you. I was the one put him in the chair, after. That was a good hour on."
+        say "Big Paulie" "It's a cold room. He was still warm. That's nice, right? I thought that was nice."
+      if sal_ok
+        say "Big Paulie" "You still want downstairs? Ask me again."
+      else
+        say "Big Paulie" "I still can't let you by, though. That's up to Sal now."
+    option "Moretti matchbook" when clue matches
+      say "Big Paulie" "Moretti's? They got a good mechanic. Did I say that out loud?"
+      run strike_paulie
+    option "Never mind"
+      say "Big Paulie" "I never do."
+scene strike_paulie
+  run strike
+  set strikes_paulie = strikes_paulie + 1
+  if strikes_paulie == 2
+    say "Big Paulie" "You keep showing me things. It's making my head hurt. I'm gonna quit being helpful."
+
+// ======== Nonna Rosa ========
+scene talk_nonna
+  if don_found
+    run late_nonna
+    stop
+  if has tomatoes
+    say "Nonna Rosa" "The GOOD tomatoes. So, you have eyes. Sit."
+    take tomatoes
+    wait 30
+    sound heal
+    heal all
+    narrate "I don't know what she put in front of me. I know I didn't talk for ten minutes, and I may have cried."
+    set fed
+    quest supper done
+    say "Nonna Rosa" "There. Now you're a person. Now you can ask."
+    give cannoli 2
+    stop
+  if not fed
+    say "Nonna Rosa" "Look at you. A coat with a stick in it. When did you eat?"
+    narrate "I said I had some questions about the Don."
+    say "Nonna Rosa" "I never let a man talk hungry. It comes out wrong. Bring me the good tomatoes, from the pantry. THE GOOD ONES."
+    if not has umbrella
+      say "Nonna Rosa" "And take something long. There are rats. I don't go in there since Tuesday."
+    quest supper
+    stop
+  ask "Ask Nonna Rosa about..."
+    option "Tonight"
+      say "Nonna Rosa" "I made the soup. I made the veal. I poured the wine. I washed the pots. What did YOU do tonight?"
+    option "The Don"
+      say "Nonna Rosa" "Forty years he eats at my table. He married my Lucia. He sent back the soup ONCE."
+    option "Sal"
+      say "Nonna Rosa" "My Lucia's boy. She went when he was small, so I raised him. He's not so smart. He's mine."
+    option "Big Paulie"
+      say "Nonna Rosa" "He was pale. I fed him. This is a crime now?"
+    option "Another cannoli" when not full cannoli
+      if count cannoli == 0
+        say "Nonna Rosa" "Finally, a good question."
+        give cannoli
+      else
+        say "Nonna Rosa" "Finish the one in your pocket. I can see it."
+    option "Nothing"
+      say "Nonna Rosa" "Then dry a dish."

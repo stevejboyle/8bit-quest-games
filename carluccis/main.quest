@@ -1,0 +1,34 @@
+// The Last Supper at Carlucci's: one private eye, one dead Don, and nobody goes home until sunrise.
+// It's all plain text, so the clues can be read in here. Play first. WALKTHROUGH.md gives away the killer.
+include "art.quest"
+include "audio.quest"
+include "things.quest"
+include "arsenal.quest"
+include "people.quest"
+include "looks.quest"
+include "tunes.quest"
+include "kit.quest"
+include "case.quest"
+include "talk.quest"
+include "rooms.quest"
+include "looks2.quest"
+include "jumps.quest"
+include "act2.quest"
+include "looks3.quest"
+include "act3.quest"
+include "act4.quest"
+
+game "Carlucci's"
+  engine 1.0
+  subtitle "The Last Supper"
+  music noir
+  autosave
+  snow
+  start street 7 9 up
+  hero sprites=jack palette=jack weapon=umbrella weaponpalette=umbrella wakes=all
+  fallen "It's only a flesh wound. So was the last one."
+  begin
+    narrate "NEW YORK CITY, 1934. Ten minutes to midnight."
+    narrate "The snow was coming down like it had a grudge."
+    narrate "My name's Jack Malloy. I find things out for money. Tonight the money was forty bucks, and Don Carlucci owed it to me."
+    narrate "It was his birthday. I figured he'd be in a giving mood."
