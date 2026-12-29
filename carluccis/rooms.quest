@@ -172,7 +172,8 @@ room dining like=salon
     run last_nonna
   sign 7 3 sprite=bigchair palette=chairp id=thechair when act3_done
     run take_chair
-  on enter when act3_done and not quest sunrise
+  // Sunrise closes when an ending is settled on. Coming back to the table after that mustn't start the act again.
+  on enter when act3_done and not quest sunrise and not quest sunrise done
     run into_sunrise
   npc 10 3 "Father Dominic" sprites=dominic palette=dom id=domtable when not don_dead
     "Bless you."

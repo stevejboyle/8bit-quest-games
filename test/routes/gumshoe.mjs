@@ -117,6 +117,15 @@ export async function gumshoe({ seed = 1, start = null, watch = null } = {}) {
     only(null); await step(4); await g.settle();
   };
   g.press = tap; g.step = step;
+  // Closes the page, opens it again and picks Continue. Only what was saved is left.
+  g.reload = async () => {
+    t.letAll(); await t.reload(); lastTop = null;
+    for (let n = 0; n < 600 && (!t.w || t.ended); n++) {
+      if (t.top.items && t.top.items[0].label !== 'Continue') throw new Error('nothing was saved');
+      await tap('a', 3);
+    }
+    await g.settle();
+  };
   // Asks a suspect with these picks.
   g.ask = async (x, y, ...picks) => { g.wants = picks; await g.use(x, y); if (g.wants.length) throw new Error(`never offered "${g.wants[0]}"`); };
   await g.settle();

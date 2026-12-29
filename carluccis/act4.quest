@@ -361,6 +361,7 @@ scene the_morning
       set stumbles = 0
       warp dining 7 8 up
     option "That's how it ended"
+      quest sunrise done quietly
       if ending == 1
         finish "THE TRUTH" "Five years, and the kitchen."
       else if ending == 2
@@ -452,6 +453,7 @@ scene the_don_pays
       say "Don Carlucci" "To family! You find out who they are when the wine runs out."
       narrate "I checked my glass first. Then I checked his. Then I drank it anyway."
       sound chime
+      quest sunrise done quietly
       save
       finish "PAID IN FULL" "Forty bucks. Case closed."
     option "In a minute"

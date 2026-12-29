@@ -181,3 +181,84 @@ test('the sixth ending, and only the sixth, opens the supper where the Don pays 
   await g.ask(7, 3, 'Pull up a chair'); await g.step(300);
   assert.ok(g.t.ended);
 });
+
+// CAR-002. Sunrise stays open while the case does, and closes with the ending the player settles on.
+const ENDINGS = [
+  [1, [...CASE, 'The truth']], [2, [...CASE, 'His heart gave out']], [3, [HERE, 'Sal', 'What telephone call?']],
+  [4, ['It was Moretti', 'It was Moretti']], [5, ["Pay me, and I'll go", 'Forty dollars. Cash']],
+];
+// Any ending, up to the question at the end of it. The sixth takes three wrong names.
+const close = async (g, n, last) => {
+  if (n < 6) return g.ask(7, 3, ...ENDINGS[n - 1][1], last);
+  await g.ask(7, 3, HERE, 'Vivian'); await g.ask(7, 3, HERE, 'Father Dominic'); return g.ask(7, 3, HERE, 'Big Paulie', last);
+};
+const actFours = (g) => g.said.filter((s) => s.includes('ACT FOUR')).length;
+
+for (const n of [1, 2, 3, 4, 5, 6]) {
+  test(`settling on ending ${n} closes Sunrise in the save, and the case can still be reopened`, async () => {
+    const g = await seated();
+    await close(g, n, DONE); await g.step(300);
+    assert.ok(g.t.ended);
+    const s = g.t.slot.read();
+    assert.equal(s.vars.ending, n); assert.equal(s.journal.sunrise, 'done'); assert.equal(s.journal.killer, 'done');
+    // Continue shows the ending again, and the table is still there. The act doesn't start over.
+    g.wants = [BACK]; await g.reload(); await g.step(120);
+    assert.equal(g.here(), 'dining'); assert.equal(actFours(g), 0);
+    await close(g, n === 4 ? 5 : 4, DONE); await g.step(300);
+    assert.ok(g.t.ended); assert.equal(g.t.slot.read().vars.endings_seen, 2); assert.equal(g.t.slot.read().journal.sunrise, 'done');
+  });
+}
+
+test('all six endings in one sitting: Sunrise stays open until the supper is over, and the Don pays once', async () => {
+  const g = await seated();
+  for (const n of [1, 2, 3, 4, 5]) {
+    await close(g, n, BACK); await g.step(120);
+    assert.equal(g.here(), 'dining'); assert.equal(g.state().vars.endings_seen, n);
+    assert.equal(g.t.slot.read().journal.sunrise, 'open');
+  }
+  await close(g, 1, BACK); await g.step(120);           // the same one again doesn't count twice
+  assert.equal(g.state().vars.endings_seen, 5);
+  await close(g, 6, "Who's laughing?"); await g.step(120);
+  assert.equal(g.here(), 'party'); assert.equal(g.state().vars.endings_seen, 6);
+  const paid = () => g.said.filter((s) => s.includes('He took off his shoe')).length;
+  await g.ask(7, 3, 'In a minute'); await g.step(60);
+  assert.equal(g.state().items.bucks, 1); assert.equal(g.state().journal.sunrise, 'open'); assert.equal(paid(), 1);
+  await g.reload();
+  assert.equal(g.here(), 'party'); assert.equal(g.state().items.bucks, 1);
+  await g.ask(7, 3, 'Back to the case'); await g.step(60);
+  assert.equal(g.here(), 'dining'); assert.equal(g.state().journal.sunrise, 'open');
+  await close(g, 2, "Who's laughing?"); await g.step(120);
+  await g.ask(7, 3, 'Pull up a chair'); await g.step(300);
+  assert.ok(g.t.ended);
+  let s = g.t.slot.read();
+  assert.equal(s.journal.sunrise, 'done'); assert.equal(s.items.bucks, 1); assert.equal(s.vars.endings_seen, 6); assert.equal(paid(), 1);
+  // Even after Paid in Full, there's a way back, no second payment, and no second Act Four.
+  await g.reload(); await g.ask(7, 3, 'Back to the case'); await g.step(60);
+  assert.equal(g.here(), 'dining'); assert.equal(actFours(g), 0);
+  await close(g, 3, DONE); await g.step(300);
+  s = g.t.slot.read();
+  assert.ok(g.t.ended); assert.equal(s.journal.sunrise, 'done'); assert.equal(s.items.bucks, 1); assert.equal(s.vars.endings_seen, 6); assert.equal(paid(), 1);
+});
+
+// Before this was fixed, a finished game was saved outside in the morning, or at the supper, with Sunrise still open. A game closed on
+// the way to an ending seen before leaves the very same save, so it isn't guessed at. It's put right the next time an ending is chosen.
+test('finished saves from before Sunrise closed still open, and are put right at the next ending', async () => {
+  const old = { don_dead: 1, act1_done: 1, act2_done: 1, act3_done: 1, don_found: 1, cleared: 4, asked_nonna: 1, told_sal: 1, fed: 1, paulie_moved: 1, seen_truth: 1, endings_seen: 1, ending: 1 };
+  const clues = { page: true, waiter: true, tin: true }, journal = { killer: 'done', sunrise: 'open' };
+  const g = await gumshoe({ start: { room: 'dawn', x: 7, y: 7, dir: 'down', vars: old, items: { umbrella: 1 }, clues, journal } });
+  await g.step(300);                                      // the driver settles on the last answer: that's how it ended
+  assert.ok(g.t.ended); assert.equal(g.t.slot.read().journal.sunrise, 'done'); assert.equal(g.t.slot.read().vars.endings_seen, 1);
+
+  const six = Object.fromEntries(['truth', 'mercy', 'framed', 'moretti', 'forty', 'nobody'].map((k) => [`seen_${k}`, 1]));
+  const p = await gumshoe({ start: { room: 'party', x: 7, y: 9, vars: { ...old, ...six, endings_seen: 6, ending: 0, party_on: 1 }, items: { umbrella: 1, bucks: 1 }, clues, journal } });
+  await p.ask(7, 3, 'Pull up a chair'); await p.step(300);
+  assert.ok(p.t.ended); assert.equal(p.t.slot.read().journal.sunrise, 'done'); assert.equal(p.t.slot.read().items.bucks, 1);
+});
+
+test('an unfinished Act Four save carries on where it was', async () => {
+  const g = await seated({ stumbles: 2, seen_forty: 1, endings_seen: 1 });
+  await g.leave('up'); await g.step(30); await g.reload();
+  assert.equal(g.here(), 'kitchen'); assert.equal(g.state().vars.stumbles, 2); assert.equal(g.state().vars.endings_seen, 1);
+  await g.leave('down');
+  assert.equal(g.state().journal.sunrise, 'open'); assert.equal(actFours(g), 0);
+});
