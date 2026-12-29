@@ -4,13 +4,48 @@ import { gather } from '8bit-quest-engine/quest/compile.js';
 import { reader } from '8bit-quest-engine/scripts/files.mjs';
 
 export const files = await gather('main.quest', reader('carluccis'));
+const SPINS = new Set([...Object.values(files).join('\n').matchAll(/^enemy (\w+) .*behavior=spin/gm)].map((m) => `enemy:${m[1]}`));
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 
-export async function gumshoe({ seed = 1, start = null, watch = null } = {}) {
+// How each room is left, for finding the way back after a fall.
+const EXITS = {
+  kitchen: { dining: 'down', pantry: 'right', alley: [3, 0] }, pantry: { kitchen: 'left' }, alley: { kitchen: [7, 2] }, dining: { kitchen: 'up', stage: 'right', foyer: 'down' },
+  foyer: { dining: 'up', hall: 'right' }, hall: { foyer: 'left', stage: 'up' }, stage: { dining: 'left', hall: 'down' },
+  c_bar: { v_casks: [12, 2] }, v_casks: { v_press: 'right' }, v_press: { v_racks: 'up' },
+  u_shaft: { u_drip: 'right' }, u_drip: { u_shaft: 'left', u_dock: 'right', u_sluice: 'down' }, u_dock: { u_drip: 'left' },
+  u_sluice: { u_drip: 'up', u_ante: 'left' }, u_ante: { u_sluice: 'right', i_hall: [2, 3] }, i_hall: { u_ante: [2, 10], i_house: 'right' }, i_house: { i_hall: 'left', alley: [2, 1] },
+};
+// The hero fell and woke up somewhere else, or a fight ended up in another room. Whatever was planned has to be planned again.
+export class Astray extends Error {}
+
+// `refill` keeps every heart full, for tests that are about the story. Without it the hero is hurt, falls and gets up like anybody's.
+export async function gumshoe({ seed = 1, start = null, watch = null, refill = true, most = 400000 } = {}) {
   const t = await play({ files, seed, record: false, start }), said = [];
-  const g = { t, said, wants: [], types: [], state: () => t.w.state, here: () => t.w.room.id };
-  let lastTop = null;
-  const step = async (n = 1) => { while (n-- > 0) { await t.step(); if (t.w && t.w.state.hp > 0) t.w.state.hp = t.w.state.maxHp; if (watch) await watch(t); } };
+  const g = { t, said, wants: [], types: [], state: () => t.w.state, here: () => t.w.room.id, hurt: 0, falls: [], retries: [], rooms: [], keys: [] };
+  let lastTop = null, hp = null, fell = false;
+  const look = () => {
+    const s = t.w?.state, id = t.w?.room?.id;
+    if (!s || !id) { hp = null; return; }
+    if (g.rooms.at(-1) !== id) g.rooms.push(id);
+    if (hp !== null && s.hp < hp) g.hurt += hp - s.hp;
+    if (hp > 0 && s.hp <= 0) { fell = true; g.falls.push({ room: id, step: t.frame, wakes: s.checkpoint.room }); }
+    hp = s.hp;
+    const keys = [...t.held].join('+');
+    if (g.keys.at(-1)?.[1] !== keys) { g.keys.push([t.frame, keys]); if (g.keys.length > 24) g.keys.shift(); }
+  };
+  const step = async (n = 1) => {
+    while (n-- > 0) {
+      if (t.frame > most) throw new Error(`still playing after ${most} steps`);
+      await t.step(); look();
+      if (refill && t.w && t.w.state.hp > 0) hp = t.w.state.hp = t.w.state.maxHp;
+      if (watch) await watch(t);
+    }
+  };
+  // Where things stand, for a failure that has to be looked into.
+  g.report = () => {
+    const w = t.w, s = w?.state, j = s ? Object.keys(s.journal).filter((k) => s.journal[k] === 'open') : [];
+    return `Seed ${seed}, step ${t.frame}, in ${w?.room?.id} with ${s?.hp} of ${s?.maxHp}. Checkpoint ${s?.checkpoint.room}. Open: ${j.join(', ')}. Falls: ${JSON.stringify(g.falls)}. Last rooms: ${g.rooms.slice(-8).join(' > ')}. Last keys: ${g.keys.map(([n, k]) => `${n} ${k || '-'}`).join(', ')}`;
+  };
   const tap = async (b, n = 2) => { t.hold(b); await step(1); t.let(b); await step(n); };
   const only = (b) => { for (const d in DIRS) if (d !== b) t.let(d); if (b) t.hold(b); };
   const mid = () => { const h = t.w.player; return [Math.floor((h.x + 8) / 16), Math.floor((h.y + 11) / 16)]; };
@@ -19,7 +54,8 @@ export async function gumshoe({ seed = 1, start = null, watch = null } = {}) {
   g.settle = async () => {
     t.letAll();
     for (let n = 0; n < 40000; n++) {
-      if (t.ended || (t.free && n > 1)) return;
+      if (t.ended) return;
+      if (t.free && n > 1) { if (fell) { fell = false; throw new Astray(`fell, and woke in ${g.here()}`); } return; }
       const { top } = t;
       if (t.e.fading || t.e.fadeLevel) { await step(); continue; }
       if (top !== lastTop) { lastTop = top; if (top.lines && top.blanks === undefined) said.push(`${top.name || '*'}: ${top.lines.join(' ')}`); }
@@ -44,11 +80,17 @@ export async function gumshoe({ seed = 1, start = null, watch = null } = {}) {
     for (const a of w.actors) if (!a.dead && !a.hidden && a.solid && !a.enemy && a !== w.player) for (let i = 0; i < Math.max(1, Math.round(a.w / 16)); i++) shut.add(`${Math.round(a.x / 16) + i},${Math.round(a.y / 16)}`);
     return (x, y) => x >= 0 && y >= 0 && x < 16 && y < 12 && !t.game.tiles[art[y][x]].solid && !shut.has(`${x},${y}`);
   };
+  const exits = () => {
+    const out = new Set(t.w.room.warps.flatMap((p) => (p.wide ? [0, 1] : [0]).map((i) => `${p.x + i},${p.y}`)));
+    for (const a of t.w.actors) if (a.type === 'stairs' && !a.dead) out.add(`${Math.round(a.x / 16)},${Math.round(a.y / 16)}`);
+    return out;
+  };
+  // Stairs and warps are walked onto on purpose, or not at all.
   const path = (goal) => {
-    const ok = open(), [x, y] = mid(), list = [{ x, y }], seen = new Set([`${x},${y}`]);
+    const ok = open(), way = exits(), [x, y] = mid(), list = [{ x, y }], seen = new Set([`${x},${y}`]);
     for (const n of list) {
       if (goal(n.x, n.y)) { const out = []; for (let k = n; k.from; k = k.from) out.unshift(k); return out; }
-      for (const d in DIRS) { const nx = n.x + DIRS[d][0], ny = n.y + DIRS[d][1], k = `${nx},${ny}`; if (!seen.has(k) && ok(nx, ny)) { seen.add(k); list.push({ x: nx, y: ny, d, from: n }); } }
+      for (const d in DIRS) { const nx = n.x + DIRS[d][0], ny = n.y + DIRS[d][1], k = `${nx},${ny}`; if (!seen.has(k) && ok(nx, ny) && (!way.has(k) || goal(nx, ny))) { seen.add(k); list.push({ x: nx, y: ny, d, from: n }); } }
     }
     return null;
   };
@@ -88,15 +130,28 @@ export async function gumshoe({ seed = 1, start = null, watch = null } = {}) {
     const id = g.here(), side = { up: (x, y) => y === 0, down: (x, y) => y === 11, left: (x) => x === 0, right: (x) => x === 15 }[d];
     await g.walk(side, d);
     for (let n = 0; n < 200 && g.here() === id; n++) { only(d); await step(); }
+    if (fell) await g.settle();
     if (g.here() === id) throw new Error(`could not leave ${id} by ${d}`);
     await g.settle();
   };
+  // One step to whichever side is furthest from it, or none if here is as good as any.
+  const dodge = async (foe) => {
+    const h = t.w.player, ok = open(), way = exits(), [x, y] = mid(), far = (a, b) => Math.hypot(a * 16 - foe.x - (foe.w - 16) / 2, b * 16 - foe.y - (foe.h - 16) / 2);
+    let best = null, most = far(h.x / 16, h.y / 16);
+    if (most > 80) { only(null); await step(); return; }
+    for (const d in DIRS) { const nx = x + DIRS[d][0], ny = y + DIRS[d][1]; if (nx > 0 && ny > 0 && nx < 15 && ny < 11 && ok(nx, ny) && !way.has(`${nx},${ny}`) && far(nx, ny) > most) { most = far(nx, ny); best = d; } }
+    only(best); await step(3);
+  };
   g.fight = async () => {
+    const id = g.here();
     for (let n = 0; n < 9000; n++) {
       if (!t.free) { await g.settle(); continue; }
+      if (g.here() !== id) throw new Astray(`left the fight in ${id} for ${g.here()}`);
       const h = t.w.player, foes = t.w.actors.filter((a) => a.enemy && !a.dead);
       if (!foes.length) { await step(10); await g.settle(); return; }
-      t.w.state.hp = t.w.state.maxHp;
+      // Something that whirls can only be hurt while it rests, which anybody can see. With hearts to lose, it's worth keeping clear until then.
+      const wild = !refill && foes.find((a) => SPINS.has(a.type) && !a.resting);
+      if (wild) { await dodge(wild); continue; }
       const f = foes.map((a) => ({ dx: a.x - h.x, dy: a.y - h.y })).sort((a, b) => Math.hypot(a.dx, a.dy) - Math.hypot(b.dx, b.dy))[0], flat = Math.abs(f.dx) > Math.abs(f.dy);
       const d = flat ? (f.dx < 0 ? 'left' : 'right') : f.dy < 0 ? 'up' : 'down', near = Math.hypot(f.dx, f.dy) < 26;
       if (near) { only(d); await step(1); only(null); await tap('a', 14); continue; }
@@ -117,6 +172,41 @@ export async function gumshoe({ seed = 1, start = null, watch = null } = {}) {
     only(null); await step(4); await g.settle();
   };
   g.press = tap; g.step = step;
+  // Closes the page, opens it again and picks Continue. Only what was saved is left.
+  g.reload = async () => {
+    t.letAll(); await t.reload(); lastTop = null;
+    for (let n = 0; n < 600 && (!t.w || t.ended); n++) {
+      if (t.top.items && t.top.items[0].label !== 'Continue') throw new Error('nothing was saved');
+      await tap('a', 3);
+    }
+    await g.settle();
+  };
+  // Goes to a room, from wherever the hero really is.
+  g.go = async (to) => {
+    for (let n = 0; g.here() !== to; n++) {
+      if (n > 20) throw new Error(`never got to ${to}`);
+      const from = g.here(), list = [[from]], seen = new Set([from]);
+      let way = null;
+      for (const l of list) { if (l.at(-1) === to) { way = l; break; } for (const k in EXITS[l.at(-1)] || {}) if (!seen.has(k)) { seen.add(k); list.push([...l, k]); } }
+      if (!way) throw new Error(`no way known from ${from} to ${to}`);
+      const how = EXITS[from][way[1]];
+      if (typeof how === 'string') await g.leave(how); else await g.onto(...how);
+    }
+  };
+  // Something that can go wrong: do `run` in room `at` until `done`, then go to `to`. After a fall it starts again from the real room.
+  g.part = async (name, { at, done, run, to = at, tries = 15 }) => {
+    for (let n = 1; ; n++) {
+      try {
+        if (!done()) { await g.go(at); await run(); if (!done()) throw new Error(`${name}: played it through, and it still isn't done`); }
+        await g.go(to);
+        return;
+      } catch (e) {
+        if (!(e instanceof Astray)) throw e;
+        g.retries.push(`${name}: ${e.message}`);
+        if (n >= tries) throw new Error(`${name}: gave up after ${n} tries. ${e.message}`);
+      }
+    }
+  };
   // Asks a suspect with these picks.
   g.ask = async (x, y, ...picks) => { g.wants = picks; await g.use(x, y); if (g.wants.length) throw new Error(`never offered "${g.wants[0]}"`); };
   await g.settle();
@@ -124,8 +214,9 @@ export async function gumshoe({ seed = 1, start = null, watch = null } = {}) {
 }
 
 // The whole act. `wrong` first shows everybody two things that prove nothing. `alley` also goes outside.
-export async function actOne({ seed = 1, wrong = false, alley = true, watch = null } = {}) {
-  const g = await gumshoe({ seed, watch }), show = async (x, y, what, item, bad) => { if (wrong) for (let i = 0; i < 2; i++) await g.ask(x, y, what, bad); await g.ask(x, y, what, item); };
+export async function actOne({ seed = 1, wrong = false, alley = true, watch = null, refill = true } = {}) {
+  const g = await gumshoe({ seed, watch, refill }), has = (id) => !!g.state().items[id], looted = (id) => !!g.state().flags[`@${id}/looted`],
+    show = async (x, y, what, item, bad) => { if (wrong) for (let i = 0; i < 2; i++) await g.ask(x, y, what, bad); await g.ask(x, y, what, item); };
   await g.onto(7, 4);                               // in from the snow
   await g.leave('up');                              // the toast
   await g.use(7, 3);                                // the glass
@@ -138,9 +229,9 @@ export async function actOne({ seed = 1, wrong = false, alley = true, watch = nu
   await g.leave('right'); await g.leave('up'); await g.leave('up');
   await g.use(10, 2); await g.use(5, 5);
   if (g.state().vars.fed) throw new Error('fed too soon');
-  await g.leave('right'); await g.fight(); await g.use(13, 2); await g.leave('left');
+  await g.part('the pantry', { at: 'pantry', done: () => has('tomatoes'), run: async () => { await g.fight(); await g.use(13, 2); }, to: 'kitchen' });
   await g.use(10, 2); await g.use(5, 5);
-  if (alley) { await g.onto(3, 0); await g.fight(); await g.use(2, 4); await g.onto(7, 2); }
+  if (alley) await g.part('the alley', { at: 'alley', done: () => looted('alley/chest_2_4'), run: async () => { await g.fight(); await g.use(2, 4); }, to: 'kitchen' });
   await g.leave('down');
   if (alley) await g.ask(5, 3, 'Show him something', 'Moretti matchbook');
   await show(5, 3, 'Show him something', 'Wet camel coat', 'Kitchen slip');
@@ -185,9 +276,8 @@ export async function actTwo(g, { careless = false, poems = true } = {}) {
     await g.leave('down'); await g.onto(7, 11); at('landing'); await g.onto(7, 10); at('hall');
     await g.use(10, 5); await g.onto(13, 2); await g.use(7, 0); at('c_floor'); await g.leave('up');
   }
-  await g.use(12, 3); await g.onto(12, 2); at('v_casks');
-  await g.leave('right'); await g.fight(); at('v_press');
-  await g.leave('up');
+  await g.use(12, 3);
+  await g.part('Frankie', { at: 'v_press', done: () => g.state().vars.frankie_down, run: () => g.fight(), to: 'v_racks' });
   if (careless) await g.ask(12, 3, 'Pull it');
   await g.ask(5, 3, 'Pull it');
   await g.leave('left'); at('v_office');
@@ -199,22 +289,25 @@ export async function actTwo(g, { careless = false, poems = true } = {}) {
 
 // Act Three, from the Don's office. `careless` misses things, shows people the wrong ones, and has to go back.
 export async function actThree(g, { careless = false } = {}) {
-  await g.onto(6, 6); await g.leave('right');       // the hatch, then the drips
-  await g.use(13, 7);
-  if (careless) { await g.leave('down'); await g.use(12, 3); await g.leave('up'); }
-  await g.leave('right'); await g.fight(); await g.use(7, 8); await g.use(11, 5);
-  await g.leave('left'); await g.leave('down'); await g.use(12, 3); await g.leave('left');
-  if (careless) { await g.push(9, 8, 'down', 1); await g.leave('right'); await g.leave('left'); }
-  await g.use(13, 9);
-  await g.push(9, 8, 'left', 1); await g.push(8, 8, 'up', 4);
-  await g.onto(2, 3); await g.fight(); await g.use(13, 9);
-  await g.leave('right');                           // the Don
+  const v = () => g.state().vars, has = (id) => !!g.state().items[id];
+  await g.onto(6, 6);                               // the hatch
+  await g.part('the drips', { at: 'u_drip', done: () => v().found_cig, run: () => g.use(13, 7) });
+  if (careless) await g.part('the pipe, too soon', { at: 'u_sluice', done: () => v().saw_water, run: () => g.use(12, 3) });
+  await g.part('the river', { at: 'u_dock', done: () => has('valve') && v().found_link, run: async () => {
+    await g.fight(); if (!v().found_link) await g.use(7, 8); if (!has('valve')) await g.use(11, 5);
+  } });
+  await g.part('the pipe', { at: 'u_sluice', done: () => v().drained, run: () => g.use(12, 3), to: 'u_ante' });
+  await g.part('the ice blocks', { at: 'u_ante', done: () => v().iced && v().found_pencil, run: async () => {
+    if (careless) { await g.push(9, 8, 'down', 1); await g.go('u_sluice'); await g.go('u_ante'); }
+    if (!v().found_pencil) await g.use(13, 9);
+    await g.push(9, 8, 'left', 1); await g.push(8, 8, 'up', 4);
+  } });
+  await g.part('Caputo', { at: 'i_hall', done: () => v().caputo_down && v().found_mint, run: async () => { await g.fight(); await g.use(13, 9); }, to: 'i_house' });
   for (const [x, y] of [[8, 4], [10, 4], [5, 4], [13, 1], [12, 9]]) await g.use(x, y);
-  await g.onto(2, 1); if (g.here() !== 'alley') throw new Error(`in ${g.here()}, not the alley`);
-  await g.onto(7, 2);                               // straight past anybody still in the alley
+  await g.part('the way back up', { at: 'kitchen', done: () => g.here() === 'kitchen', run: () => {} }); // past anybody still in the alley
   const ask = async (x, y, what, thing, bad) => { await g.ask(x, y, 'Half past three'); if (careless) await g.ask(x, y, what, bad); await g.ask(x, y, what, thing); };
   await g.ask(10, 2, 'Half past three'); await g.use(8, 5);
-  await g.leave('right'); await g.use(5, 1); await g.leave('left'); await g.leave('down');
+  await g.part('the tin', { at: 'pantry', done: () => !!g.state().clues.tin, run: () => g.use(5, 1), to: 'dining' });
   const F = 'Something I found';
   await ask(5, 3, F, 'Gold cuff link', 'Peppermint');
   if (careless) { await g.use(5, 3); if (g.t.ended) throw new Error('ended too soon'); }
