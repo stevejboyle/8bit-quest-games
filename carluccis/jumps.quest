@@ -1,0 +1,34 @@
+// Places to jump to while testing, in story order. Each lists only what Jack gained since the one before.
+jump "The questioning" dining 7 9 up
+  set don_dead
+  quest killer quietly
+  clue s_nonna quietly
+  clue s_paulie quietly
+  clue s_dominic quietly
+  clue s_vivian quietly
+  clue s_sal quietly
+jump "The coats" coats 5 6 left
+  set cage_open
+  give umbrella quietly
+  clue coat quietly
+  clue ticket quietly
+jump "Nonna's kitchen" kitchen 7 9 up
+  give tomatoes quietly
+  clue book quietly
+  clue glass quietly
+  quest supper quietly
+jump "The cellar door" hall 7 7 up
+  take tomatoes
+  set fed
+  quest supper done quietly
+  clue slip quietly
+  give lighter quietly
+  give cellarkey quietly
+  set broke = 4
+  set broke_sal
+  set sal_ok
+  set broke_vivian
+  set broke_dominic
+  set broke_paulie
+jump "The speakeasy door" landing 7 8 up
+  set paulie_moved

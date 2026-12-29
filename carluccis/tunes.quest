@@ -1,0 +1,49 @@
+// Music for Carlucci's. All of it was written for this game.
+
+// The title and the snow: a slow blues for one trumpet and nobody listening.
+song noir bpm=92
+  lead    a4 . . c5 . d5 d#5 . | d5 . c5 . a4 . . . | - - g4 a4 c5 . a4 . | e4 . . . . . - -
+  lead    d5 . . f5 . e5 d5 . | c5 . a4 . f4 . . . | e4 . g#4 . b4 . d5 . | c5 . a4 . . . - -
+  harmony - - c4 - - - c4 - | - - c4 - - - c4 - | - - b3 - - - b3 - | - - g#3 - - - g#3 -
+  harmony - - f4 - - - f4 - | - - a3 - - - a3 - | - - g#3 - - - g#3 - | - - c4 - - - - -
+  bass    a2 . c3 . e3 . d#3 . | d3 . c3 . a2 . g2 . | g2 . b2 . d3 . f3 . | e3 . d3 . b2 . g#2 .
+  bass    d3 . f3 . a3 . g3 . | f3 . e3 . d3 . c3 . | e3 . d3 . b2 . g#2 . | a2 . e3 . a2 . - -
+  drums   h - s h h - s h
+
+// Inside: a walking bass that has seen things.
+song supper bpm=112
+  lead    e4 . - a4 . - b4 - | c5 . b4 . a4 . - - | d4 . - g4 . - a4 - | b4 . a4 . e4 . - -
+  lead    f4 . - a4 . - c5 - | d5 . c5 . a4 . - - | g#4 . b4 . e4 . - - | a4 . . . - - - -
+  harmony - - c4 - - c4 - - | - - e4 - - e4 - - | - - b3 - - b3 - - | - - d4 - - g#3 - -
+  harmony - - a3 - - a3 - - | - - f4 - - f4 - - | - - d4 - - d4 - - | - - c4 - - c4 - -
+  bass    a2 . c3 . d3 . e3 . | a3 . g3 . e3 . c3 . | g2 . b2 . c3 . d3 . | e3 . d3 . b2 . g#2 .
+  bass    f2 . a2 . c3 . d3 . | d3 . f3 . a3 . f3 . | e3 . d3 . b2 . g#2 . | a2 . e3 . a2 . e2 .
+  drums   h - s h h - s h
+
+// Rats, and other company.
+song trouble bpm=144
+  lead    a4 - a4 - c5 - a4 - | d#5 . d5 . c5 . a4 . | a4 - a4 - c5 - d5 - | d#5 . e5 . - - - -
+  harmony e4 - - e4 - - e4 - | f#4 - - f#4 - - f#4 - | e4 - - e4 - - e4 - | g#4 - g#4 - - - - -
+  bass    a2 a2 . a2 c3 . a2 . | d3 d3 . d3 d#3 . d3 . | a2 a2 . a2 c3 . a2 . | e3 . d3 . b2 . g#2 .
+  drums   k h s h k k s h
+
+// The Don's record. Very old, very sad, and playing where it shouldn't be.
+song record bpm=76
+  lead    e5 . d5 c5 b4 . a4 . | g#4 . b4 . e5 . . . | f5 . e5 d5 c5 . b4 . | a4 . . . - - - -
+  harmony c4 - e4 - c4 - e4 - | b3 - e4 - b3 - e4 - | d4 - f4 - e4 - g#4 - | c4 - e4 - c4 - - -
+  bass    a2 . . e2 . . . . | e2 . . . b2 . . . | d3 . . . e3 . . . | a2 . . . . . - -
+
+// The cellar: a drip, and a long way down.
+song hush bpm=60
+  lead    - - - - e6 - - - | - - - - - - - - | - - d#6 - - - - - | - - - - - - - -
+  bass    a1 . . . . . . . | - - - - - - - - | g#1 . . . . . . . | - - - - - - - -
+
+sound chime
+  triangle 523 for=0.5 volume=0.2
+  triangle 415 at=0.5 for=0.5 volume=0.2
+  triangle 262 at=1.0 for=1.0 volume=0.2
+sound ring
+  pulse 880 for=0.08 volume=0.08
+  pulse 1100 at=0.09 for=0.08 volume=0.08
+  pulse 880 at=0.18 for=0.08 volume=0.08
+  pulse 1100 at=0.27 for=0.08 volume=0.08

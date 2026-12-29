@@ -1,0 +1,467 @@
+// Act Three: the tunnels, the ice house, and half past three. SPOILERS throughout.
+map under "The Old Tunnels" music=deep
+  row u_shaft u_drip   u_dock
+  row u_ante  u_sluice -
+  recolor torch=pitlamp
+map cold "The Ice House" music=hush
+  row i_hall i_house
+
+shot icicle sprite=pellet palette=iceshot speed=1.7
+enemy wharf sprites=goon1,goon2 palette=goon health=4 behavior=walk speed=0.7 shoots=110 shot=slug drops=heart:50
+enemy caputo sprites=caputo1,caputo2 palette=caputo health=14 touch=2 behavior=spin speed=1
+  phase 7 speed=1.3 palette=caputoHot summons=rat:2
+    say "Cold Cuts Caputo" "Now you made me drop my LUNCH."
+
+item valve "Valve Wheel" sprite=valvewheel palette=wheelp
+  found "You got a Valve Wheel! It fits a pipe, somewhere wetter than here."
+
+quest halfpast "Half past three"
+  note "The music stopped. A trapdoor has opened in the Don's office. Go down."
+  note "Black water blocks the south tunnel. The wheel for the valve must be somewhere. Try east, by the river." when saw_water
+  note "I have the valve wheel. The pipe is in the flooded tunnel, south of the drips." when has valve and not drained
+  note "The water's gone. The way to the ice house is west of the pipe." when drained
+  note "The stairs down are hidden. Something heavy belongs on the marked stone." when saw_ante and not iced
+  note "The Don is dead. Really, this time. Climb the ladder, and find out where everybody was at half past three." when don_found
+  note "Cleared: {cleared} of 4. Ask about half past three, then show them what they dropped. Things found: {things} of 4." when don_found and cleared < 4
+  note "Four people have an alibi. Ask Nonna Rosa where she was, too." when cleared >= 4 and not asked_nonna
+  note "Everybody's been asked. Look in the kitchen and the pantry again. Something's changed." when cleared >= 4 and asked_nonna and not (clue tray and clue tin)
+  note "I've got all there is. Tell Sal to sit everybody down." when cleared >= 4 and asked_nonna and clue tray and clue tin
+
+clue dropped "Dropped in the tunnels"
+  note "A gold cuff link, S.C.\nBy the river." when found_link
+  note "A cigarette, half smoked, with lipstick on it.\nIn the drips." when found_cig
+  note "A peppermint.\nOutside the ice house." when found_mint
+  note "A pencil stub, chewed.\nBy the ice blocks." when found_pencil
+clue scene "The ice house"
+  note "The Don, in a chair. No wound, no struggle. Smiling.\nSomebody had tucked a blanket round him, up to the chin."
+  note "Two cups. One clean. One chalky, right to the brim."
+  note "Crumbs on the blanket. He ate first."
+clue page "The Don's last page"
+  note "IT'S SAL. MY OWN BOY.\nWHEN THE SUN COMES UP,\nHE GOES IN THE RIVER."
+  note "Whoever read this knew what sunrise meant."
+clue waiter "The dumbwaiter"
+  note "It runs from the ice house straight up to the kitchen. The rope was still swinging."
+  note "I got my hat in, and one shoulder. It's no way out for a man my size."
+clue stopped "When the music stopped"
+  note "Half past three. Somebody lifted the needle by hand. They were in that room."
+  note "SAL was on the telephone. To me." when clear_sal
+  note "VIVIAN was at the piano, with Paulie." when clear_vivian
+  note "PAULIE was with Vivian. She says so, too." when clear_paulie
+  note "DOMINIC was in the ballroom, with forty people." when clear_dominic
+  note "NONNA ROSA: 'I was feeding somebody.'" when asked_nonna
+clue tray "No tray"
+  note "The covered tray that was for later isn't in the kitchen any more."
+clue tin "An empty tin"
+  note "NOT SUGAR. Half full at one o'clock. Empty now."
+
+scene into_tunnels
+  narrate "ACT THREE. HALF PAST THREE."
+  narrate "The carpet moved. One corner lifted, all by itself, on a breath of cold air. There was a hatch under it."
+  sound unlock
+  quest below done quietly
+  quest halfpast
+  signal hatch
+  save
+
+room u_shaft like=pit doors=right
+  stairs 3 2 -> v_office 7 8 down
+  put 10 1 1 4 "z"
+  put 10 7 1 4 "z"
+  put 1 8 3 1 "z"
+  sign 5 3 "Painted on the brick: ICE HOUSE. An arrow, pointing nowhere, and under it: DOOR'S STUCK. GO ROUND."
+  on enter once
+    narrate "It was old down there. Older than the restaurant. Rum had come in this way, and a few people had gone out."
+    narrate "There were wet footprints on the stone. More than one pair. It had been a busy night for a secret tunnel."
+
+room u_drip like=pit doors=left,right,down
+  put 3 2 2 2 "o"
+  put 11 2 2 2 "o"
+  put 3 8 2 2 "o"
+  put 11 8 2 2 "o"
+  put 7 3 2 1 "z"
+  enemy bat 5 3
+  enemy bat 11 6
+  enemy rat 8 8
+  sign 13 7 sprite=cigarette palette=lipsp id=drop_cig when not found_cig
+    narrate "A cigarette, half smoked. Red lipstick on the end. It was still damp."
+    set found_cig
+    remove drop_cig
+    run dropped_thing
+
+scene dropped_thing
+  set things = found_link + found_cig + found_mint + found_pencil
+  sound coin
+  clue dropped
+
+room u_dock like=pit doors=left
+  put 9 1 6 10 "o"
+  put 9 5 3 2 "y"
+  put 5 2 2 2 "G"
+  put 5 9 2 1 "G"
+  enemy wharf 6 5
+  enemy wharf 4 8
+  chest 11 5 valve appears=clear
+  sign 7 8 sprite=cufflink palette=linkp id=drop_link when not found_link
+    narrate "A gold cuff link. S.C. It had come off in a hurry, or in a handshake."
+    set found_link
+    remove drop_link
+    run dropped_thing
+  on enter once
+    narrate "The river. Two of Moretti's fellas, a rowboat, and nobody to row it for."
+  on clear
+    narrate "They jumped in the river. It was the cleanest thing they'd done all year. They'd left a box at the end of the pier."
+
+room u_sluice like=pit doors=up,left
+  put 1 1 6 10 "o"
+  put 9 7 2 1 "z"
+  put 12 1 1 2 "+"
+  put 12 3 "Z"
+  sign 12 3
+    if drained
+      narrate "The wheel had stripped. Nobody was flooding this again."
+      stop
+    if not has valve
+      narrate "A pipe as thick as my leg, and a square brass peg where a wheel ought to be. Somebody had taken the wheel."
+      set saw_water
+      stop
+    narrate "The wheel fit. It took everything I had, and some I'd borrowed."
+    change 12 3 "!"
+    sound unlock
+    shake 60
+    change "o" "y"
+    set drained
+    narrate "The water went down like bad news. There was a way through to the west."
+  on enter once
+    set saw_water
+    narrate "Black water, wall to wall, all down the west side. A fat green pipe came down the wall on my right."
+  on enter when drained
+    change 12 3 "!"
+
+room u_ante like=pit doors=right
+  put 1 1 14 1 "@"
+  put 4 3 "@"
+  put 11 3 "@"
+  put 4 9 "@"
+  put 11 9 "@"
+  block 6 7 sprite=iceb palette=iceblock
+  block 9 8 sprite=iceb palette=iceblock
+  switch 8 4
+  stairs 2 3 -> i_hall 2 9 up appears=switch
+  sign 13 3 "Stenciled on the wall: ONE BLOCK ON THE MARKED STONE OPENS THE STAIR. STUCK? GO OUT AND COME BACK IN."
+  sign 13 9 sprite=pencilstub palette=pencilp id=drop_pencil when not found_pencil
+    narrate "A stub of pencil, chewed nearly flat. Somebody had been thinking hard."
+    set found_pencil
+    remove drop_pencil
+    run dropped_thing
+  on enter once
+    set saw_ante
+    narrate "Two blocks of ice on the floor, sweating, and one stone with a mark on it. My breath had started to show."
+  on switch
+    set iced
+    sound secret
+    narrate "The stone sank an inch. In the corner, a stair slid open, and the cold came up it like a hand."
+
+layout frost
+  @@@@@@@@@@@@@@@@
+  @&&&&&&&&&&&&&&@
+  @&&&&&&&&&&&&&&@
+  @&&&&&&&&&&&&&&@
+  @&&&&&&&&&&&&&&@
+  &&&&&&&&&&&&&&&&
+  &&&&&&&&&&&&&&&&
+  @&&&&&&&&&&&&&&@
+  @&&&&&&&&&&&&&&@
+  @&&&&&&&&&&&&&&@
+  @&&&&&&&&&&&&&&@
+  @@@@@@@@@@@@@@@@
+
+room i_hall like=frost doors=right
+  stairs 2 10 -> u_ante 3 5 down
+  put 4 2 "@"
+  put 11 2 "@"
+  put 11 9 "@"
+  shutter 15 5 opens=clear
+  shutter 15 6 opens=clear
+  enemy caputo 9 4
+  sign 13 9 sprite=peppermint palette=mintp id=drop_mint when not found_mint
+    narrate "A peppermint, in the snow. It was the good kind. They give them out at weddings."
+    set found_mint
+    remove drop_mint
+    run dropped_thing
+  on enter when not caputo_down
+    checkpoint
+    music showdown
+    if not met_caputo
+      set met_caputo
+      say "Cold Cuts Caputo" "Mr. Moretti says to watch this door till Sal shows. You ain't Sal."
+      narrate "I was thinking of having it printed on a card."
+  on clear
+    set caputo_down
+    music hush
+    say "Cold Cuts Caputo" "I never went in. I swear. I heard him laughing in there, and talking. Then just the music. Then not."
+    narrate "I asked him who the Don was talking to."
+    say "Cold Cuts Caputo" "Couldn't hear. Whoever it was, they never came out past ME."
+    heal all
+    save
+
+room i_house like=frost doors=left
+  put 6 4 4 3 "g"
+  put 10 4 "9"
+  put 5 4 "O"
+  put 13 1 "Y"
+  put 14 1 "@"
+  sign 8 4 sprite=donchair palette=deadon id=thedon
+    narrate "He looked pleased with himself. He looked like he was about to tell me about it."
+  sign 10 4
+    narrate "Two cups. One was clean. One was chalky, thick as paint. That wasn't a dose. That was the whole tin."
+  sign 5 4
+    narrate "The phonograph. The needle was up, and set neatly back on its rest. Records don't do that by themselves."
+  sign 13 1
+    narrate "A dumbwaiter, up to the kitchen. The rope was still swinging. I got my hat in, and one shoulder."
+    clue waiter
+  sign 12 9 sprite=openbook palette=paper
+    narrate "His notebook, open to tonight. IT'S SAL. MY OWN BOY. WHEN THE SUN COMES UP, HE GOES IN THE RIVER."
+    clue page
+  stairs 2 1 -> alley 10 9 left sprite=rungs palette=rung
+  on enter when not don_found
+    run find_don
+
+scene find_don
+  music none
+  narrate "It was very cold, and very quiet."
+  narrate "The Don sat in his own armchair, next to his own phonograph, with a blanket up to his chin."
+  narrate "I told him I'd read his letter. I told him it was a good one. I told him he could cut it out now."
+  wait 80
+  narrate "I took his wrist."
+  wait 80
+  narrate "I've met a lot of dead men. He was the only one who'd been practicing."
+  set don_found
+  change 8 5 "u" in kitchen
+  clue scene
+  clue stopped quietly
+  narrate "No wound. No fight. Somebody he trusted had given him a cup, and waited, and tucked him in. Then they'd lifted the needle, and gone."
+  narrate "Half past three. I'd heard them do it."
+  narrate "I looked round the room before I went. There was a ladder in the corner, with snow at the top."
+  save
+
+// ======== Half past three: the questioning ========
+scene cleared_one
+  sound secret
+  set cleared = cleared + 1
+  if cleared >= 4
+    narrate "That was four out of five with somebody to swear for them."
+
+scene late_sal
+  if not told_sal
+    set told_sal
+    narrate "I told him. Then I told him again, because he'd only heard the first half."
+    say "Sal" "He was... he was ALIVE? All that time? I stood right here and said... I said things."
+    wait 40
+    say "Sal" "...And now?"
+    narrate "I shook my head."
+  if cleared >= 4 and asked_nonna and clue tray and clue tin
+    run act_three_end
+    stop
+  ask "Ask Sal about..."
+    option "Half past three"
+      say "Sal" "I don't know. Up here. Looking at a tablecloth. Who looks at a clock?"
+      narrate "He could do better than that. So could I."
+    option "Something I found"
+      run found_sal
+    option "The Don's last page" when clue page
+      narrate "I let him read it. It took him a long time, for eleven words."
+      say "Sal" "He knew. He was going to... Who else has seen this?"
+      narrate "That was a very good question."
+      set sal_page
+    option "Nothing"
+      say "Sal" "Find them, Malloy. I'll pay the whole eighty."
+scene found_sal
+  ask "Show Sal..."
+    option "Gold cuff link" when found_link
+      if clear_sal
+        say "Sal" "Yeah. Mine. We did this."
+        stop
+      say "Sal" "...That's mine. I was down at the river at ELEVEN, for Moretti's boat. Not after."
+      say "Sal" "Half past three I was right here. I pulled off the cloth, he was gone, and I got on the house phone to... to YOU."
+      narrate "He had me there. I'd been listening to him breathe when the music stopped. I was his alibi."
+      set clear_sal
+      run cleared_one
+    option "Lipstick cigarette" when found_cig
+      say "Sal" "Does that look like my shade?"
+    option "Peppermint" when found_mint
+      say "Sal" "I don't want a mint, Malloy."
+    option "Pencil stub" when found_pencil
+      say "Sal" "I got people who do my writing."
+    option "Never mind"
+      say "Sal" "Then quit wasting the night. There isn't much left."
+
+scene late_vivian
+  ask "Ask Vivian about..."
+    option "Half past three"
+      say "Vivian" "Half past three, I was minding my own business. You should try it."
+    option "Something I found"
+      run found_vivian
+    option "Your contract" when clue contract
+      narrate "I gave her both halves. I said he'd torn it up yesterday."
+      say "Vivian" "...He could have TOLD me. That miserable, sentimental old..."
+      narrate "She didn't finish. She turned round and looked at the piano for a while."
+    option "Nothing"
+      say "Vivian" "The train's at 6:15, sugar. I'd like to be on it, and not in handcuffs."
+scene found_vivian
+  ask "Show Vivian..."
+    option "Gold cuff link" when found_link
+      say "Vivian" "Sal's. He loses one a week. They should grow them."
+    option "Lipstick cigarette" when found_cig
+      if clear_vivian
+        say "Vivian" "Same answer, sugar. Piano. Paulie. Poetry."
+        stop
+      say "Vivian" "All right. I went down at ONE, to see if you could get out by the river. You can't. I came back with wet shoes."
+      say "Vivian" "At half past three I was right here, playing. Paulie was reading me something he wrote. It took him the whole half hour. It was four lines."
+      narrate "Paulie looked at his feet. His ears had gone red."
+      set clear_vivian
+      run cleared_one
+    option "Peppermint" when found_mint
+      say "Vivian" "I know one man who smells of those. He tells everybody to be good."
+    option "Pencil stub" when found_pencil
+      say "Vivian" "Somebody's been chewing that. Somebody sweet, I'd say."
+    option "Never mind"
+      say "Vivian" "I never do."
+
+scene late_dominic
+  if clue letter and not told_dominic
+    set told_dominic
+    narrate "I said: you knew he wasn't dead."
+    say "Father Dominic" "He asked me to stand there and keep people back. I told myself it wasn't a lie. I only said to give him PEACE."
+    narrate "I told him the Don had it now. He sat down."
+  ask "Ask Father Dominic about..."
+    option "Half past three"
+      say "Father Dominic" "I was... elsewhere. In the building. I'd rather not say what I heard there."
+    option "Something I found"
+      run found_dominic
+    option "Nothing"
+      say "Father Dominic" "I'll have to give him the last rites again. I don't believe there's a rule."
+scene found_dominic
+  ask "Show Father Dominic..."
+    option "Gold cuff link" when found_link
+      say "Father Dominic" "Salvatore's. I gave him those. For his confirmation."
+    option "Lipstick cigarette" when found_cig
+      say "Father Dominic" "I should hope not."
+    option "Peppermint" when found_mint
+      if clear_dominic
+        say "Father Dominic" "Yes. Mine. Forty people, Mr. Malloy. FORTY."
+        stop
+      say "Father Dominic" "Oh. Yes. I went down at TWO, to beg him to stop this. A very large man told me to go away. So I went away."
+      say "Father Dominic" "From three until four I was in the ballroom, hearing confessions. Forty guests, shut in all night with their consciences. There was a LINE."
+      narrate "Forty witnesses, and every one of them had just promised to be honest."
+      set clear_dominic
+      run cleared_one
+    option "Pencil stub" when found_pencil
+      say "Father Dominic" "Not mine. I write everything in ink. It's a kind of faith."
+    option "Never mind"
+      say "Father Dominic" "Thank you."
+
+scene late_paulie
+  if quest admirer and poems >= 3
+    run poet_found
+    stop
+  ask "Ask Big Paulie about..."
+    option "Half past three"
+      say "Big Paulie" "I was not doing nothing. With nobody. Specially not poems."
+    option "Something I found"
+      run found_paulie
+    option "The Don"
+      say "Big Paulie" "He was dead, then he wasn't, and now he is? I carried him, Jack. I'd have carried him slower."
+    option "Nothing"
+      say "Big Paulie" "Okay."
+scene found_paulie
+  ask "Show Big Paulie..."
+    option "Gold cuff link" when found_link
+      say "Big Paulie" "That's Sal's. I find 'em in the soup."
+    option "Lipstick cigarette" when found_cig
+      say "Big Paulie" "That's Miss Vivian's. She don't litter, though. She must've been upset."
+    option "Peppermint" when found_mint
+      say "Big Paulie" "Can I have it?"
+    option "Pencil stub" when found_pencil
+      if clear_paulie
+        say "Big Paulie" "You can keep it. I got a new one."
+        stop
+      say "Big Paulie" "My PENCIL! I carried the ice down for the boss, at FOUR. In the afternoon four. I must've dropped it when I was thinking."
+      say "Big Paulie" "Half past three, I was with Miss Vivian. I was reading to her. Out loud. I only got stuck twice."
+      narrate "Vivian nodded. She said it was three times. She said it nicely."
+      set clear_paulie
+      run cleared_one
+    option "Never mind"
+      say "Big Paulie" "I like that one."
+scene poet_found
+  narrate "I handed him three sheets of butcher's paper. He went the color of the soup."
+  say "Big Paulie" "Aw, no. You READ them? I'm still learning. Nonna Rosa teaches me, Tuesdays, with the menus."
+  narrate "I told him to sign the next one. I told him she was catching the 6:15, so he'd better write fast."
+  say "Big Paulie" "Here. You have this. I was saving it for if I got brave. I think I just did."
+  set paulie_poet
+  give flask
+  quest admirer done
+
+scene late_nonna
+  ask "Ask Nonna Rosa about..."
+    option "Half past three"
+      if not asked_nonna
+        say "Nonna Rosa" "Half past three? I was feeding somebody. I'm always feeding somebody."
+        narrate "I asked who. She handed me a dish towel."
+        set asked_nonna
+      else
+        say "Nonna Rosa" "I told you. Feeding somebody. You want I should write it on a slip?"
+    option "The Don"
+      narrate "I told her he was dead. Properly dead. She went on drying the same plate."
+      say "Nonna Rosa" "Forty years. He sent back the soup once."
+    option "The dumbwaiter" when clue waiter
+      say "Nonna Rosa" "For the ice. For the milk. In the old days, for the gin. It squeaks."
+    option "Something to eat" when not full cannoli
+      if count cannoli == 0
+        say "Nonna Rosa" "Now you're talking."
+        give cannoli
+      else
+        say "Nonna Rosa" "Finish the one you have."
+    option "Nothing"
+      say "Nonna Rosa" "Then sit. You're making the floor tired."
+
+scene act_three_end
+  narrate "The window behind him had gone from black to gray."
+  narrate "I told Sal to get everybody round the table. All five of them. Same seats."
+  say "Sal" "You know who it was."
+  narrate "I said I knew who it wasn't. When you've got enough of those, the other thing is just what's left."
+  say "Sal" "Tell me now."
+  narrate "I looked at the kitchen door, and the stage, and the smoking lounge, and the hall. I looked at him."
+  narrate "I said: let them sit down first."
+  sound chime
+  wait 80
+  set act3_done
+  warp dining 7 8 up
+
+jump "The tunnels" u_shaft 4 4 down
+  set act2_done
+  set safe_open
+  clue letter quietly
+  clue draught quietly
+  clue contract quietly
+  quest halfpast quietly
+jump "The ice blocks" u_ante 13 6 left
+  set saw_water
+  give valve quietly
+  set drained
+  set found_link
+  set found_cig
+  set things = 2
+  clue dropped quietly
+jump "The ice house" i_house 2 6 right
+  set iced
+  set met_caputo
+  set caputo_down
+  set found_mint
+  set found_pencil
+  set things = 4
+jump "Half past three" dining 7 2 down
+  set don_found
+  clue scene quietly
+  clue stopped quietly
+  clue page quietly
+  clue waiter quietly

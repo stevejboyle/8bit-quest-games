@@ -1,0 +1,472 @@
+// Act Four: sunrise, the accusation, and six ways it can end. SPOILERS throughout.
+palette dawnsnow 36 26 20 20
+palette dawnlamp 36 0F 2D 38
+palette dawnstreet 10 00 20 20
+palette dawnbrick 0F 0F 03 26
+palette dawnwin 0F 0F 03 01
+palette chairp 0F 16 28
+palette cookiep 07 0F 20 28
+sprite bigchair mirror
+  ..111111
+  .1333333
+  .1322222
+  .1322222
+  .1322322
+  .1322222
+  .1322222
+  .1322322
+  .1322222
+  .1322222
+  .1111111
+  12222222
+  12222222
+  11111111
+  .11.....
+  .11.....
+sprite tCookies
+  1111111111111111
+  0000001111000000
+  0000013333100000
+  0000133333310000
+  0001113333111000
+  0013331111333100
+  0133333113333310
+  0133333113333310
+  1213331111333121
+  1221112222111221
+  1222222222222221
+  0122222222222210
+  0011111111111100
+  1111111111111111
+  1111111111111111
+  1111111111111111
+tile $ tCookies palette=cookiep solid low
+
+song dawn bpm=88
+  lead    c5 . e5 . g5 . e5 . | f5 . e5 . d5 . . . | e5 . g5 . a5 . g5 . | e5 . . . - - - -
+  lead    a4 . c5 . e5 . d5 . | c5 . b4 . a4 . . . | d5 . c5 . b4 . d5 . | c5 . . . - - - -
+  harmony - - g4 - - - g4 - | - - a4 - - - a4 - | - - g4 - - - g4 - | - - c4 - - - c4 -
+  harmony - - e4 - - - e4 - | - - e4 - - - e4 - | - - f4 - - - f4 - | - - e4 - - - - -
+  bass    c3 . . . e3 . . . | f3 . . . a2 . . . | c3 . . . f3 . . . | c3 . . . g2 . . .
+  bass    a2 . . . c3 . . . | a2 . . . f2 . . . | g2 . . . g2 . . . | c3 . . . . . - -
+
+quest sunrise "Sunrise"
+  note "Everybody's at the table. When I'm ready, I take the Don's empty chair. Until then the building's mine, and I can look at anything twice."
+  note "I don't know WHY yet. The Don was writing something in the ice house. The ladder's still in the alley." when not clue page
+  note "I don't know how they got OUT of that ice house. Caputo had the only door. I should look round it again. The ladder's in the alley." when clue page and not clue waiter
+
+clue cookies "Lemon cookies"
+  note "Nonna Rosa's own. The crumbs on the Don's blanket were lemon. So was the smell in his office."
+
+scene into_sunrise
+  set act3_done
+  quest halfpast done quietly
+  quest sunrise
+  narrate "ACT FOUR. SUNRISE."
+  narrate "They came in one at a time, and sat where they'd sat at midnight. The Don's chair was empty. Nobody would look at it."
+  say "Sal" "It's six o'clock, Malloy. Whenever you're ready."
+  narrate "I'd sit in that chair when I had it straight. Until then, nobody was stopping me taking one more look around."
+  save
+
+// ======== last words, before the chair ========
+scene last_sal
+  if sal_page
+    say "Sal" "He was going to put me in the river. My own father. And somebody got to him first. You see how that looks?"
+  else
+    say "Sal" "Whoever it is, I want to hear you say it. Out loud. In front of everybody."
+scene last_vivian
+  if quest admirer done
+    say "Vivian" "Six-fifteen, sugar. I'm holding two tickets. Don't make me waste one."
+  else
+    say "Vivian" "Six-fifteen, sugar. Talk fast."
+scene last_dominic
+  say "Father Dominic" "Mercy and justice, Mr. Malloy. I've been asked about both for thirty years. I still get them mixed up."
+scene last_paulie
+  if quest admirer done
+    say "Big Paulie" "I signed one. She kept it. Whatever happens now, that happened."
+  else
+    say "Big Paulie" "I don't like this part. In the pictures I go get popcorn."
+scene last_nonna
+  say "Nonna Rosa" "You look terrible. There's cookies in the kitchen. Nobody should say a big thing on an empty stomach."
+
+// ======== the chair ========
+scene take_chair
+  narrate "I sat down in the dead man's chair. It was the most comfortable chair in the house. It would be."
+  if stumbles == 2
+    say "Sal" "Get it right this time. I mean it. One more, and we're through."
+  ask "Everybody looked at me."
+    option "It was someone here"
+      run name_who
+    option "It was Moretti"
+      run say_moretti
+    option "Pay me, and I'll go"
+      run say_nothing
+    option "Give me a minute"
+      narrate "I got up again. The chair kept my place."
+
+scene name_who
+  ask "It was..."
+    option "Sal"
+      run accuse_sal
+    option "Vivian"
+      narrate "I said it was Vivian."
+      say "Vivian" "At half past three? I was playing 'Moonlight on Mulberry'. For the ninth time."
+      say "Big Paulie" "She was! I was THERE! You take that back!"
+      run stumble
+    option "Father Dominic"
+      narrate "I said it was Father Dominic."
+      say "Father Dominic" "I had forty people waiting, Mr. Malloy."
+      narrate "From the ballroom, through two closed doors, somebody shouted that it was true, and the line had been terrible."
+      run stumble
+    option "Big Paulie"
+      narrate "I said it was Big Paulie."
+      say "Big Paulie" "Aw, Jack."
+      say "Vivian" "He was with me. He was reading me a poem. If you say one more word to him I'll put this shoe through your hat."
+      run stumble
+    option "Nonna Rosa"
+      run accuse_nonna
+    option "Not yet"
+      narrate "I shut my mouth again. It was the smartest thing it had done all night."
+
+scene stumble
+  set stumbles = stumbles + 1
+  sound deny
+  if stumbles >= 3
+    say "Sal" "That's three. You don't know. You never knew. Get out of my father's chair."
+    set ending = 6
+    warp dawn 7 7 down
+    stop
+  narrate "You could hear the wall clock thinking less of me."
+  say "Sal" "Go and look again. Then sit down again."
+
+// ======== Sal ========
+scene accuse_sal
+  narrate "I said it was Sal."
+  narrate "I gave them the docks. I gave them the four thousand. I gave them the river at sunrise. It sounded good. It sounded wonderful."
+  say "Sal" "Half past three I was on the TELEPHONE. With YOU! Tell them! You HEARD me!"
+  narrate "Everybody looked at me. There was no one else in the world who knew it. Just him, and me, and a wire."
+  ask "Was Sal on the telephone?"
+    option "What telephone call?"
+      set ending = 3
+      run sal_framed
+    option "Yes. He was."
+      narrate "I said yes. He was. I'd wanted to see how it sounded, and now I knew."
+      run stumble
+
+scene sal_framed
+  music none
+  narrate "I said: what telephone call?"
+  wait 60
+  narrate "It got very quiet. Sal opened his mouth, and nothing was in it. Two of the boys by the door took their hands out of their pockets."
+  wait 60
+  say "Nonna Rosa" "No."
+  narrate "She'd stood up. It didn't make much difference to her height. It made a difference to the room."
+  say "Nonna Rosa" "You don't touch him. Not him. You sit down, all of you. It was me."
+  say "Nonna Rosa" "Carlo was going to put my Lucia's boy in the river. So I gave him his supper, and I gave him his wine, and I gave him the whole tin. You want somebody? I'm here. I'm in my apron."
+  narrate "I'd got the right answer. I'd got it by telling a lie about an innocent man, and letting an old woman pay for it."
+  say "Nonna Rosa" "And YOU. You knew. You sat at my table."
+  warp dawn 7 7 down
+
+// ======== Nonna Rosa ========
+scene accuse_nonna
+  narrate "I said it was Nonna Rosa."
+  music none
+  wait 60
+  narrate "Nobody laughed. I'd thought somebody would laugh."
+  say "Sal" "...You'd better have something. You'd better have a LOT."
+  set case = 0
+  say "Sal" "WHY? She's cooked his dinner for forty years. Why now?"
+  ask "Why did she do it?"
+    option "The Don's last page" when clue page
+      set case = case + 1
+      narrate "I read it out. IT'S SAL. MY OWN BOY. WHEN THE SUN COMES UP, HE GOES IN THE RIVER."
+      narrate "I said: he'd have told somebody. He'd have told whoever brought him his supper. She raised that boy."
+    option "He sent back the soup"
+      say "Nonna Rosa" "ONCE. And I forgave him. In 1922."
+    option "Vivian's contract"
+      say "Vivian" "What's MY contract got to do with HER?"
+    option "The church roof"
+      say "Father Dominic" "I'd really rather leave the roof out of this."
+    option "I don't know"
+      say "Sal" "You don't KNOW?"
+  say "Sal" "With WHAT, then? Pop bought that sleeping stuff himself. One dose. He knew how much."
+  ask "What did she use?"
+    option "The tin, NOT SUGAR"
+      set case = case + 1
+      narrate "I said: at one o'clock there was a tin in your pantry, half full. Now it's empty. And somebody's WASHED it."
+      narrate "Who washes an empty tin? Somebody who washes things that aren't dirty."
+    option "The first glass"
+      say "Sal" "The first glass only put him to sleep. You TOLD me that."
+    option "A Moretti matchbook"
+      say "Big Paulie" "You can't kill a guy with a matchbook. You'd need a lot of matchbooks."
+    option "The veal"
+      say "Nonna Rosa" "There is NOTHING wrong with the veal."
+    option "I don't know"
+      say "Sal" "This is my GRANDMOTHER, Malloy."
+  say "Sal" "And that ice house has one door. Moretti's man was on it. He never saw anybody come out. HOW'D she do it?"
+  ask "How did she get in and out?"
+    option "The dumbwaiter" when clue waiter
+      set case = case + 1
+      narrate "I said: it goes straight up to the kitchen. The rope was still swinging. I couldn't get in it. Paulie couldn't get an arm in it. She sends a tray down every night."
+      narrate "Last night she went down with it. She'd just about need to duck."
+    option "The ladder to the alley"
+      narrate "Sal said there'd been fresh snow on the top rung. I remembered it. I was the first to step in it."
+    option "Through the speakeasy"
+      say "Sal" "Past Mickey? Mickey's never missed anybody in his LIFE."
+    option "Caputo's a liar"
+      say "Sal" "He's a lot of things. He's not smart enough for that one."
+    option "I don't know"
+      say "Sal" "Then what DO you know?"
+  if clue cookies
+    set case = case + 1
+    narrate "And I put a lemon cookie on the table. I said: there were crumbs on his blanket. He ate first. She doesn't let anybody go hungry. Not even then."
+  if extra_vivian + extra_dominic + extra_paulie + extra_sal >= 3
+    set case = case + 1
+    narrate "I looked round the table. They'd all told me things tonight they didn't have to. Nobody told me I was wrong."
+  if case >= 3
+    run nonna_confesses
+    stop
+  narrate "It had holes in it. I could hear the wind going through."
+  say "Sal" "That's not a case. That's a grudge with a hat on. Apologize to my grandmother."
+  narrate "I apologized. She patted my hand. It was the worst part of the night."
+  run stumble
+
+scene nonna_confesses
+  wait 60
+  say "Nonna Rosa" "Eat your cookie, Salvatore."
+  say "Sal" "Nonna. Tell him he's crazy."
+  say "Nonna Rosa" "He's not crazy. He's thin."
+  music record
+  say "Nonna Rosa" "I bring him his supper. He's so pleased with himself. He's laughing. And he says, Rosa, it's Sal. Like it's the weather. He says, in the morning, the river."
+  say "Nonna Rosa" "I say, Carlo, he's Lucia's boy. He says, I know whose boy he is. And then he asks me, is there any more wine."
+  wait 60
+  say "Nonna Rosa" "So I gave him more wine."
+  narrate "I asked if he'd eaten first."
+  say "Nonna Rosa" "Of COURSE he ate first. What do you think I am?"
+  wait 60
+  say "Nonna Rosa" "I tucked him in. I turned off his music. He looked nice. Then I did the dishes."
+  narrate "Sal had put his head down on the tablecloth. She put her hand on the back of his neck, and left it there."
+  narrate "Then they all looked at me. The street would be clear in an hour. There'd be policemen. They'd want to know what to write down."
+  ask "What do I tell the police?"
+    option "The truth"
+      set ending = 1
+    option "His heart gave out"
+      set ending = 2
+  warp dawn 7 7 down
+
+// ======== the easy ways out ========
+scene say_moretti
+  narrate "I said it was Moretti. I said his man was on the door. I said there was a rowboat. I had a matchbook, and I put it on the table like an ace."
+  narrate "None of it was a lie. It just wasn't true."
+  say "Sal" "...Moretti."
+  narrate "You could feel the whole room lean on it. It was such a comfortable answer. It fit everybody but me."
+  ask "Leave it at that?"
+    option "It was Moretti"
+      set ending = 4
+      warp dawn 7 7 down
+    option "No. Forget I said it"
+      narrate "I picked my matchbook up again. I said I'd only been thinking out loud."
+
+scene say_nothing
+  narrate "I said I'd come here for forty dollars, and it was morning, and I'd like to go home."
+  say "Sal" "That's it? You KNOW. I can see you know. And you want your MONEY?"
+  ask "Take the money and go?"
+    option "Forty dollars. Cash"
+      set ending = 5
+      warp dawn 7 7 down
+    option "No. Not like that"
+      narrate "I put my hat back down. It was only forty dollars. I'd been wrong for less."
+
+// ======== the morning after ========
+map morning "Mulberry Street" music=dawn
+  row dawn
+  recolor snowy=dawnsnow lampn=dawnlamp street=dawnstreet brickn=dawnbrick windown=dawnwin
+room dawn like=street
+  sign 5 5 "CARLUCCI'S. 214 Mulberry Street. Under that, in chalk: CLOSED."
+  sign 10 5 "Tonight: MISS VIVIAN VALE sings. Somebody had crossed out TONIGHT."
+  npc 11 7 "Vivian" sprites=vivian palette=viv when ending != 6
+    "Goodbye, sugar."
+  npc 12 7 "Big Paulie" sprites=paulie palette=paulie when ending != 6 and quest admirer done
+    "I'm carrying the bags. I like it."
+  npc 4 7 "Sal" sprites=sal palette=sal when ending == 1 or ending == 2 or ending == 4
+    "Go home, Malloy."
+  npc 3 7 "Nonna Rosa" sprites=nonna palette=nonna when ending == 2 or ending == 4 or ending == 5
+    "Eat something."
+  on enter
+    run the_morning
+
+scene the_morning
+  wait 40
+  if ending == 1
+    set seen_truth
+    narrate "I told them the truth. It took one page. The sergeant read it twice, and asked if there was another suspect. Any other suspect."
+    narrate "She wouldn't let them take her until they'd had breakfast. There were six of them. She said the young one was too thin."
+    narrate "The judge gave her five years. The prison gave her the kitchen. I hear there's a waiting list to get IN."
+    say "Sal" "She did it for me. I sold his docks for a card game, and she did THAT. For me."
+    narrate "I said yes. I didn't have anything to put after it."
+    narrate "He tore up Moretti's papers. He runs one restaurant now, and nothing else. He goes up to see her on Tuesdays. She's teaching him the soup."
+  else if ending == 2
+    set seen_mercy
+    narrate "I told them his heart gave out. He was sixty, he'd had the veal, and it was his birthday. Father Dominic signed the paper. He used ink."
+    say "Father Dominic" "It isn't a lie, Mr. Malloy. In the end, it's always the heart."
+    say "Nonna Rosa" "You're a good boy. You're a terrible detective, but you're a good boy."
+    narrate "Sal burned Moretti's papers in the kitchen stove. She stood over him while he did it. He hasn't touched a card since. I don't think he'd dare."
+    narrate "I eat there on Tuesdays. I never pay, and I never finish the wine."
+  else if ending == 3
+    set seen_framed
+    narrate "They took her at seven. She'd left the stove off, and the dishes done, and a list on the wall of what everybody liked."
+    narrate "Sal never said a word to me. He just stood in the window and looked. He still knew what I'd heard on that telephone."
+    narrate "The papers said I cracked it. They spelled my name right. I've been a better man, and I've been a worse detective, but never on the same day."
+    narrate "I haven't had a decent meal since."
+  else if ending == 4
+    set seen_moretti
+    narrate "I said Moretti, and Moretti it was. By Friday there were four men in the river, and one of them had never even heard of Carlucci's."
+    say "Sal" "You did right by us, Malloy. Eighty dollars. Count it."
+    narrate "Nonna Rosa had packed me a lunch. She did up my top button. She looked me right in the eye."
+    say "Nonna Rosa" "Such a smart boy."
+    narrate "I was on my third lemon cookie before I remembered the crumbs."
+  else if ending == 5
+    set seen_forty
+    narrate "It was the old lady who paid me. She came out in the snow in her slippers, with a coffee can, and she counted it into my hand. Forty dollars, in ones."
+    say "Nonna Rosa" "Carlo said he'd never pay you. I told him, a debt is a debt."
+    narrate "We looked at each other for a while. She knew what I knew. She knew what it cost, too. She'd just paid it."
+    narrate "I've still got the forty. I keep not spending it."
+  else
+    set seen_nobody
+    narrate "They put me out in the snow. Behind me I heard five chairs go back, and somebody start on the dishes."
+    narrate "Officially, nobody killed Don Carlucci. Officially, he's still missing. Sometimes a policeman asks me about it."
+    narrate "I tell him I had it, once. I had it right there on the tip of my hat."
+  if ending != 6
+    if quest admirer done
+      say "Vivian" "Two for Chicago. He's never been on a train. He's brought a pencil."
+      narrate "She waved from the step. Paulie waved with both arms. You could see him for a mile."
+    else
+      say "Vivian" "One for Chicago. Look after yourself, sugar. Somebody ought to."
+      narrate "The 6:15 was on time. There was a big fella on the platform, with a piece of paper in his hand, who never did get up the nerve."
+  narrate "The sun came up over Mulberry Street like it hadn't heard."
+  set endings_seen = seen_truth + seen_mercy + seen_framed + seen_moretti + seen_forty + seen_nobody
+  narrate "Endings found: {endings_seen} of 6."
+  if endings_seen >= 6
+    sound secret
+    narrate "That was all of them. I turned up my collar to go. Behind me, somebody laughed. I knew that laugh. It owed me money."
+  quest killer done quietly
+  save
+  ask "Is that how it ended?"
+    option "Who's laughing?" when endings_seen >= 6
+      set ending = 0
+      set stumbles = 0
+      warp party 7 9 up
+    option "Go back to the table"
+      set ending = 0
+      set stumbles = 0
+      warp dining 7 8 up
+    option "That's how it ended"
+      if ending == 1
+        finish "THE TRUTH" "Five years, and the kitchen."
+      else if ending == 2
+        finish "THE HEART GAVE OUT" "In the end, it's always the heart."
+      else if ending == 3
+        finish "THE WRONG WAY" "The right answer."
+      else if ending == 4
+        finish "THE EASY ANSWER" "It fit everybody but me."
+      else if ending == 5
+        finish "FORTY BUCKS" "A debt is a debt."
+      else
+        finish "CASE UNSOLVED" "It was right there."
+
+// ======== for anybody who finds all six: the supper after the Last Supper ========
+palette billp 0F 2A 20
+sprite bill
+  ................
+  ................
+  ................
+  1111111111111111
+  1222222222222221
+  1233332222333321
+  1232222112222321
+  1222221331222221
+  1222213113122221
+  1222213113122221
+  1222221331222221
+  1232222112222321
+  1233332222333321
+  1222222222222221
+  1111111111111111
+  ................
+item bucks "Forty Bucks" sprite=bill palette=billp
+  found "You got your Forty Bucks! It's still warm. It's been in his shoe."
+map curtain "After The Last Supper" music=swing
+  row party
+room party like=salon doors=none
+  put 4 4 8 3 "t"
+  put 6 1 4 2 "g"
+  put 5 6 "3"
+  put 9 6 "6"
+  sign 5 6 "Veal. Soup. Everybody had finished their soup. Nobody was taking any chances."
+  sign 9 6 "Sixty candles. He'd got them all, in one go. He'd been saving his breath."
+  npc 7 3 "Don Carlucci" sprites=don palette=don id=thehost
+    run the_don_pays
+  npc 5 3 "Sal" sprites=sal palette=sal
+    say "Sal" "You framed me, Malloy. TWICE, I bet. I stood there with my mouth open. I thought I was very good."
+  npc 10 3 "Father Dominic" sprites=dominic palette=dom
+    say "Father Dominic" "I got one laugh. Forty people were waiting. I've been dining out on it."
+  npc 12 4 "Vivian" sprites=vivian palette=viv dir=left
+    say "Vivian" "Six endings, sugar, and I caught the train in five of them. A girl gets tired of waving."
+  npc 12 7 "Big Paulie" sprites=paulie palette=paulie dir=left
+    say "Big Paulie" "I wrote one for the occasion. 'Roses are red. The Don is not dead. I'm glad.' It don't rhyme at the end. I was too happy."
+  npc 3 4 "Nonna Rosa" sprites=nonna palette=nonna dir=right
+    if not party_fed
+      set party_fed
+      say "Nonna Rosa" "The murderer! That's me! I was up all night learning it. Here. It's only a cookie. Probably."
+      heal all
+    else
+      say "Nonna Rosa" "Did you finish it? You look pale. I'm JOKING. Sit."
+  npc 3 8 "Cold Cuts Caputo" sprites=lucky palette=caputo dir=right
+    say "Cold Cuts Caputo" "They said I could come if I stayed off the table."
+  npc 5 8 "Lucky" sprites=lucky palette=lucky
+    say "Lucky" "I had a hundred on the priest."
+  npc 10 8 "Mickey" sprites=mickey palette=mickey
+    say "Mickey" "Put the umbrella by the door, pal. You won't need it."
+  npc 12 9 "Flo" sprites=flo palette=flo dir=left
+    say "Flo" "Best show we ever did. Nobody even checked their coat."
+  on enter
+    if not party_on
+      set party_on
+      narrate "The candles were lit. The table was full. And at the head of it, with his napkin in his collar, sat the deceased."
+      say "Don Carlucci" "MALLOY! You found all SIX! Come here. Say hello to everybody. Then we do business."
+
+scene the_don_pays
+  if has bucks
+    say "Don Carlucci" "What, you want INTEREST?"
+  else
+    say "Don Carlucci" "Six times you walked out of here. Six times I'm dead, in a chair, with cold feet. And every time, you know what I'm thinking?"
+    narrate "I said I could guess."
+    say "Don Carlucci" "I'm thinking, I never paid Malloy."
+    narrate "He took off his shoe. He counted it out on the tablecloth, next to the cake. It took him a while. He did it twice, to enjoy it."
+    give bucks
+    save
+    narrate "I put it in my hat. I've been hired by better men, and I've been paid by worse, but never by one who'd been dead."
+  ask "Stay for supper?"
+    option "Pull up a chair"
+      say "Nonna Rosa" "FINALLY. He sits."
+      say "Don Carlucci" "To family! You find out who they are when the wine runs out."
+      narrate "I checked my glass first. Then I checked his. Then I drank it anyway."
+      sound chime
+      save
+      finish "PAID IN FULL" "Forty bucks. Case closed."
+    option "In a minute"
+      say "Don Carlucci" "Take your time. Nobody's dying."
+    option "Back to the case"
+      say "Don Carlucci" "AGAIN? All right. Places, everybody! Somebody get my tablecloth!"
+      set party_on = 0
+      warp dining 7 8 up
+
+jump "Sunrise" dining 7 8 up
+  set act3_done
+  set cleared = 4
+  set asked_nonna
+  set told_sal
+  clue tray quietly
+  clue tin quietly
+  quest halfpast done quietly
+  quest sunrise quietly

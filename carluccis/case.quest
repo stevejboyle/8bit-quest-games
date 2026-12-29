@@ -1,0 +1,55 @@
+// What there is to do, and what Jack knows.
+quest killer "Who killed the Don?"
+  note "Sal wants a name by sunrise. Talk to everybody. Somebody's lying. Start with whoever talks the most."
+  note "Everybody has a story. Look for the thing that spoils it, then show it to them." when clue book or clue coat or clue ticket or clue slip
+  note "Lies broken: {broke} of 4. The way on is down, behind Big Paulie." when broke > 0
+  note "Sal says I can go down, but Paulie swears he never leaves that door. There's sauce on his tie. See what the kitchen wrote down." when sal_ok and not broke_paulie
+  note "Paulie admits he left the door. Now he needs Sal's say-so." when broke_paulie and not sal_ok
+  note "Paulie will move if I bring a light. Vivian smokes." when broke_paulie and sal_ok and not has lighter
+  note "Paulie's ready to move. Talk to him again." when broke_paulie and sal_ok and has lighter
+  note "Paulie's out of the way. Father Dominic's key fits the cellar door." when paulie_moved
+  note "Sal still wants a name by sunrise. The answer isn't up here. It's under the floor." when act1_done
+  note "Five people had their hands near that cup. Rule out four, and look hard at what's left. See: Half past three." when don_found
+quest supper "Nonna's tomatoes"
+  note "Nonna Rosa won't talk to a hungry man. She wants the good tomatoes, from the pantry. So do the rats. Take something long."
+  note "Take the good tomatoes back to Nonna Rosa." when has tomatoes
+quest cage "The coat check"
+  note "The coats are behind bars, left of the front door, with a three-number lock. The girl's note says the number is on the front of the building."
+
+clue glass "The Don's glass"
+  note "Red wine, one swallow left.\nChalky at the bottom.\nNo smell at all."
+clue book "The reservation book"
+  note "Tonight, 9:00 PM:\nFR. D., ALONE WITH THE\nBOSS. 1 HR. NO CALLS."
+clue coat "A wet camel coat"
+  note "Coat check, tag 12:\nS. CARLUCCI.\nSoaked through. Snow in\nthe cuffs, still melting."
+clue ticket "A train ticket"
+  note "In a red suitcase, tag 31.\nOne way to Chicago.\n6:15 this morning."
+clue slip "A kitchen slip"
+  note "PAULIE. LASAGNA.\n11:40. SECOND PLATE 11:45.\nNo charge."
+clue matches "A Moretti matchbook"
+  note "MORETTI BROS. GARAGE.\nOff a man in the alley. He was waiting for somebody from inside."
+
+clue s_sal "SAL, the son"
+  note "Says he never left the table."
+  note "LIE. He was out in the snow, meeting Moretti's man." when broke_sal
+  note "The Don was going to change his will at sunrise." when extra_sal
+  note "Owes Lucky $4,000 at cards. That's why he was selling the docks." when clue marker
+clue s_vivian "VIVIAN, the singer"
+  note "Says she's booked here all season."
+  note "LIE. She was catching the 6:15 to Chicago." when broke_vivian
+  note "She says the Don winked at her, right before the toast." when extra_vivian
+  note "The Don had already let her go. She doesn't know." when clue contract
+clue s_dominic "FATHER DOMINIC"
+  note "Says he hadn't spoken to the Don in weeks."
+  note "LIE. He had an hour alone with him at nine." when broke_dominic
+  note "The Don asked him: can a man confess to a thing before he's done it?" when extra_dominic
+  note "His church roof has been paid for six times." when clue roofbook
+  note "He kept everybody off a body that wasn't dead. He had to know." when clue letter
+clue s_paulie "BIG PAULIE, bodyguard"
+  note "Says he never left the cellar door."
+  note "LIE. He was in the kitchen, eating. Nonna called him in." when broke_paulie
+  note "He carried the Don to the chair an hour on. Says he was still warm." when extra_paulie
+  note "Writes poems to Vivian. Nonna's teaching him his letters." when paulie_poet
+clue s_nonna "NONNA ROSA, the cook"
+  note "Made every dish. Sees everything. Won't talk to a hungry man."
+  note "Says she served the soup, poured the wine, and washed up." when fed
